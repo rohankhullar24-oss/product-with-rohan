@@ -133,6 +133,16 @@ export const teardowns: Teardown[] = [
       "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/teardowns/figma-teardown-pm-lens.png",
     publishedDate: "2026-11-22",
   },
+  {
+    slug: "etsy-teardown-pm-lens",
+    company: "Etsy",
+    eyebrow: "Product Teardown - Online Marketplace - November 2026",
+    headline: "Etsy's revenue grew 10.9% on 8.8% more sales. Ads closed the gap, and buyers grew 1%.",
+    dek: "Q3 sales (GMS) were $2.65B and the take rate rose 50 bps to 26.2%. Advertising added $30.9M, active buyers grew 1.0% to 87.5M, and Q4 GMS guidance of 5% to 7% sits below Q3's 8.8%.",
+    image:
+      "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/teardowns/etsy-teardown-pm-lens.png",
+    publishedDate: "2026-11-29",
+  },
 ];
 
 export function getTeardowns(): Teardown[] {

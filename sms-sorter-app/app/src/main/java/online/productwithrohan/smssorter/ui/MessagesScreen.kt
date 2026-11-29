@@ -2,6 +2,7 @@
 
 package online.productwithrohan.smssorter.ui
 
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -85,12 +86,14 @@ enum class InboxTab(val label: String, val category: Category?) {
 fun MessagesScreen(
     state: UiState,
     vm: AppViewModel,
+    tab: InboxTab,
+    onTabChange: (InboxTab) -> Unit,
+    listState: LazyListState,
     onOpenThread: (Conversation) -> Unit,
     onOpenMessage: (Sms) -> Unit,
     onCompose: () -> Unit,
     requestDefault: () -> Unit,
 ) {
-    var tab by rememberSaveable { mutableStateOf(InboxTab.PERSONAL) }
     var searching by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var selection by remember { mutableStateOf(setOf<Long>()) }
@@ -194,17 +197,11 @@ fun MessagesScreen(
                     items(InboxTab.entries) { t ->
                         val hasUnread = t.category != null &&
                             state.conversations.any { it.category == t.category && state.unread(it) > 0 }
-                        FilterChip(
+                        TabChip(
+                            text = t.label,
                             selected = tab == t,
-                            onClick = { tab = t; selection = emptySet() },
-                            label = {
-                                Text(t.label)
-                                if (hasUnread) {
-                                    Spacer(Modifier.width(4.dp))
-                                    Box(Modifier.size(6.dp).background(MaterialTheme.colorScheme.error, CircleShape))
-                                }
-                            },
-                            shape = RoundedCornerShape(50),
+                            onClick = { onTabChange(t); selection = emptySet() },
+                            dot = hasUnread,
                         )
                     }
                 }
@@ -214,7 +211,7 @@ fun MessagesScreen(
                 state.loading -> CenterText("Loading messages…")
                 q.isEmpty() && tab == InboxTab.STARRED -> StarredList(state, onOpenMessage, vm::toggleStar)
                 visible.isEmpty() -> CenterText(if (q.isEmpty()) "Nothing in ${tab.label} yet" else "No matches")
-                else -> LazyColumn(Modifier.fillMaxSize()) {
+                else -> LazyColumn(Modifier.fillMaxSize(), state = listState) {
                     items(visible, key = { it.threadId }) { c ->
                         ConversationRow(
                             c = c,

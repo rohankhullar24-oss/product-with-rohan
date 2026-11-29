@@ -56,8 +56,8 @@ fun RemindersScreen(state: UiState, vm: AppViewModel, onOpenSource: (Long) -> Un
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                item { FilterChip(!history, { history = false }, { Text("Upcoming") }, shape = RoundedCornerShape(50)) }
-                item { FilterChip(history, { history = true }, { Text("History") }, shape = RoundedCornerShape(50)) }
+                item { TabChip("Upcoming", selected = !history, onClick = { history = false }) }
+                item { TabChip("History", selected = history, onClick = { history = true }) }
             }
             if (list.isEmpty()) {
                 CenterText(

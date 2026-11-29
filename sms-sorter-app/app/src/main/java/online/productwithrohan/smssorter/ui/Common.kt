@@ -1,5 +1,11 @@
 package online.productwithrohan.smssorter.ui
 
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -76,4 +82,36 @@ fun rupees(amount: Double): String {
     rupees.maximumFractionDigits = if (amount % 1.0 == 0.0) 0 else 2
     rupees.minimumFractionDigits = rupees.maximumFractionDigits
     return rupees.format(amount)
+}
+
+/** A tab chip that is unmistakable when selected: filled primary colour, white bold text and a tick. */
+@Composable
+fun TabChip(text: String, selected: Boolean, onClick: () -> Unit, dot: Boolean = false) {
+    val cs = MaterialTheme.colorScheme
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        label = {
+            Text(text, fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
+            if (dot) {
+                Spacer(Modifier.width(4.dp))
+                Box(Modifier.size(6.dp).background(if (selected) cs.onPrimary else cs.error, CircleShape))
+            }
+        },
+        leadingIcon = if (selected) {
+            { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) }
+        } else null,
+        shape = RoundedCornerShape(50),
+        colors = FilterChipDefaults.filterChipColors(
+            selectedContainerColor = cs.primary,
+            selectedLabelColor = cs.onPrimary,
+            selectedLeadingIconColor = cs.onPrimary,
+        ),
+        border = FilterChipDefaults.filterChipBorder(
+            enabled = true,
+            selected = selected,
+            borderColor = cs.outline,
+            selectedBorderColor = cs.primary,
+        ),
+    )
 }

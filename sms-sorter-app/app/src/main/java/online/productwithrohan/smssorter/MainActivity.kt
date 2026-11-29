@@ -1,5 +1,8 @@
 package online.productwithrohan.smssorter
 
+import androidx.compose.material3.NavigationBarItemDefaults
+import androidx.compose.foundation.lazy.LazyListState
+import online.productwithrohan.smssorter.ui.InboxTab
 import android.Manifest
 import android.app.role.RoleManager
 import android.content.Intent
@@ -152,6 +155,10 @@ private fun App(
     val state by vm.state.collectAsStateWithLifecycle()
     var route by androidx.compose.runtime.remember { mutableStateOf<Route>(Route.Home) }
     var tab by rememberSaveable { mutableStateOf(HomeTab.MESSAGES) }
+    // Kept here, not inside MessagesScreen, so Back from a conversation returns to the
+    // same inbox tab (e.g. Transactions) at the same scroll position.
+    var inboxTab by rememberSaveable { mutableStateOf(InboxTab.PERSONAL) }
+    val inboxLists = androidx.compose.runtime.remember { InboxTab.entries.associateWith { LazyListState() } }
 
     if (!state.loading && !state.canRead) {
         PermissionScreen(requestPermissions)
@@ -199,6 +206,9 @@ private fun App(
                 HomeTab.MESSAGES -> MessagesScreen(
                     state = state,
                     vm = vm,
+                    tab = inboxTab,
+                    onTabChange = { inboxTab = it },
+                    listState = inboxLists.getValue(inboxTab),
                     onOpenThread = { route = Route.Thread(it.threadId, it.address) },
                     onOpenMessage = { openMessage(it.id) },
                     onCompose = { route = Route.Compose("") },
@@ -216,17 +226,26 @@ private fun HomeScaffold(state: UiState, tab: HomeTab, onTab: (HomeTab) -> Unit,
     Scaffold(
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         bottomBar = {
+            val cs = MaterialTheme.colorScheme
+            val navColors = NavigationBarItemDefaults.colors(
+                selectedIconColor = cs.onPrimary,
+                selectedTextColor = cs.primary,
+                indicatorColor = cs.primary,
+            )
             NavigationBar {
                 NavigationBarItem(
+                    colors = navColors,
                     selected = tab == HomeTab.MESSAGES, onClick = { onTab(HomeTab.MESSAGES) },
                     icon = { Icon(Icons.AutoMirrored.Outlined.Chat, null) }, label = { Text("Messages") },
                 )
                 NavigationBarItem(
+                    colors = navColors,
                     selected = tab == HomeTab.REMINDERS, onClick = { onTab(HomeTab.REMINDERS) },
                     icon = { Icon(Icons.Outlined.Notifications, null) },
                     label = { Text(if (state.reminders.upcoming.isEmpty()) "Reminders" else "Reminders (${state.reminders.upcoming.size})") },
                 )
                 NavigationBarItem(
+                    colors = navColors,
                     selected = tab == HomeTab.FINANCE, onClick = { onTab(HomeTab.FINANCE) },
                     icon = { Icon(Icons.Outlined.AccountBalanceWallet, null) }, label = { Text("Finance") },
                 )

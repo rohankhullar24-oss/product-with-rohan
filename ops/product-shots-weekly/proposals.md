@@ -28,6 +28,8 @@ Maximum 5 `open` proposals at once; the advisor must not add a sixth.
 ### P14 — Attach the repo to this scheduled task so `git push` works; today every commit goes through Composio one file at a time
 `status: open`
 
+Update 2026-11-29: 403 again. The blog (f99960f), the teardown (8ab7c29) and the state files went through Composio. `gh` is still unauthenticated, so Stage 6b reads ran through Composio too.
+
 Update 2026-11-22: 403 again. The blog (5fcf4db), the teardown (d30846d) and the state files went through Composio. `gh` still has an invalid token, so Stage 6b reads ran through Composio too. Side effect this run: the LinkedIn read-back (`LINKEDIN_GET_POST_CONTENT`) also returned 403, so the teardown image attachment could not be verified.
 
 Update 2026-11-15: 403 again. The blog (a203649), the teardown (4c27431) and the state files went through Composio. `gh` also has an invalid token, so Stage 6b reads ran through Composio too.
@@ -41,6 +43,8 @@ Proposed: Rohan adds `rohankhullar24-oss/product-with-rohan` to this task's repo
 ### P13 — 27 non-master branches have had no commit in 30+ days, and three draft PRs are 30+ days old
 `status: open`
 
+Update 2026-11-29: 41 non-master branches, 35 with no commit in 30+ days (oldest 90 days: `claude/hyperverge-internal-ml-tool-n61w8f`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/remove-invalid-car-photo-qco2jv`); draft PRs #67 (90 days), #112 (69) and #119 (65) unchanged; no Dependabot PRs. Separate from the pile: 3 "Build SMS Sorter APK" runs failed in the last 7 days (2 on `claude/sms-sorter-update-check`, 1 on master on 2026-11-28), so that workflow is worth a look.
+
 Update 2026-11-22: 37 non-master branches, 33 with no commit in 30+ days (oldest 83 days: `claude/remove-invalid-car-photo-qco2jv`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/hyperverge-internal-ml-tool-n61w8f`); draft PRs #67 (83 days), #112 (62) and #119 (58) unchanged; no Dependabot PRs and no failed or cancelled workflow runs in the last 7 days.
 
 Update 2026-11-15: 37 non-master branches, 31 with no commit in 30+ days (oldest 76 days: `claude/hyperverge-internal-ml-tool-n61w8f`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/remove-invalid-car-photo-qco2jv`); draft PRs #67 (76 days), #112 (55) and #119 (51) unchanged; no Dependabot PRs and no failed or cancelled workflow runs in the last 7 days.
@@ -53,6 +57,8 @@ Proposed: Rohan decides which of these are finished, superseded or abandoned, th
 
 ### P12 — Stage 6's 60-day news delete is blocked in unattended cloud runs; decide how it should run
 `status: open`
+
+Update 2026-11-29: blocked an eighth time (13 rows older than 60 days, oldest 2026-08-25). The confirmation was cancelled before the DELETE ran; it was not retried or worked around.
 
 Raised 2026-10-25. Two cloud runs that day could not apply the age cleanup (1 row, `published_date` 2026-08-25, Emerald AI). The first was denied by the auto-mode classifier, the second timed out on a Supabase connector permission prompt nobody could answer. SKILL.md says no confirmation is needed, but the connector still asks. The row is now past 60 days and will stay until someone deletes it.
 

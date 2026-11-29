@@ -22,13 +22,15 @@ Rules the advisor must follow when writing this file:
 
 ## Open hints
 
-- **[2026-11-22] Question type: metrics_analytics and strategy_gtm are both at 7 rows, the other six types are at 6.** Stage 1 should pick among those six by oldest newest row (`select type, max(created_at) from public.shots_questions group by type order by 2 asc`). On 2026-11-22 the oldest is root_cause_analysis (last added 2026-09-20), then guesstimate and product_sense.
+- **[2026-11-29] Question type: pick by oldest newest row again.** root_cause_analysis was added 2026-11-29 (UPI success rate), so the next candidates are guesstimate and product_sense. Run `select type, max(created_at) from public.shots_questions group by type order by 2 asc` and take the oldest, unless counts say otherwise.
 
-- **[2026-11-22] Blog lane: the last three posts were all hooked to AI stories (AI hiring proof, AI agent approval step, Signal and agentic AI).** Pick a craft subject with a non-AI news hook next (discovery, stakeholder alignment, roadmap trade-offs or a PM workflow). Avoid reorg, layoff and buyout subjects.
+- **[2026-11-29] Blog lane: the non-AI craft post worked (WhatsApp scheduled messages, five-question readiness framework).** Next, another craft subject with a news hook that is not about AI or WhatsApp (discovery, stakeholder alignment, metrics definitions or a PM workflow). Avoid reorg, layoff and buyout subjects.
 
-- **[2026-11-22] Teardown lane: Figma is done, and its 10-Q and quarterly releases were fetchable, so every figure rests on a primary source.** The three-quarter trend format (net dollar retention 139, 136, 131) made the tension easy to see. Next teardown: another company with a fetchable SEC filing or IR release, preferably a marketplace or fintech rather than software tooling. The last four were Spotify, Shopify, Zepto and Figma.
+- **[2026-11-29] Teardown lane: Etsy is done from the SEC 8-K and 10-Q, both fetchable.** The last five were Shopify, Zepto, Figma, Etsy and Spotify. Next: a fintech with a fetchable filing (for example Robinhood Q3 2026) or an India listed company with an IR release, so every figure rests on a primary source.
 
 ## Recently retired
+
+- Question-type, non-AI blog and marketplace/fintech teardown hints (2026-11-22): acted on 2026-11-29 (root_cause_analysis question added, WhatsApp scheduled-messages craft post, Etsy teardown from the 8-K and 10-Q).
 
 - Question-type, non-AI blog and fetchable-filing teardown hints (2026-11-15): acted on 2026-11-22 (metrics_analytics question added, Signal principles post, Figma teardown from the 10-Q and releases). The blog hint was only half met: the subject was non-AI craft, but the news hook was AI-related, so it is restated above.
 

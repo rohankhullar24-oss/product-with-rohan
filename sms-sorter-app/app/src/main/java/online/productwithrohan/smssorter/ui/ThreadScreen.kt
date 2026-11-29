@@ -2,6 +2,9 @@
 
 package online.productwithrohan.smssorter.ui
 
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -150,25 +153,28 @@ fun MessageBubble(
 ) {
     val clipboard = LocalClipboardManager.current
     val otp = remember(sms.body) { if (sms.incoming) OtpParser.find(sms.body) else null }
+    val cs = MaterialTheme.colorScheme
+    val textColor = if (sms.incoming) cs.onSurface else cs.onPrimary
+    val metaColor = if (sms.incoming) cs.onSurfaceVariant else cs.onPrimary.copy(alpha = 0.85f)
     Box(Modifier.fillMaxWidth(), contentAlignment = if (sms.incoming) Alignment.CenterStart else Alignment.CenterEnd) {
         Surface(
             shape = RoundedCornerShape(18.dp),
-            color = if (sms.incoming) MaterialTheme.colorScheme.surfaceVariant else MaterialTheme.colorScheme.primaryContainer,
+            color = if (sms.incoming) cs.surfaceVariant else cs.primary,
             modifier = modifier.widthIn(max = 320.dp),
         ) {
             Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 4.dp)) {
-                Text(sms.body, style = MaterialTheme.typography.bodyLarge)
+                Text(sms.body, style = MaterialTheme.typography.bodyLarge, color = textColor)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         if (starred) Icons.Filled.Star else Icons.Filled.StarBorder,
                         contentDescription = if (starred) "Unstar" else "Star",
-                        tint = if (starred) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        tint = when { !sms.incoming -> cs.onPrimary; starred -> cs.primary; else -> cs.onSurfaceVariant },
                         modifier = Modifier.size(32.dp).clickable(onClick = onToggleStar).padding(6.dp),
                     )
                     Text(
                         listOfNotNull(clockTime(sms.timestamp), sender).joinToString("   "),
                         style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = metaColor,
                     )
                     if (otp != null) {
                         Spacer(Modifier.weight(1f, fill = false).size(8.dp))
@@ -207,17 +213,29 @@ private fun ReplyBar(canReply: Boolean, isDefault: Boolean, requestDefault: () -
 fun MessageInput(onSend: (String) -> Unit) {
     var text by rememberSaveable { mutableStateOf("") }
     Row(verticalAlignment = Alignment.CenterVertically) {
+        val cs = MaterialTheme.colorScheme
         OutlinedTextField(
             value = text,
             onValueChange = { text = it },
-            placeholder = { Text("Message…") },
+            placeholder = { Text("Type a message", color = cs.onSurfaceVariant) },
             modifier = Modifier.weight(1f),
             maxLines = 5,
             shape = RoundedCornerShape(24.dp),
+            textStyle = MaterialTheme.typography.bodyLarge.copy(color = cs.onSurface),
+            colors = OutlinedTextFieldDefaults.colors(
+                focusedContainerColor = cs.surface,
+                unfocusedContainerColor = cs.surface,
+                focusedBorderColor = cs.primary,
+                unfocusedBorderColor = cs.outline,
+                cursorColor = cs.primary,
+            ),
         )
-        IconButton(
+        Spacer(Modifier.size(8.dp))
+        FilledIconButton(
             onClick = { onSend(text.trim()); text = "" },
             enabled = text.isNotBlank(),
+            modifier = Modifier.size(48.dp),
+            colors = IconButtonDefaults.filledIconButtonColors(containerColor = cs.primary, contentColor = cs.onPrimary),
         ) { Icon(Icons.AutoMirrored.Filled.Send, "Send") }
     }
 }

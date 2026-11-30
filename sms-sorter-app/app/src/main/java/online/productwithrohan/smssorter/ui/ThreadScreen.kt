@@ -2,6 +2,11 @@
 
 package online.productwithrohan.smssorter.ui
 
+import androidx.compose.ui.draw.clip
+import android.widget.Toast
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -135,7 +140,6 @@ fun ThreadScreen(
                         sms = e.sms,
                         starred = e.sms.id in state.starred,
                         onToggleStar = { vm.toggleStar(e.sms.id) },
-                        modifier = Modifier.combinedClickable(onClick = {}, onLongClick = { vm.toggleStar(e.sms.id) }),
                     )
                 }
             }
@@ -150,17 +154,50 @@ fun MessageBubble(
     onToggleStar: () -> Unit,
     modifier: Modifier = Modifier,
     sender: String? = null,
+    onClick: (() -> Unit)? = null,
 ) {
     val clipboard = LocalClipboardManager.current
+    val context = LocalContext.current
+    // Long-press opens Copy / Star / Share, like other SMS apps.
+    var menuOpen by remember { mutableStateOf(false) }
     val otp = remember(sms.body) { if (sms.incoming) OtpParser.find(sms.body) else null }
     val cs = MaterialTheme.colorScheme
     val textColor = if (sms.incoming) cs.onSurface else cs.onPrimary
     val metaColor = if (sms.incoming) cs.onSurfaceVariant else cs.onPrimary.copy(alpha = 0.85f)
     Box(Modifier.fillMaxWidth(), contentAlignment = if (sms.incoming) Alignment.CenterStart else Alignment.CenterEnd) {
+        Box {
+        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            DropdownMenuItem(
+                text = { Text("Copy text") },
+                leadingIcon = { Icon(Icons.Filled.ContentCopy, null) },
+                onClick = {
+                    menuOpen = false
+                    clipboard.setText(AnnotatedString(sms.body))
+                    Toast.makeText(context, "Message copied", Toast.LENGTH_SHORT).show()
+                },
+            )
+            DropdownMenuItem(
+                text = { Text(if (starred) "Unstar" else "Star") },
+                leadingIcon = { Icon(if (starred) Icons.Filled.StarBorder else Icons.Filled.Star, null) },
+                onClick = { menuOpen = false; onToggleStar() },
+            )
+            DropdownMenuItem(
+                text = { Text("Share") },
+                leadingIcon = { Icon(Icons.Filled.Share, null) },
+                onClick = {
+                    menuOpen = false
+                    val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, sms.body)
+                    context.startActivity(Intent.createChooser(send, null))
+                },
+            )
+        }
         Surface(
             shape = RoundedCornerShape(18.dp),
             color = if (sms.incoming) cs.surfaceVariant else cs.primary,
-            modifier = modifier.widthIn(max = 320.dp),
+            modifier = modifier
+                .widthIn(max = 320.dp)
+                .clip(RoundedCornerShape(18.dp))
+                .combinedClickable(onClick = { onClick?.invoke() }, onLongClick = { menuOpen = true }),
         ) {
             Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 4.dp)) {
                 Text(sms.body, style = MaterialTheme.typography.bodyLarge, color = textColor)
@@ -185,6 +222,7 @@ fun MessageBubble(
                     }
                 }
             }
+        }
         }
     }
 }

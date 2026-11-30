@@ -361,7 +361,7 @@ private fun StarredList(state: UiState, onOpen: (Sms) -> Unit, onToggleStar: (Lo
                     starred = true,
                     sender = state.displayName(sms.address),
                     onToggleStar = { onToggleStar(sms.id) },
-                    modifier = Modifier.clickable { onOpen(sms) },
+                    onClick = { onOpen(sms) },
                 )
             }
         }

@@ -2,6 +2,21 @@
 
 package online.productwithrohan.smssorter.ui
 
+import online.productwithrohan.smssorter.core.DetectedLink
+import online.productwithrohan.smssorter.core.LinkType
+import online.productwithrohan.smssorter.core.Linkifier
+import androidx.compose.material3.AlertDialog
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.filled.TextFields
+import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.OpenInBrowser
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.withLink
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.draw.clip
 import android.widget.Toast
 import androidx.compose.material.icons.filled.Share
@@ -158,8 +173,38 @@ fun MessageBubble(
 ) {
     val clipboard = LocalClipboardManager.current
     val context = LocalContext.current
-    // Long-press opens Copy / Star / Share, like other SMS apps.
+    // Long-press opens Copy / Select / Star / Share, like other SMS apps.
     var menuOpen by remember { mutableStateOf(false) }
+    var selecting by remember { mutableStateOf(false) }
+    // Tapping a link, phone number or email opens a small menu of actions for it.
+    var tappedLink by remember { mutableStateOf<DetectedLink?>(null) }
+    fun copy(text: String, what: String) {
+        clipboard.setText(AnnotatedString(text))
+        Toast.makeText(context, "$what copied", Toast.LENGTH_SHORT).show()
+    }
+    fun open(uri: String) {
+        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri))) }
+            .onFailure { Toast.makeText(context, "No app can open this", Toast.LENGTH_SHORT).show() }
+    }
+    if (selecting) {
+        AlertDialog(
+            onDismissRequest = { selecting = false },
+            title = { Text("Select text") },
+            text = {
+                Column {
+                    Text(
+                        "Press and hold, then drag the handles to pick the part you want, and tap Copy.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    Spacer(Modifier.size(12.dp))
+                    SelectionContainer { Text(sms.body, style = MaterialTheme.typography.bodyLarge) }
+                }
+            },
+            confirmButton = { TextButton(onClick = { selecting = false }) { Text("Done") } },
+            dismissButton = { TextButton(onClick = { selecting = false; copy(sms.body, "Message") }) { Text("Copy all") } },
+        )
+    }
     val otp = remember(sms.body) { if (sms.incoming) OtpParser.find(sms.body) else null }
     val cs = MaterialTheme.colorScheme
     val textColor = if (sms.incoming) cs.onSurface else cs.onPrimary
@@ -170,11 +215,12 @@ fun MessageBubble(
             DropdownMenuItem(
                 text = { Text("Copy text") },
                 leadingIcon = { Icon(Icons.Filled.ContentCopy, null) },
-                onClick = {
-                    menuOpen = false
-                    clipboard.setText(AnnotatedString(sms.body))
-                    Toast.makeText(context, "Message copied", Toast.LENGTH_SHORT).show()
-                },
+                onClick = { menuOpen = false; copy(sms.body, "Message") },
+            )
+            DropdownMenuItem(
+                text = { Text("Select text") },
+                leadingIcon = { Icon(Icons.Filled.TextFields, null) },
+                onClick = { menuOpen = false; selecting = true },
             )
             DropdownMenuItem(
                 text = { Text(if (starred) "Unstar" else "Star") },
@@ -191,6 +237,43 @@ fun MessageBubble(
                 },
             )
         }
+        DropdownMenu(expanded = tappedLink != null, onDismissRequest = { tappedLink = null }) {
+            val link = tappedLink
+            if (link != null) {
+                Text(
+                    link.text,
+                    style = MaterialTheme.typography.labelLarge,
+                    color = cs.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+                when (link.type) {
+                    LinkType.URL -> {
+                        DropdownMenuItem(text = { Text("Open link") }, leadingIcon = { Icon(Icons.Filled.OpenInBrowser, null) },
+                            onClick = { tappedLink = null; open(link.target) })
+                        DropdownMenuItem(text = { Text("Copy link") }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) },
+                            onClick = { tappedLink = null; copy(link.text, "Link") })
+                    }
+                    LinkType.PHONE -> {
+                        val number = link.target.removePrefix("tel:")
+                        DropdownMenuItem(text = { Text("Call") }, leadingIcon = { Icon(Icons.Filled.Call, null) },
+                            onClick = {
+                                tappedLink = null
+                                runCatching { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse(link.target))) }
+                            })
+                        DropdownMenuItem(text = { Text("Send message") }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.Send, null) },
+                            onClick = { tappedLink = null; open("smsto:$number") })
+                        DropdownMenuItem(text = { Text("Copy number") }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) },
+                            onClick = { tappedLink = null; copy(number, "Number") })
+                    }
+                    LinkType.EMAIL -> {
+                        DropdownMenuItem(text = { Text("Send email") }, leadingIcon = { Icon(Icons.Filled.Email, null) },
+                            onClick = { tappedLink = null; open(link.target) })
+                        DropdownMenuItem(text = { Text("Copy email") }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) },
+                            onClick = { tappedLink = null; copy(link.text, "Email") })
+                    }
+                }
+            }
+        }
         Surface(
             shape = RoundedCornerShape(18.dp),
             color = if (sms.incoming) cs.surfaceVariant else cs.primary,
@@ -200,7 +283,27 @@ fun MessageBubble(
                 .combinedClickable(onClick = { onClick?.invoke() }, onLongClick = { menuOpen = true }),
         ) {
             Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 4.dp)) {
-                Text(sms.body, style = MaterialTheme.typography.bodyLarge, color = textColor)
+                val linkColor = if (sms.incoming) cs.primary else cs.onPrimary
+                val bodyText = remember(sms.body, linkColor) {
+                    buildAnnotatedString {
+                        var at = 0
+                        for (link in Linkifier.find(sms.body)) {
+                            append(sms.body.substring(at, link.start))
+                            withLink(
+                                LinkAnnotation.Clickable(
+                                    tag = link.target,
+                                    styles = TextLinkStyles(
+                                        SpanStyle(color = linkColor, textDecoration = TextDecoration.Underline, fontWeight = FontWeight.Medium),
+                                    ),
+                                    linkInteractionListener = { tappedLink = link },
+                                ),
+                            ) { append(link.text) }
+                            at = link.end
+                        }
+                        append(sms.body.substring(at))
+                    }
+                }
+                Text(bodyText, style = MaterialTheme.typography.bodyLarge, color = textColor)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         if (starred) Icons.Filled.Star else Icons.Filled.StarBorder,

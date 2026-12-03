@@ -1,7 +1,7 @@
 import { readFile } from "fs/promises";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
-import { verifyRazorpaySignature } from "@/lib/razorpay";
+import { isOtherProductOrder, verifyRazorpaySignature } from "@/lib/razorpay";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -45,6 +45,10 @@ export async function POST(request: NextRequest) {
   }
 
   try {
+    if (await isOtherProductOrder(orderId)) {
+      return NextResponse.json({ error: "Payment not verified." }, { status: 402 });
+    }
+
     const attachments = await Promise.all(
       FILES.map(async (file) => {
         const filePath = path.join(process.cwd(), "handbook-assets", file.path);

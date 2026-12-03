@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/api/handbook/download": ["./handbook-assets/**/*"],
     "/api/handbook/email": ["./handbook-assets/**/*"],
+    "/api/gift-tags/download": ["./gift-tag-assets/**/*"],
   },
   headers: async () => [
     {

@@ -67,6 +67,7 @@ src/
 | `create-order`, `verify-payment` | Razorpay order creation + payment verification (handbook checkout) |
 | `passport-photo/{process,order,download}` | AI passport photo: Gemini edit + preview, Razorpay order, paid file render |
 | `handbook/download`, `handbook/email` | deliver the paid PDF handbook, email it via Resend |
+| `gift-tags/{order,download}` | printable Christmas gift tag pack sold at `/gift-tags` (file in `gift-tag-assets/`) |
 | `date-invite` | backs the novelty date-invite page |
 | `posts`, `posts/[slug]` | serve markdown blog/article content |
 | `productshot/latest` | productshot's latest-content feed |

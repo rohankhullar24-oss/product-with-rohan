@@ -43,3 +43,9 @@ export function verifyRazorpaySignature(
 }
 
 export const HANDBOOK_PRICE_INR = 499;
+
+// Receipts of cheaper products must not unlock the handbook.
+export async function isOtherProductOrder(orderId: string): Promise<boolean> {
+  const order = await getRazorpay().orders.fetch(orderId);
+  return /^(gt|pp)_/.test(order.receipt ?? "");
+}

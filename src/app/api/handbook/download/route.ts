@@ -3,7 +3,7 @@ import { stat } from "fs/promises";
 import { Readable } from "stream";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
-import { verifyRazorpaySignature } from "@/lib/razorpay";
+import { isOtherProductOrder, verifyRazorpaySignature } from "@/lib/razorpay";
 
 const FILES = {
   pdf: {
@@ -51,6 +51,15 @@ export async function GET(request: NextRequest) {
 
   if (!verified) {
     return NextResponse.json({ error: "Payment not verified." }, { status: 402 });
+  }
+
+  try {
+    if (await isOtherProductOrder(orderId)) {
+      return NextResponse.json({ error: "Payment not verified." }, { status: 402 });
+    }
+  } catch (error) {
+    console.error("Razorpay order lookup failed:", error);
+    return NextResponse.json({ error: "Couldn't verify the payment. Try again." }, { status: 502 });
   }
 
   const file = FILES[type];

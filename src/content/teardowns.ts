@@ -143,6 +143,16 @@ export const teardowns: Teardown[] = [
       "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/teardowns/etsy-teardown-pm-lens.png",
     publishedDate: "2026-11-29",
   },
+  {
+    slug: "robinhood-teardown-pm-lens",
+    company: "Robinhood",
+    eyebrow: "Product Teardown - Retail Brokerage - December 2026",
+    headline: "Robinhood's revenue grew $150M in a year. Event contracts supplied $146M of it, and states are closing the sports tap.",
+    dek: "Q3 event contract revenue reached $173M, more than equities or crypto, with about 70% of contract volume in sports. Robinhood has stopped offering new sports contracts in Nevada, Michigan and Ohio.",
+    image:
+      "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/teardowns/robinhood-teardown-pm-lens.png",
+    publishedDate: "2026-12-06",
+  },
 ];
 
 export function getTeardowns(): Teardown[] {

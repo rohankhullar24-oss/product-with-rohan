@@ -25,174 +25,6 @@ Maximum 5 `open` proposals at once; the advisor must not add a sixth.
 
 ## Open
 
-### P14 — Attach the repo to this scheduled task so `git push` works; today every commit goes through Composio one file at a time
-`status: open`
-
-Update 2026-11-29: 403 again. The blog (f99960f), the teardown (8ab7c29) and the state files went through Composio. `gh` is still unauthenticated, so Stage 6b reads ran through Composio too.
-
-Update 2026-11-22: 403 again. The blog (5fcf4db), the teardown (d30846d) and the state files went through Composio. `gh` still has an invalid token, so Stage 6b reads ran through Composio too. Side effect this run: the LinkedIn read-back (`LINKEDIN_GET_POST_CONTENT`) also returned 403, so the teardown image attachment could not be verified.
-
-Update 2026-11-15: 403 again. The blog (a203649), the teardown (4c27431) and the state files went through Composio. `gh` also has an invalid token, so Stage 6b reads ran through Composio too.
-
-Update 2026-11-08: the dry-run returned 403 again, so the blog (1a1d92d), the teardown (ac5393f) and the state files went through Composio again. Nothing was lost, but each new file has to be sent through a tool call.
-
-Raised 2026-11-01. This run's `git push --dry-run origin master` returned 403 from the git proxy ("not in this session's authorized repository set"), so the blog post, the teardown entry and the state files were each committed through the Composio GitHub connector. It worked, but it means content has to be sent through tool calls instead of pushed from the checkout, and the local gates and the committed files can drift.
-
-Proposed: Rohan adds `rohankhullar24-oss/product-with-rohan` to this task's repositories in its settings, so CLOUD.md's normal git flow applies. Not self-applied: it is a permission and scope change.
-
-### P13 — 27 non-master branches have had no commit in 30+ days, and three draft PRs are 30+ days old
-`status: open`
-
-Update 2026-11-29: 41 non-master branches, 35 with no commit in 30+ days (oldest 90 days: `claude/hyperverge-internal-ml-tool-n61w8f`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/remove-invalid-car-photo-qco2jv`); draft PRs #67 (90 days), #112 (69) and #119 (65) unchanged; no Dependabot PRs. Separate from the pile: 3 "Build SMS Sorter APK" runs failed in the last 7 days (2 on `claude/sms-sorter-update-check`, 1 on master on 2026-11-28), so that workflow is worth a look.
-
-Update 2026-11-22: 37 non-master branches, 33 with no commit in 30+ days (oldest 83 days: `claude/remove-invalid-car-photo-qco2jv`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/hyperverge-internal-ml-tool-n61w8f`); draft PRs #67 (83 days), #112 (62) and #119 (58) unchanged; no Dependabot PRs and no failed or cancelled workflow runs in the last 7 days.
-
-Update 2026-11-15: 37 non-master branches, 31 with no commit in 30+ days (oldest 76 days: `claude/hyperverge-internal-ml-tool-n61w8f`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/remove-invalid-car-photo-qco2jv`); draft PRs #67 (76 days), #112 (55) and #119 (51) unchanged; no Dependabot PRs and no failed or cancelled workflow runs in the last 7 days.
-
-Update 2026-11-08: 36 non-master branches, 31 with no commit in 30+ days (oldest 69 days); draft PRs #67, #112 and #119 unchanged.
-
-Update 2026-11-01: now 35 non-master branches, 30 with no commit in 30+ days (oldest 62 days); the three draft PRs (#67, #112, #119) are unchanged. Original finding, 2026-10-25: 35 non-master branches, 27 with no commit in 30+ days (oldest 56 days: `claude/remove-invalid-car-photo-qco2jv`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/hyperverge-internal-ml-tool-n61w8f`). Open PRs #67, #112 and #119 are all drafts, 30+ days old. None are Dependabot. This is a larger pile than the three branches P8 cleaned up on 2026-08-30.
-
-Proposed: Rohan decides which of these are finished, superseded or abandoned, the same way P8 was handled (check each against master before deleting). Not self-applied: this stage is report-only and never deletes branches.
-
-### P12 — Stage 6's 60-day news delete is blocked in unattended cloud runs; decide how it should run
-`status: open`
-
-Update 2026-11-29: blocked an eighth time (13 rows older than 60 days, oldest 2026-08-25). The confirmation was cancelled before the DELETE ran; it was not retried or worked around.
-
-Raised 2026-10-25. Two cloud runs that day could not apply the age cleanup (1 row, `published_date` 2026-08-25, Emerald AI). The first was denied by the auto-mode classifier, the second timed out on a Supabase connector permission prompt nobody could answer. SKILL.md says no confirmation is needed, but the connector still asks. The row is now past 60 days and will stay until someone deletes it.
-
-Update 2026-11-22: blocked a seventh time (13 rows older than 60 days now, oldest 2026-08-25). The confirmation was cancelled before the DELETE ran; it was not retried or worked around.
-
-Update 2026-11-15: blocked a sixth time (11 rows older than 60 days now, oldest 2026-08-25). This time the confirmation was cancelled before the DELETE ran; it was not retried or worked around.
-
-Update 2026-11-08: blocked a fifth time (7 rows older than 60 days now, oldest 2026-08-25; the DELETE timed out on the same unanswered permission prompt and was not retried).
-
-Update 2026-11-01: blocked a fourth time (the DELETE timed out on the same unanswered permission prompt). The table now holds more than one row older than 60 days (items from late August and early September are still there).
-
-Proposed: either Rohan pre-approves `execute_sql` DELETE on `news_items` for this task in the connector settings, or Stage 6 step 3 is dropped from cloud runs and done on the laptop. Not self-applied: it is a permission and scope change.
-
-### P11 — Move this pipeline from a local scheduled task to a cloud routine, so it doesn't depend on Rohan's machine being on
-`status: open`
-
-Raised in-session 2026-09-20 (not by the advisor — Rohan asked directly whether this
-could run online instead of on his computer). He asked to bank the decision here so a
-future advisor pass raises it again, rather than building it same-session.
-
-Today this task only fires while Rohan's Windows machine and the Claude desktop app are
-running (it's a local `mcp__scheduled-tasks` entry, cron `0 6 * * 0`). Anthropic's cloud
-routines (`RemoteTrigger`) are a real alternative: a routine can now point at both
-`product-with-rohan` (the website, to publish into) and the newly created
-`product-shots-scheduled-tasks` repo (this run's SKILL.md/check.mjs, now on GitHub) as
-git sources, so the cloud agent reads the actual pipeline instructions instead of a
-hand-copied prompt.
-
-Three real gaps surfaced when scoping this, not yet resolved:
-1. **MCP connectors** — this session couldn't see what's connected on Rohan's claude.ai
-   account (cloud routines only use claude.ai connectors, not local Claude Code MCP like
-   the Supabase project or Composio). Workaround for Supabase specifically: plain `curl`
-   against the REST API with the public anon key works fine (used successfully this run
-   for the teardown image upload), so DB reads/writes don't strictly need an MCP
-   connector. `gh` CLI for Stage 6b's repo-health check likely has no auth in a cloud
-   sandbox unless a GitHub connector is attached — would need to soft-skip that stage,
-   same as the existing "gh unauthenticated" stop condition, unless Rohan connects one.
-2. **Infographic PNG rendering** (Stage 4) needs a headless-browser toolchain — unverified
-   whether the cloud sandbox has it. Untested; would need a real dry run to know.
-3. Two visually-identical "Default" cloud environments exist on the account and Rohan
-   hasn't picked one yet; also needs to reconfirm the schedule (proposed: Sundays 00:32
-   UTC = 06:02 IST, i.e. the same time as today's local cron, just cloud-hosted).
-
-Proposed: next advisor pass should ask Rohan whether he wants to proceed, and if so,
-walk through environment choice, schedule confirmation, and a first dry-run cloud
-routine (potentially LinkedIn/Substack still separate) before cutting over the local
-task entirely — don't retire the local `mcp__scheduled-tasks` entry until a cloud run has
-actually succeeded end-to-end once. Not self-applied: this is a cadence/infrastructure
-decision, squarely Class B, and Rohan explicitly asked for it to wait for a future
-conversation rather than being built now.
-
-**How to actually do it, next time this comes up (so it isn't rediscovered from scratch):**
-
-1. Load the tool: `ToolSearch select:RemoteTrigger` (deferred every session).
-2. Ask Rohan to pick one of the two "Default" cloud environments (`env_01M1FyiPHFNS5MTMnNZQY7Hq`
-   or `env_0125KPeSq3NMYyx2jGNvsojR` as of 2026-09-20 — re-check with
-   `RemoteTrigger {action:"list"}` first since IDs/options may have changed) and confirm
-   the schedule (proposed default: `cron_expression: "32 0 * * 0"` = Sundays 06:02 IST).
-3. Create body shape (fill in the environment id and confirmed cron):
-   ```json
-   {
-     "name": "product-shots-daily-content-cloud",
-     "cron_expression": "32 0 * * 0",
-     "enabled": true,
-     "job_config": {
-       "ccr": {
-         "environment_id": "<chosen env id>",
-         "session_context": {
-           "model": "claude-sonnet-5",
-           "sources": [
-             {"git_repository": {"url": "https://github.com/rohankhullar24-oss/product-with-rohan"}},
-             {"git_repository": {"url": "https://github.com/rohankhullar24-oss/product-shots-scheduled-tasks"}}
-           ],
-           "allowed_tools": ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebSearch"]
-         },
-         "events": [{"data": {
-           "uuid": "<fresh lowercase v4 uuid>",
-           "session_id": "",
-           "type": "user",
-           "parent_tool_use_id": null,
-           "message": {"role": "user", "content": "Read product-shots-daily-content/SKILL.md from the product-shots-scheduled-tasks checkout and run this week's pipeline against the product-with-rohan checkout, exactly as written there. Report results the same way that SKILL.md's own Report section specifies."}
-         }}]
-       }
-     }
-   }
-   ```
-4. Gap workarounds to build into the SKILL.md (or the cloud-specific prompt) before
-   relying on this:
-   - **Supabase without MCP:** use `curl` against
-     `https://uksoubgwjbgjwtaafdxo.supabase.co/rest/v1/<table>` and
-     `.../storage/v1/object/...` with header
-     `apikey: sb_publishable_dH2y1LiNPbzsXedGva3hjQ_iKgSlMvV` (public anon key, safe to
-     embed — confirmed working this run for both the news-item insert pattern and the
-     teardown PNG upload).
-   - **`gh` CLI / repo health (Stage 6b):** test with `gh auth status` at the top of that
-     stage; if unauthenticated, soft-skip exactly like the existing stop condition
-     ("Stage 6b: `gh` unauthenticated... skip the stage, note why, continue") rather than
-     failing the whole run. A GitHub claude.ai connector, if Rohan connects one, may fix
-     this — untested.
-   - **Infographic PNG rendering (Stage 4):** before trusting this stage, do one manual
-     dry run in a fresh cloud session to check whether
-     `anthropic-skills:infographic`'s `scripts/setup_renderer.sh` /
-     `scripts/render.py` work in that sandbox (headless Chromium install). If it can't
-     render, Stage 4 should hit its existing stop condition ("add nothing to
-     `teardowns.ts`") rather than skip silently.
-5. Do not delete or disable the local `mcp__scheduled-tasks` entry until a cloud run has
-   completed Stages 1-4 successfully at least once — keep both live in parallel for the
-   first 1-2 weeks as a safety net, then ask Rohan whether to disable the local one.
-
-### P9 — `published/reachable` has failed in 3 of the last 7 runs; consider a longer/backoff wait before the Stage 3 gate
-`status: open`
-
-Update 2026-11-15: the Stage 4 teardown live check returned 404 on the first poll (deploy lag) and passed on the second, so the same backoff is worth adding there.
-
-`node checks/history.mjs summary` shows the `published/reachable` check has failed in
-3 of the last 7 runs — the single most failure-prone check in the whole suite. This
-run itself passed on the first try for both Stage 3's blog post and Stage 4's teardown
-page, so it isn't a hard block every time, but a 3/7 failure rate on the same check is
-exactly the pattern Stage 7's own instructions call out as a signal the instruction (a
-single check with one retry, no explicit wait) isn't landing, not bad luck.
-
-Likely cause: the SKILL.md instruction is "wait for the deploy (do other stages
-meanwhile), then GATE," with no minimum wait or backoff specified, so the actual delay
-before the first check attempt depends on how much other-stage work happened to fill
-the time that run — this run happened to have Stage 4's teardown work fill several
-minutes before the Stage 3 recheck, which may be why it passed cleanly.
-
-Proposed: either (a) add an explicit minimum wait (e.g. 90-120s) before the first
-`published --url` attempt regardless of what else ran, or (b) change the retry from a
-single immediate retry to a short backoff-and-retry (e.g. wait 60s, retry once more
-before declaring the hard stop). Not self-applied because it's a change to the check
-suite's timing behavior, which alters what blocks a publish — Class B territory, same
-category as P3's staleness-check change.
-
 ### P7 — Stage 3b (teardown) and Stage 5 (Substack) were skipped this run for scope/time reasons, not a check or connector failure
 `status: approved and applied 2026-08-26`
 
@@ -313,6 +145,185 @@ clock issue. Not self-applied because it may mean editing the SKILL.md timing in
 which is Rohan's call.
 
 ## Decided / archived
+
+### P14 — Attach the repo to this scheduled task so `git push` works; today every commit goes through Composio one file at a time
+`status: expired`
+
+Expired 2026-12-06 under the 4-run rule. Last state 2026-12-06: push still returns 403.
+
+Update 2026-11-29: 403 again. The blog (f99960f), the teardown (8ab7c29) and the state files went through Composio. `gh` is still unauthenticated, so Stage 6b reads ran through Composio too.
+
+Update 2026-11-22: 403 again. The blog (5fcf4db), the teardown (d30846d) and the state files went through Composio. `gh` still has an invalid token, so Stage 6b reads ran through Composio too. Side effect this run: the LinkedIn read-back (`LINKEDIN_GET_POST_CONTENT`) also returned 403, so the teardown image attachment could not be verified.
+
+Update 2026-11-15: 403 again. The blog (a203649), the teardown (4c27431) and the state files went through Composio. `gh` also has an invalid token, so Stage 6b reads ran through Composio too.
+
+Update 2026-11-08: the dry-run returned 403 again, so the blog (1a1d92d), the teardown (ac5393f) and the state files went through Composio again. Nothing was lost, but each new file has to be sent through a tool call.
+
+Raised 2026-11-01. This run's `git push --dry-run origin master` returned 403 from the git proxy ("not in this session's authorized repository set"), so the blog post, the teardown entry and the state files were each committed through the Composio GitHub connector. It worked, but it means content has to be sent through tool calls instead of pushed from the checkout, and the local gates and the committed files can drift.
+
+Proposed: Rohan adds `rohankhullar24-oss/product-with-rohan` to this task's repositories in its settings, so CLOUD.md's normal git flow applies. Not self-applied: it is a permission and scope change.
+
+### P13 — 27 non-master branches have had no commit in 30+ days, and three draft PRs are 30+ days old
+`status: expired`
+
+Expired 2026-12-06 under the 4-run rule. Last state 2026-12-06: 45 non-master branches, 36 with no commit in 30+ days; draft PRs #67, #112, #119 open.
+
+Update 2026-11-29: 41 non-master branches, 35 with no commit in 30+ days (oldest 90 days: `claude/hyperverge-internal-ml-tool-n61w8f`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/remove-invalid-car-photo-qco2jv`); draft PRs #67 (90 days), #112 (69) and #119 (65) unchanged; no Dependabot PRs. Separate from the pile: 3 "Build SMS Sorter APK" runs failed in the last 7 days (2 on `claude/sms-sorter-update-check`, 1 on master on 2026-11-28), so that workflow is worth a look.
+
+Update 2026-11-22: 37 non-master branches, 33 with no commit in 30+ days (oldest 83 days: `claude/remove-invalid-car-photo-qco2jv`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/hyperverge-internal-ml-tool-n61w8f`); draft PRs #67 (83 days), #112 (62) and #119 (58) unchanged; no Dependabot PRs and no failed or cancelled workflow runs in the last 7 days.
+
+Update 2026-11-15: 37 non-master branches, 31 with no commit in 30+ days (oldest 76 days: `claude/hyperverge-internal-ml-tool-n61w8f`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/remove-invalid-car-photo-qco2jv`); draft PRs #67 (76 days), #112 (55) and #119 (51) unchanged; no Dependabot PRs and no failed or cancelled workflow runs in the last 7 days.
+
+Update 2026-11-08: 36 non-master branches, 31 with no commit in 30+ days (oldest 69 days); draft PRs #67, #112 and #119 unchanged.
+
+Update 2026-11-01: now 35 non-master branches, 30 with no commit in 30+ days (oldest 62 days); the three draft PRs (#67, #112, #119) are unchanged. Original finding, 2026-10-25: 35 non-master branches, 27 with no commit in 30+ days (oldest 56 days: `claude/remove-invalid-car-photo-qco2jv`, `claude/rekyc-funnel-artifact-nnzl9x`, `claude/hyperverge-internal-ml-tool-n61w8f`). Open PRs #67, #112 and #119 are all drafts, 30+ days old. None are Dependabot. This is a larger pile than the three branches P8 cleaned up on 2026-08-30.
+
+Proposed: Rohan decides which of these are finished, superseded or abandoned, the same way P8 was handled (check each against master before deleting). Not self-applied: this stage is report-only and never deletes branches.
+
+### P12 — Stage 6's 60-day news delete is blocked in unattended cloud runs; decide how it should run
+`status: expired`
+
+Expired 2026-12-06 under the 4-run rule. Last state 2026-12-06: blocked a ninth time, 13 rows older than 60 days, oldest 2026-08-25.
+
+Update 2026-11-29: blocked an eighth time (13 rows older than 60 days, oldest 2026-08-25). The confirmation was cancelled before the DELETE ran; it was not retried or worked around.
+
+Raised 2026-10-25. Two cloud runs that day could not apply the age cleanup (1 row, `published_date` 2026-08-25, Emerald AI). The first was denied by the auto-mode classifier, the second timed out on a Supabase connector permission prompt nobody could answer. SKILL.md says no confirmation is needed, but the connector still asks. The row is now past 60 days and will stay until someone deletes it.
+
+Update 2026-11-22: blocked a seventh time (13 rows older than 60 days now, oldest 2026-08-25). The confirmation was cancelled before the DELETE ran; it was not retried or worked around.
+
+Update 2026-11-15: blocked a sixth time (11 rows older than 60 days now, oldest 2026-08-25). This time the confirmation was cancelled before the DELETE ran; it was not retried or worked around.
+
+Update 2026-11-08: blocked a fifth time (7 rows older than 60 days now, oldest 2026-08-25; the DELETE timed out on the same unanswered permission prompt and was not retried).
+
+Update 2026-11-01: blocked a fourth time (the DELETE timed out on the same unanswered permission prompt). The table now holds more than one row older than 60 days (items from late August and early September are still there).
+
+Proposed: either Rohan pre-approves `execute_sql` DELETE on `news_items` for this task in the connector settings, or Stage 6 step 3 is dropped from cloud runs and done on the laptop. Not self-applied: it is a permission and scope change.
+
+### P11 — Move this pipeline from a local scheduled task to a cloud routine, so it doesn't depend on Rohan's machine being on
+`status: expired`
+
+Expired 2026-12-06 under the 4-run rule. 
+
+Raised in-session 2026-09-20 (not by the advisor — Rohan asked directly whether this
+could run online instead of on his computer). He asked to bank the decision here so a
+future advisor pass raises it again, rather than building it same-session.
+
+Today this task only fires while Rohan's Windows machine and the Claude desktop app are
+running (it's a local `mcp__scheduled-tasks` entry, cron `0 6 * * 0`). Anthropic's cloud
+routines (`RemoteTrigger`) are a real alternative: a routine can now point at both
+`product-with-rohan` (the website, to publish into) and the newly created
+`product-shots-scheduled-tasks` repo (this run's SKILL.md/check.mjs, now on GitHub) as
+git sources, so the cloud agent reads the actual pipeline instructions instead of a
+hand-copied prompt.
+
+Three real gaps surfaced when scoping this, not yet resolved:
+1. **MCP connectors** — this session couldn't see what's connected on Rohan's claude.ai
+   account (cloud routines only use claude.ai connectors, not local Claude Code MCP like
+   the Supabase project or Composio). Workaround for Supabase specifically: plain `curl`
+   against the REST API with the public anon key works fine (used successfully this run
+   for the teardown image upload), so DB reads/writes don't strictly need an MCP
+   connector. `gh` CLI for Stage 6b's repo-health check likely has no auth in a cloud
+   sandbox unless a GitHub connector is attached — would need to soft-skip that stage,
+   same as the existing "gh unauthenticated" stop condition, unless Rohan connects one.
+2. **Infographic PNG rendering** (Stage 4) needs a headless-browser toolchain — unverified
+   whether the cloud sandbox has it. Untested; would need a real dry run to know.
+3. Two visually-identical "Default" cloud environments exist on the account and Rohan
+   hasn't picked one yet; also needs to reconfirm the schedule (proposed: Sundays 00:32
+   UTC = 06:02 IST, i.e. the same time as today's local cron, just cloud-hosted).
+
+Proposed: next advisor pass should ask Rohan whether he wants to proceed, and if so,
+walk through environment choice, schedule confirmation, and a first dry-run cloud
+routine (potentially LinkedIn/Substack still separate) before cutting over the local
+task entirely — don't retire the local `mcp__scheduled-tasks` entry until a cloud run has
+actually succeeded end-to-end once. Not self-applied: this is a cadence/infrastructure
+decision, squarely Class B, and Rohan explicitly asked for it to wait for a future
+conversation rather than being built now.
+
+**How to actually do it, next time this comes up (so it isn't rediscovered from scratch):**
+
+1. Load the tool: `ToolSearch select:RemoteTrigger` (deferred every session).
+2. Ask Rohan to pick one of the two "Default" cloud environments (`env_01M1FyiPHFNS5MTMnNZQY7Hq`
+   or `env_0125KPeSq3NMYyx2jGNvsojR` as of 2026-09-20 — re-check with
+   `RemoteTrigger {action:"list"}` first since IDs/options may have changed) and confirm
+   the schedule (proposed default: `cron_expression: "32 0 * * 0"` = Sundays 06:02 IST).
+3. Create body shape (fill in the environment id and confirmed cron):
+   ```json
+   {
+     "name": "product-shots-daily-content-cloud",
+     "cron_expression": "32 0 * * 0",
+     "enabled": true,
+     "job_config": {
+       "ccr": {
+         "environment_id": "<chosen env id>",
+         "session_context": {
+           "model": "claude-sonnet-5",
+           "sources": [
+             {"git_repository": {"url": "https://github.com/rohankhullar24-oss/product-with-rohan"}},
+             {"git_repository": {"url": "https://github.com/rohankhullar24-oss/product-shots-scheduled-tasks"}}
+           ],
+           "allowed_tools": ["Bash", "Read", "Write", "Edit", "Glob", "Grep", "WebSearch"]
+         },
+         "events": [{"data": {
+           "uuid": "<fresh lowercase v4 uuid>",
+           "session_id": "",
+           "type": "user",
+           "parent_tool_use_id": null,
+           "message": {"role": "user", "content": "Read product-shots-daily-content/SKILL.md from the product-shots-scheduled-tasks checkout and run this week's pipeline against the product-with-rohan checkout, exactly as written there. Report results the same way that SKILL.md's own Report section specifies."}
+         }}]
+       }
+     }
+   }
+   ```
+4. Gap workarounds to build into the SKILL.md (or the cloud-specific prompt) before
+   relying on this:
+   - **Supabase without MCP:** use `curl` against
+     `https://uksoubgwjbgjwtaafdxo.supabase.co/rest/v1/<table>` and
+     `.../storage/v1/object/...` with header
+     `apikey: sb_publishable_dH2y1LiNPbzsXedGva3hjQ_iKgSlMvV` (public anon key, safe to
+     embed — confirmed working this run for both the news-item insert pattern and the
+     teardown PNG upload).
+   - **`gh` CLI / repo health (Stage 6b):** test with `gh auth status` at the top of that
+     stage; if unauthenticated, soft-skip exactly like the existing stop condition
+     ("Stage 6b: `gh` unauthenticated... skip the stage, note why, continue") rather than
+     failing the whole run. A GitHub claude.ai connector, if Rohan connects one, may fix
+     this — untested.
+   - **Infographic PNG rendering (Stage 4):** before trusting this stage, do one manual
+     dry run in a fresh cloud session to check whether
+     `anthropic-skills:infographic`'s `scripts/setup_renderer.sh` /
+     `scripts/render.py` work in that sandbox (headless Chromium install). If it can't
+     render, Stage 4 should hit its existing stop condition ("add nothing to
+     `teardowns.ts`") rather than skip silently.
+5. Do not delete or disable the local `mcp__scheduled-tasks` entry until a cloud run has
+   completed Stages 1-4 successfully at least once — keep both live in parallel for the
+   first 1-2 weeks as a safety net, then ask Rohan whether to disable the local one.
+
+### P9 — `published/reachable` has failed in 3 of the last 7 runs; consider a longer/backoff wait before the Stage 3 gate
+`status: expired`
+
+Expired 2026-12-06 under the 4-run rule. 
+
+Update 2026-11-15: the Stage 4 teardown live check returned 404 on the first poll (deploy lag) and passed on the second, so the same backoff is worth adding there.
+
+`node checks/history.mjs summary` shows the `published/reachable` check has failed in
+3 of the last 7 runs — the single most failure-prone check in the whole suite. This
+run itself passed on the first try for both Stage 3's blog post and Stage 4's teardown
+page, so it isn't a hard block every time, but a 3/7 failure rate on the same check is
+exactly the pattern Stage 7's own instructions call out as a signal the instruction (a
+single check with one retry, no explicit wait) isn't landing, not bad luck.
+
+Likely cause: the SKILL.md instruction is "wait for the deploy (do other stages
+meanwhile), then GATE," with no minimum wait or backoff specified, so the actual delay
+before the first check attempt depends on how much other-stage work happened to fill
+the time that run — this run happened to have Stage 4's teardown work fill several
+minutes before the Stage 3 recheck, which may be why it passed cleanly.
+
+Proposed: either (a) add an explicit minimum wait (e.g. 90-120s) before the first
+`published --url` attempt regardless of what else ran, or (b) change the retry from a
+single immediate retry to a short backoff-and-retry (e.g. wait 60s, retry once more
+before declaring the hard stop). Not self-applied because it's a change to the check
+suite's timing behavior, which alters what blocks a publish — Class B territory, same
+category as P3's staleness-check change.
+
 
 ### P8 — Three `product-with-rohan` branches are 30+ days stale with no open PR against them
 `status: closed and applied 2026-08-30`

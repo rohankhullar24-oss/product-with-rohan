@@ -22,13 +22,15 @@ Rules the advisor must follow when writing this file:
 
 ## Open hints
 
-- **[2026-11-29] Question type: pick by oldest newest row again.** root_cause_analysis was added 2026-11-29 (UPI success rate), so the next candidates are guesstimate and product_sense. Run `select type, max(created_at) from public.shots_questions group by type order by 2 asc` and take the oldest, unless counts say otherwise.
+- **[2026-12-06] Question type: product_sense is next.** guesstimate was added 2026-12-06. product_sense has the oldest newest row among the types still at 6 (last added 2026-10-24); confirm with `select type, count(*), max(created_at) from public.shots_questions group by type order by 2, 3`.
 
-- **[2026-11-29] Blog lane: the non-AI craft post worked (WhatsApp scheduled messages, five-question readiness framework).** Next, another craft subject with a news hook that is not about AI or WhatsApp (discovery, stakeholder alignment, metrics definitions or a PM workflow). Avoid reorg, layoff and buyout subjects.
+- **[2026-12-06] Blog lane: stay with evergreen craft, next on a non-metrics workflow.** This run covered metric definitions (Spotify Wrapped hook) after several metrics posts already on the site, so next try discovery interviews or running a stakeholder review. Avoid reorg, layoff and buyout subjects.
 
-- **[2026-11-29] Teardown lane: Etsy is done from the SEC 8-K and 10-Q, both fetchable.** The last five were Shopify, Zepto, Figma, Etsy and Spotify. Next: a fintech with a fetchable filing (for example Robinhood Q3 2026) or an India listed company with an IR release, so every figure rests on a primary source.
+- **[2026-12-06] Teardown lane: an India listed company with a fetchable IR release or filing.** The last four were Zepto, Figma, Etsy and Robinhood, three of them US. Robinhood worked because one line in the filing carried a sharp tension; look for the same shape.
 
 ## Recently retired
+
+- Question-type, non-AI craft blog and fintech teardown hints (2026-11-29): acted on 2026-12-06 (guesstimate question added, Spotify Wrapped metric-definition post, Robinhood teardown from the 8-K and 10-Q).
 
 - Question-type, non-AI blog and marketplace/fintech teardown hints (2026-11-22): acted on 2026-11-29 (root_cause_analysis question added, WhatsApp scheduled-messages craft post, Etsy teardown from the 8-K and 10-Q).
 

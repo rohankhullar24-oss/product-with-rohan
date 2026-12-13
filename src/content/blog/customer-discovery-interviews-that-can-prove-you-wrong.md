@@ -1,115 +1,112 @@
 ---
-title: "How to Run Customer Discovery Interviews That Can Prove You Wrong"
-description: "A practical interview method for PMs: decide what would change your mind, recruit people who can disagree, ask for stories instead of predictions, and score what you heard before you fall in love with it."
+title: "Your Customer Said Yes. Why Did Nobody Use It?"
+description: "How to run discovery interviews that can tell you no: decide what would change your mind, ask for the last time it happened, and score it the same day."
 date: "2026-12-13"
+image: "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/blogs/customer-discovery-interviews/cover.png"
 ---
 
-Most discovery interviews go well. That is the problem.
+Picture this. You describe your idea to a customer. They lean in. "Oh, that would be really useful," they say. "I'd definitely use that."
 
-You describe the idea. The customer nods. They say it sounds useful, and they would definitely try it. You write "strong interest" in the notes and take it to planning. Three months later the feature ships and the same person has not opened it.
+You walk out buzzing. You write "strong interest" in your notes. Three months later the feature is live, and that same customer has never opened it.
 
-Nobody lied to you. You asked a question that has only one polite answer, about a future the other person cannot see, and they answered it kindly. An interview that could never have told you "no" did not tell you "yes" either.
+Did they lie to you? No. You asked a polite person a question with one polite answer, about a future they could not see.
 
-This is a method for running interviews where "no" is a possible result. It takes a little more preparation and about the same time in the room.
+> **The short version**
+>
+> 1. Before you book a call, write down what answer would stop the project.
+> 2. Ask about the last time the problem happened, not about your idea.
+> 3. Score each call the same day, using only things that already happened.
 
-## Why "would you use this?" fails
+![A cheerful "I'd definitely use that" next to what you needed to hear: what they did last Tuesday](https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/blogs/customer-discovery-interviews/cover.png)
 
-A stated intention is a weak forecast of behaviour. In 2006, Thomas Webb and Paschal Sheeran [pooled 47 experiments](https://pubmed.ncbi.nlm.nih.gov/16536643/) that had successfully changed what people intended to do, then measured what they did. A medium-to-large change in intention produced only a small-to-medium change in behaviour. The effect on intention was 0.66 and the effect on action was 0.36, in standard deviation units.
+## Why "would you use this?" lets you down
 
-Those studies were not about software, so do not turn the numbers into a conversion rate. Take the direction. Moving what someone says they will do is much easier than moving what they do, and a warm interview moves what they say.
+What people say they will do is a weak guide to what they do. In 2006, Thomas Webb and Paschal Sheeran [pooled 47 experiments](https://pubmed.ncbi.nlm.nih.gov/16536643/) that had successfully changed people's intentions, then checked their behaviour.
 
-User researchers have been blunt about this for years. Nielsen Norman Group's [guidance on interviewing users](https://www.nngroup.com/articles/interviewing-users/) warns that people are poor at predicting how they would use something they have not tried, and also unreliable when they recall how they used something before. Teresa Torres [advises against spending interview time on reactions to solutions](https://www.producttalk.org/story-based-customer-interviews/) at all, because "Would you use this?" invites polite or hopeful answers. Her alternative is to ask for a specific past instance.
+Intentions moved a medium-to-large amount. Behaviour moved much less.
 
-So the interview has one job: collect what happened. Testing whether your solution works belongs to a prototype or an experiment, later.
+![Bar chart: intention changed by 0.66 standard deviations, behaviour by 0.36](https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/blogs/customer-discovery-interviews/gap.png)
 
-## Step 1: Write down what would change your mind
+Those studies were not about software, so please don't turn them into a conversion rate. Just take the direction: it is far easier to change what someone says than what they do. A warm interview mostly changes what they say.
 
-Do this before you recruit anyone. Take the belief behind your idea and split it into claims that a story could contradict.
+This is why [Nielsen Norman Group warns](https://www.nngroup.com/articles/interviewing-users/) that people are poor at predicting how they would use something they have not tried. Teresa Torres [suggests asking for a specific past moment](https://www.producttalk.org/story-based-customer-interviews/) instead of reactions to your solution.
 
-Say you want to build automatic payment reminders for small distributors who sell on credit. The belief is "they struggle to collect payments." That cannot be contradicted, because everyone who sells on credit will agree with it. Break it down:
+So give the interview one job: find out what happened. You can test your solution later.
 
-- Chasing late payments takes the owner or a staff member real time every week.
-- The delay comes from the buyer forgetting, more than from the buyer disputing the bill or lacking cash.
-- The distributor has already tried to fix it in some way.
-- The distributor is willing to let software message their buyers.
+## 1. Decide what would change your mind
 
-Now write the result that would sink each one. "Fewer than half can describe a chase from the past two weeks." "Most late payments in the stories turn out to be disputes or cash shortages." "Nobody has tried anything." "Owners refuse to automate messages to their biggest buyers."
+Let's use one example all the way through. You want to build automatic payment reminders for small distributors who sell on credit.
 
-Show this list to your designer and your engineering lead. You want them to hold you to it when the notes start to look good. If you cannot write a single result that would stop the project, you are collecting support for a decision already made. Say so, and save everyone the calls. A [decision memo](https://productwithrohan.online/blogs/how-to-write-product-decision-memo) is the honest format for that.
+Your belief is "they struggle to collect payments." The trouble is that nobody can disagree with it. So break it into claims a real story could knock down:
 
-## Step 2: Recruit people who can disagree with you
+- Chasing late payments eats real time every week.
+- Buyers are late mostly because they forget.
+- The distributor has already tried to fix it.
+- They would let software message their buyers.
 
-The easiest people to reach are the ones who already like you: beta users, the customer who replies to every email, the account your sales lead calls friendly. They are useful for usability and poor for discovery.
+Now write the result that would sink each one. For example: "Most late payments turn out to be disputes or cash shortages." Or: "Nobody has tried anything."
 
-Screen on behaviour. For the distributor example, ask a short question by phone or form: "In the last month, did any buyer pay you more than a week late?" Then make sure the sample includes people who should not have the problem much, such as distributors who sell mostly for cash, and people who solved it another way, such as those who employ a collections person. Their answers show where the problem stops.
+Show the list to your designer and your tech lead, and ask them to hold you to it. If you cannot name one answer that would stop you, the decision is already made. Write a [decision memo](https://productwithrohan.online/blogs/how-to-write-product-decision-memo) and save everyone the calls.
 
-Sample size depends on how varied the group is. A widely cited [experiment by Guest, Bunce and Johnson](https://doi.org/10.1177/1525822X05279903) analysed 60 interviews with women in two West African countries and found that themes largely stopped being new within the first 12, with the broadest ones visible by six. That was a fairly similar group answering focused questions. Treat it as a starting point: run five or six within one segment, look at whether the last two told you anything new, and keep going if they did. If you have three segments, you need that for each.
+## 2. Invite people who can disagree with you
 
-## Step 3: Ask for the last time it happened
+The easiest people to reach already like you. That friendly account is great for usability testing and poor for discovery.
 
-Your discussion guide can fit on half a page. Start with one story prompt:
+Screen for behaviour instead. Ask: "In the last month, did any buyer pay you more than a week late?" Then add a few people who should not have the problem, such as cash-only sellers, and a few who solved it another way. They show you where the problem stops.
 
-"Tell me about the last time a payment came in late. Start from when you noticed."
+How many calls? In one [well-known study of 60 interviews](https://doi.org/10.1177/1525822X05279903), themes largely stopped being new within the first 12. That was a fairly similar group, so treat it as a rough guide. Start with five or six per segment and keep going while you are still hearing new things.
 
-Then follow the story in order. What did you do first? Then what? Who else got involved? What were you looking at? How did it end?
+## 3. Ask about the last time
 
-When the person drifts into generalities ("usually we just call them"), bring them back gently: "And that particular time, did you call?" The general version is tidier than what happened. The specific version contains the spreadsheet they keep on the side, the cousin who does the calling, and the buyer they never chase because he is too big to annoy. Those details are what you came for.
+Your whole guide can open with one line:
 
-A few swaps cover most of the damage:
+**"Tell me about the last time a payment came in late. Start from when you noticed."**
 
-| Instead of | Ask |
-| --- | --- |
-| Would you use automatic reminders? | What did you do the last time someone was late? |
-| How often does this happen? | How many are overdue today? Can we look? |
-| Is this a big problem for you? | What have you tried to fix it? |
-| Would you pay for this? | What does it cost you now, in money or hours? |
-| What features do you want? | Where did you get stuck that day? |
+Then follow the story. What did you do first? Who else got involved? What were you looking at? How did it end?
 
-For frequency, use data wherever you have it. Your logs, their ledger and their message history beat memory.
+When they drift into "usually we just call them", bring them back: "And that time, did you call?" The usual version is tidy. The real one has the side spreadsheet, the cousin who makes the calls, and the big buyer nobody dares to chase.
 
-## Step 4: Keep your idea out of the room
+![Swap these questions: ask what happened, not what they would do](https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/blogs/customer-discovery-interviews/swap.png)
 
-The moment you describe your solution, the interview changes. The person starts helping you. They suggest features, soften complaints that your idea does not address, and agree more.
+Keep your idea out of the room until the last five minutes, or leave it out. Once you pitch, people start helping you. They soften complaints and invent features to be kind.
 
-Keep the pitch to the last five minutes, or leave it out of the discovery round. If you do show something, mark that point in your notes and treat everything after it as feedback on a concept, a different kind of evidence.
+And when you hear something that breaks your belief, stay there. "You said the buyer hadn't forgotten. What was going on?" It feels awkward. It is often the best minute of the call.
 
-Watch your own reactions too. "Oh, that's great" after an answer that supports you teaches the person what you want. Use the same neutral follow-up whether the story helps you or hurts you: "What happened next?"
+## 4. Score it before you forget
 
-One more habit helps. When you hear the thing that contradicts your belief, stay on it longer than feels comfortable. "You said the buyer had not forgotten. What was going on?" Most interviewers move past this moment. It is often the most valuable thing in the hour.
+Within an hour, fill one row per call. For each claim, mark **supported**, **contradicted** or **not touched**. Add one line in the customer's own words.
 
-## Step 5: Score it the same day
+Only count things that happened. "I think it would save time" goes in a separate column and stays there.
 
-Within an hour of each call, fill one row against the claims from Step 1. Use three values only: the story supported the claim, contradicted it, or did not touch it. Add one sentence of evidence in the customer's words and note whether it came from a past event or from an opinion.
+It takes ten minutes. It also stops the team remembering two lovely quotes and forgetting six calls that showed nothing.
 
-Only past events count toward the decision. "I think it would save time" goes in a separate column and stays there.
+## 5. Decide, then ask for something real
 
-This takes ten minutes and prevents the usual failure, where the team remembers the two vivid quotes and forgets the six calls that showed nothing. Engineers who were not on the calls can read the table and argue with it, which is what you want. The same discipline that makes a [postmortem change what you ship](https://productwithrohan.online/blogs/how-to-run-a-product-postmortem) applies here: write down what happened before you write down what it means.
+Go back to the results you wrote in step one. Did any of them happen?
 
-## Step 6: Decide, then test what people do
+- **The problem is real, and shaped as you thought.** Build a small test.
+- **The problem is real, but different.** Buyers are disputing invoices, so reminders would annoy them. Build for disputes.
+- **The problem is mild.** People are fine with their workaround. Stop, and share the table.
 
-At the end of the round, read the sinking results you wrote in Step 1. Did any of them happen?
+Stopping is a good result. You just saved your team a quarter.
 
-There are three reasonable outcomes. The problem is real and shaped the way you thought: build a small test. The problem is real and shaped differently: in our example, buyers are holding payment over disputed invoices, so reminders would irritate them and a dispute tracker is the better bet. Or the problem is mild and people have a workaround they are content with: stop.
+If you carry on, ask for something that costs the customer a little. For reminders: "Send us this week's overdue list, and let us message five buyers by hand." That yes is worth more than twenty yeses on a call. It needs one person, one week and no code.
 
-Stopping is a result. Report it as one, with the table attached.
+## Steal this half-page before your next call
 
-If you continue, the next test should ask for something that costs the customer. Time, data, money, or a risk to a relationship. For reminders, that could be uploading this week's overdue list and letting you send messages by hand to five real buyers. A yes there is worth more than twenty yeses on a call. It is also cheap: no software, one person, one week.
+- **Belief:** one sentence.
+- **Claims:** three or four that a story could knock down.
+- **What would stop us:** one result for each claim.
+- **Who to call:** people with the problem, without it, and past it.
+- **Opening line:** "Tell me about the last time..."
+- **Follow-ups:** then what, who else, what were you looking at, how did it end.
+- **Same-day score:** supported, contradicted, not touched, plus a quote.
+- **Next test:** what the customer has to give up.
 
-## A half-page template
+Fill it in before the first call. After the calls, almost any result can be made to sound encouraging.
 
-Copy this before your next round.
-
-- **Belief we are testing:** one sentence.
-- **Claims:** three or four, each one a story could contradict.
-- **What would stop us:** one result per claim.
-- **Who we need:** people with the problem, people who should not have it, people who solved it another way.
-- **Opening prompt:** "Tell me about the last time..."
-- **Follow-ups:** what happened first, then what, who else, what were you looking at, how did it end.
-- **Same-day scoring:** supported, contradicted, not touched, plus the quote.
-- **Next test if we pass:** what the customer has to give up.
-
-The point of the page is that it is written before the first call. After the calls, you will be able to explain any result as encouraging. Before them, you cannot.
+So here is my question for you: what is the last interview answer that changed your plan?
 
 ## Practice this with the Handbook
 
-If you want more practice on the same kind of product thinking, for interviews or for the job, the Product With Rohan Handbook (337 pages across five volumes) is here: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).
+If you want more practice on this kind of product thinking, for interviews or for the job, the Product With Rohan Handbook (337 pages across five volumes) is here: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).

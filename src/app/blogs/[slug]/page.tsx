@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
+import { ReadNext, articleMarkdownExtras, readingMinutes, socialImages } from "@/components/ArticleExtras";
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -17,7 +18,7 @@ export async function generateMetadata({
   const post = getPostBySlug(slug);
   const url = `https://productwithrohan.online/blogs/${slug}`;
 
-  return {
+  return socialImages(post, {
     title: `${post.title} | Rohan Khullar`,
     description: post.description,
     keywords: ["blog", "product management", "AI", "technology"],
@@ -30,11 +31,10 @@ export async function generateMetadata({
       siteName: "Product with Rohan",
     },
     twitter: {
-      card: "summary",
       title: post.title,
       description: post.description,
     },
-  };
+  });
 }
 
 export default async function BlogPostPage({
@@ -53,7 +53,7 @@ export default async function BlogPostPage({
         </Link>
 
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
-          {post.date}
+          {post.date} · {readingMinutes(post.content)} min read
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">{post.title}</h1>
         <p className="mt-3 text-slate dark:text-slate-400">{post.description}</p>
@@ -62,6 +62,7 @@ export default async function BlogPostPage({
           <ReactMarkdown
             remarkPlugins={[remarkGfm]}
             components={{
+              ...articleMarkdownExtras,
               h1: (props) => <h1 className="mt-8 text-2xl font-semibold text-navy dark:text-white" {...props} />,
               h2: (props) => <h2 className="mt-8 text-xl font-semibold text-navy dark:text-white" {...props} />,
               h3: (props) => <h3 className="mt-6 text-lg font-semibold text-navy dark:text-white" {...props} />,
@@ -103,6 +104,8 @@ export default async function BlogPostPage({
             </Link>
           </div>
         </div>
+
+        <ReadNext slug={slug} basePath="/blogs" />
       </article>
     </main>
   );

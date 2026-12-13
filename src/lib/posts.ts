@@ -9,6 +9,7 @@ export type PostFrontmatter = {
   description: string;
   date: string;
   category?: string;
+  image?: string;
 };
 
 export type Post = PostFrontmatter & {

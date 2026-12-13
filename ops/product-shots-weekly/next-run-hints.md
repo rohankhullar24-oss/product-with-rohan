@@ -22,13 +22,15 @@ Rules the advisor must follow when writing this file:
 
 ## Open hints
 
-- **[2026-12-06] Question type: product_sense is next.** guesstimate was added 2026-12-06. product_sense has the oldest newest row among the types still at 6 (last added 2026-10-24); confirm with `select type, count(*), max(created_at) from public.shots_questions group by type order by 2, 3`.
+- **[2026-12-13] Question type: product_critique is next.** product_sense was added 2026-12-13. product_critique, prioritization and behavioral sit at 6 rows, and product_critique has the oldest newest row (2026-10-25); confirm with `select type, count(*), max(created_at) from public.shots_questions group by type order by 2, 3`.
 
-- **[2026-12-06] Blog lane: stay with evergreen craft, next on a non-metrics workflow.** This run covered metric definitions (Spotify Wrapped hook) after several metrics posts already on the site, so next try discovery interviews or running a stakeholder review. Avoid reorg, layoff and buyout subjects.
+- **[2026-12-13] Blog lane: evergreen craft, running a stakeholder review.** Discovery interviews was covered on 2026-12-13, so take the other non-metrics workflow suggested on 12-06. Avoid reorg, layoff and buyout subjects.
 
-- **[2026-12-06] Teardown lane: an India listed company with a fetchable IR release or filing.** The last four were Zepto, Figma, Etsy and Robinhood, three of them US. Robinhood worked because one line in the filing carried a sharp tension; look for the same shape.
+- **[2026-12-13] Teardown lane: a listed company outside marketplaces, with a results release and call transcript.** IndiaMART worked because the filing showed revenue up while paying suppliers fell, and the call transcript gave management's own reason. Look for two filed numbers that move in opposite directions.
 
 ## Recently retired
+
+- Question-type, evergreen craft blog and India filing teardown hints (2026-12-06): acted on 2026-12-13 (product_sense question added, customer discovery interviews post, IndiaMART teardown from the BSE results release and call transcripts).
 
 - Question-type, non-AI craft blog and fintech teardown hints (2026-11-29): acted on 2026-12-06 (guesstimate question added, Spotify Wrapped metric-definition post, Robinhood teardown from the 8-K and 10-Q).
 

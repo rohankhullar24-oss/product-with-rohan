@@ -85,11 +85,15 @@ most comments. So every post from now on:
    name an employer. With no real story available, write it without one and say so in one line
    of the report.
 
-Also standing (2026-11-08): alternate week to week between this run's blog article and this run's
-teardown (read `linkedin-cta-log.md` and post the type that was NOT posted most recently; if
-unclear, post the article). NO MENTION of the Handbook or Product Shots in the post or its
-comment until Rohan says otherwise. Lean Stage 3 topics toward evergreen subjects and the
-changing role of the PM.
+**THREE POSTS A WEEK (2026-12-13, Rohan, in-session).** This replaces the old article/teardown
+alternation. Each Sunday run prepares all three and queues them; a separate scheduled task
+("LinkedIn queue poster") publishes each on its day at about 16:00 IST:
+Wednesday the article, Thursday the teardown, Friday the Shots question. The Sunday run never
+posts to LinkedIn itself. The Shots post asks the question as a PM interview question: it does
+not name or pitch Product Shots, never gives away any of the answer, and its first comment holds
+only the dashboard link `https://productwithrohan.online/productshot/dashboard`. No Handbook
+mention anywhere on LinkedIn, and no Product Shots mention in post or comment text, until Rohan
+says otherwise. Lean Stage 3 topics toward evergreen subjects and the changing role of the PM.
 
 **HANDBOOK CTA IS REQUIRED ON BLOG POSTS (2026-11-01, Rohan, in-session).** Every blog post
 ends with a short closing section that points to the Handbook
@@ -233,7 +237,21 @@ Posts are markdown in `src/content/blog/*.md`. This one file powers both
    ---
    ```
    Today's date. Filename = kebab-case slug, no collision.
-8. Length: 1,500-3,000 words. The gate hard-fails below 1,200.
+8. Length: 1,000-1,600 words. The gate hard-fails below 1,000. Shorter and clearer beats longer.
+8b. **Reader-first standard (2026-12-13, Rohan: articles were not friendly or engaging).** Write
+   as a PM with ten years in the job talking to one colleague, without claiming experiences that
+   did not happen (a scene must read as hypothetical: "Picture this"). The gate enforces the
+   starred items.
+   - Title about a problem the reader has, under 70 characters.
+   - Open on a short concrete scene or a surprising number, in "you" language.
+   - *A `> **The short version**` box of three numbered takeaways near the top.
+   - *At least two images with descriptive alt text: a diagram, chart or before/after table
+     drawn as HTML and screenshotted with Playwright (1200px wide), from this post's own facts.
+     No stock or decorative pictures. Upload to `newsletter-images/blogs/<slug>/`. Also set
+     frontmatter `image:` to the first one (1200x630).
+   - *Short paragraphs (no paragraph over 90 words), plain words, one running example.
+   - Take a clear position, something the reader can steal (template or checklist), and end on
+     one question, before the Handbook section.
 9. **End the post with a Handbook section (required from 2026-11-01, see Standing rules).**
    A short closing section, one to three sentences tied to the post's topic, linking
    https://productwithrohan.online/handbook. It is the last thing in the post. The gate
@@ -317,15 +335,14 @@ stage's `teardowns.ts` entry instead of building its own.
 One LinkedIn post per run, drafted and gated the same way everything else in this pipeline
 is — no stage here posts on faith.
 
-0. Format is set by the LINKEDIN ENGAGEMENT FORMAT standing rule at the top. Follow it exactly.
-1. **Pick the type** by alternation (article or teardown, the one not posted last). Open on the
-   most concrete number or tension in it. Read `linkedin-cta-log.md`'s last ~10 entries so the
-   hook and question are not a repeat.
-2. **Write three files in scratch:** the post (no URL, ends with the quick-choice question,
-   then hashtags), the first comment (one short label plus the one article or teardown URL), and
-   the card. Build the card as HTML at 1200x1500 and screenshot it to PNG with Playwright, then
-   look at the PNG and fix any clipped or unreadable text. Every number on it must match the
-   source article or teardown.
+0. Format is set by the LINKEDIN ENGAGEMENT FORMAT and THREE POSTS A WEEK rules at the top.
+1. **Write three posts:** article, teardown, Shots question. Open each on the most concrete
+   number, scene or tension in it. Read `linkedin-cta-log.md`'s last ~10 entries so hooks and
+   questions do not repeat.
+2. **For each, write three files in scratch:** the post (no URL, ends with the quick-choice
+   question, then hashtags), the first comment (one short label plus that one URL), and a card.
+   Build each card as HTML at 1200x1500, screenshot it to PNG with Playwright, look at it and fix
+   clipped or unreadable text. Every number on it must match its source.
 3. Draft through `anthropic-skills:writer`, then both `anthropic-skills:humanizer` and
    `anthropic-skills:anti-ai`, then a final `anthropic-skills:ogilvy-audit` pass, revised to
    address its findings — same pipeline as the blog post and teardown copy.
@@ -336,35 +353,15 @@ is — no stage here posts on faith.
    <comment.txt> --image <card.png> --blogurl <article-or-teardown-url> --ctalog
    linkedin-cta-log.md`. Fix and re-run once on a failure; a second failure stops this stage
    only (see Stop conditions).
-6. **Posting mechanism (confirmed working 2026-09-08).** Post via Composio's LinkedIn
-   toolkit: `LINKEDIN_GET_MY_INFO` to resolve the author URN (`urn:li:person:a7RZ6Boa5m`,
-   account id `linkedin_missay-tied` — the `is_default: true` connected account; three
-   LinkedIn accounts are connected under this Composio integration, all the same person,
-   but this is the one to use unless Rohan says otherwise), then
-   `LINKEDIN_CREATE_LINKED_IN_POST` with `visibility: PUBLIC`, `lifecycleState: PUBLISHED`,
-   and the gate-passed text as `commentary`, with the card attached: `upload_local_file` the PNG
-   in the Composio workbench to get its `s3key`, then pass `images: [{name, mimetype:
-   'image/png', s3key}]` (fallback `LINKEDIN_REGISTER_IMAGE_UPLOAD`). If the image will not
-   upload, post without it and say so in the report. Confirm success from the tool response (a
-   `urn:li:share:...` id comes back). **In a scheduled/unattended run, a passing
-   `check.mjs social --platform linkedin` gate is sufficient to publish — no chat
-   confirmation is available or required, exactly like Stage 3's blog post and Stage 4's
-   teardown, which also auto-publish on a passing gate with nobody in the loop.** The
-   interactive confirmation that happened the first time this stage ran (2026-09-08, run
-   with Rohan present in chat) was because that was an ad hoc same-session request, not
-   because this stage requires it going forward. If Composio's LinkedIn connection is ever
-   inactive or the publish call errors, treat it like any other missing-connector case:
-   **do not fake success.** Save the finished, gate-passed draft to the session scratchpad
-   (not the repo), log the CTA phrasing to `linkedin-cta-log.md` anyway (still useful for
-   next run's rotation check), and report clearly that the post is drafted and gated but
-   not published.
-6b. **First comment with the link.** Right after a successful post, call
-   `LINKEDIN_CREATE_COMMENT_ON_POST` (account `linkedin_missay-tied`, actor
-   `urn:li:person:a7RZ6Boa5m`, `target_urn` and `object` both set to the `urn:li:share:...`
-   id the post call returned) with the gate-passed comment text. Retry once on failure; if it
-   still fails, say so in the report and give Rohan the comment to paste.
-7. On a successful post, append one line to `linkedin-cta-log.md` (newest entry at top,
-   keep only the last ~10) recording the CTA angle and hook used, per the existing log format.
+6. **Queue, do not post.** Upload each card to the public Supabase bucket `newsletter-images`
+   as `linkedin/<post date>-<type>.png` and confirm it returns 200. Then add three entries to
+   `ops/product-shots-weekly/linkedin-queue.json` (a JSON array), dated the coming Wednesday,
+   Thursday and Friday: `{"date": "YYYY-MM-DD", "type": "article|teardown|shots", "post": "...",
+   "comment": "...", "image_url": "...", "status": "queued"}`. `post` and `comment` are the exact
+   gate-passed text. Drop entries older than three weeks. The Shots gate also takes
+   `--noanswer <answer.txt>`. A post that fails its gate twice is left out; queue the others.
+7. Commit the queue with the end-of-run state commit and list the three hooks and dates in the
+   report. The poster task logs each post to `linkedin-cta-log.md` once it is live.
 
 ## Stage 6: Health check
 

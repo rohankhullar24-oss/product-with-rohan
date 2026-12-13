@@ -280,11 +280,22 @@ async function checkBlog() {
 
   // --- length ------------------------------------------------------------
   const words = body.split(/\s+/).filter(Boolean).length;
-  if (words < 1200) fail('length', `${words} words — below the 1200 floor`);
+  if (words < 1000) fail('length', `${words} words — below the 1000 floor`);
   else if (words > 4000) warn('length', `${words} words — unusually long, check it isn't padded`);
   else pass('length', `${words} words`);
 
   // --- structure ---------------------------------------------------------
+  // --- reader-first standard (2026-12-13) ---------------------------------
+  const images = [...body.matchAll(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)/g)];
+  if (images.length < 2) fail('images', `${images.length} image(s); a post needs at least 2`);
+  else if (images.some((i) => i[1].trim().length < 10)) fail('images', 'every image needs descriptive alt text');
+  else pass('images', `${images.length} images with alt text`);
+  if (!/^>\s*\*\*The short version\*\*/m.test(body.slice(0, 1500))) fail('short-version', 'add a "> **The short version**" box near the top');
+  else pass('short-version', 'summary box near the top');
+  const longParas = body.split(/\n\s*\n/).filter((p) => !/^\s*([|>#!\-*]|\d+\.)/.test(p) && p.split(/\s+/).filter(Boolean).length > 90);
+  if (longParas.length) fail('paragraphs', `${longParas.length} paragraph(s) over 90 words, e.g. "${longParas[0].slice(0, 60)}..."`);
+  else pass('paragraphs', 'no paragraph over 90 words');
+
   const headers = (body.match(/^##\s+/gm) || []).length;
   if (headers < 3) fail('structure', `only ${headers} section header(s) — needs at least 3`);
   else pass('structure', `${headers} sections`);

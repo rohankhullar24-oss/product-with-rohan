@@ -153,6 +153,16 @@ export const teardowns: Teardown[] = [
       "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/teardowns/robinhood-teardown-pm-lens.png",
     publishedDate: "2026-12-06",
   },
+  {
+    slug: "indiamart-teardown-pm-lens",
+    company: "IndiaMART",
+    eyebrow: "Product Teardown - B2B Marketplace - December 2026",
+    headline: "IndiaMART earns more from fewer sellers. Its cheapest tier keeps leaving, so it is holding back on new ones.",
+    dek: "Standalone revenue rose 8% to Rs 389 crore in the September 2026 quarter while paying suppliers fell to 217,000 from 222,000. Management says it will push new sign-ups once Silver churn improves.",
+    image:
+      "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/teardowns/indiamart-teardown-pm-lens.png",
+    publishedDate: "2026-12-13",
+  },
 ];
 
 export function getTeardowns(): Teardown[] {

@@ -11,11 +11,7 @@ export default function StructuredData() {
       "https://www.instagram.com/product.with.rohan/",
     ],
     jobTitle: "Product Manager",
-    worksFor: {
-      "@type": "Organization",
-      name: "B2B Fintech",
-    },
-    description: "Product Manager with 4+ years driving product strategy for B2B fintech",
+    description: "Product Manager with 4+ years driving product strategy for B2B platforms",
   };
 
   return (

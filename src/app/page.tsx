@@ -9,13 +9,13 @@ import Footer from "@/components/Footer";
 export const metadata: Metadata = {
   title: "Rohan Khullar | Product Manager | AI & Growth Strategy",
   description:
-    "Product Manager with 4+ years driving product strategy for B2B fintech. Expertise in platform growth, payments, and AI automation. 600K+ users, ₹7Cr GMV, 73% conversion.",
+    "Product Manager with 4+ years driving product strategy for B2B platforms. Expertise in platform growth, payments, and AI automation. 600K+ users, ₹7Cr GMV, 73% conversion.",
   openGraph: {
     type: "website",
     url: "https://productwithrohan.online",
     title: "Rohan Khullar | Product Manager",
     description:
-      "Product Manager with 4+ years driving product strategy for B2B fintech.",
+      "Product Manager with 4+ years driving product strategy for B2B platforms.",
   },
 };
 

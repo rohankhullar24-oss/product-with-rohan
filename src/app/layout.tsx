@@ -19,12 +19,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Rohan Khullar | Product Manager | AI & Growth Strategy",
   description:
-    "Product Manager with 4+ years driving product strategy for B2B fintech. Expertise in platform growth, payments, and AI automation. 600K+ users, ₹7Cr GMV, 73% conversion.",
+    "Product Manager with 4+ years driving product strategy for B2B platforms. Expertise in platform growth, payments, and AI automation. 600K+ users, ₹7Cr GMV, 73% conversion.",
   keywords: [
     "Product Manager",
     "Product Strategy",
     "B2B SaaS",
-    "Fintech",
     "Growth",
     "AI Automation",
     "Platform",
@@ -40,13 +39,13 @@ export const metadata: Metadata = {
     siteName: "Product with Rohan",
     title: "Rohan Khullar | Product Manager | AI & Growth Strategy",
     description:
-      "Product Manager with 4+ years driving product strategy for B2B fintech. Expertise in platform growth, payments, and AI automation.",
+      "Product Manager with 4+ years driving product strategy for B2B platforms. Expertise in platform growth, payments, and AI automation.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Rohan Khullar | Product Manager",
     description:
-      "Product Manager with 4+ years driving product strategy for B2B fintech.",
+      "Product Manager with 4+ years driving product strategy for B2B platforms.",
   },
   robots: {
     index: true,

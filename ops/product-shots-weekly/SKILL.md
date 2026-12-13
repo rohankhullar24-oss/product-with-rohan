@@ -492,7 +492,7 @@ Send a `PushNotification` on **every** run, successes included. The point is tha
 becomes meaningful: if Rohan gets nothing on a Sunday morning, something is wrong. Under
 200 characters, one line, lead with anything actionable:
 
-- All good: `Shots ✓ News 3 ✓ Blog live ✓ Teardown live ✓ LinkedIn posted ✓ Repo health: 0 failing, 2 stale branches, 1 Dependabot PR · 1 proposal open`
+- All good: `Shots ✓ News 3 ✓ Blog live ✓ Teardown live ✓ LinkedIn 3 queued ✓ Repo health: 0 failing, 2 stale branches, 1 Dependabot PR · 1 proposal open`
 - LinkedIn drafted but not posted (no connector): `Shots ✓ News 3 ✓ Blog live ✓ Teardown live ✓ LinkedIn: drafted, not posted (no connector) · Repo health: all clear`
 - Something blocked: `BLOCKED: blog failed render check. Post pushed but not live.`
 - Repo health flags something: `Shots ✓ News 3 ✓ Blog live ✓ Teardown live ✓ Repo health: CI failing on master (deploy.yml, 3 runs) — check GitHub`

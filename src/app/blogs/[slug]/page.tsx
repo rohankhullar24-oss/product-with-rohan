@@ -94,7 +94,7 @@ export default async function BlogPostPage({
           <div>
             <p className="font-semibold text-navy dark:text-white">Rohan Khullar</p>
             <p className="mt-1 text-sm text-slate dark:text-slate-400">
-              Product Manager building growth, platform, and AI-led automation products in fintech.
+              Product Manager working on monetization, platform and AI-led automation products.
             </p>
             <Link
               href="/#projects"

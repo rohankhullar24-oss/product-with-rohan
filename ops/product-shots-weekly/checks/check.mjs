@@ -11,7 +11,8 @@
  *
  * Usage:
  *   node check.mjs blog        --file <post.md> --blogdir <dir> [--date YYYY-MM-DD]
- *   node check.mjs social      --platform substack|linkedin --file <text.txt> --ctalog <log.md>
+ *   node check.mjs social      --platform substack|linkedin --file <text.txt> --blogurl <url> --ctalog <log.md>
+ *                              (linkedin also needs --comment <first-comment.txt> --image <card.png>)
  *                              [--blogurl <url>] [--noanswer <answer_markdown.txt>]
  *   node check.mjs recipients  --file <payload.json>
  *   node check.mjs news        --file <items.json> --existing <urls.json>
@@ -406,7 +407,12 @@ function checkSocial() {
   const ctalog = argOf('ctalog', false);
   const blogUrl = argOf('blogurl', false);
   const noAnswerFile = argOf('noanswer', false); // e.g. Note 2: the Shots teaser must never leak answer_markdown
+  const commentFile = argOf('comment', false);
+  const imageFile = argOf('image', false);
   const text = readOrDie(file).trim();
+  // every link-like token, including bare "www." or site-domain mentions
+  const linksIn = (s) => (s.match(/(?:https?:\/\/|www\.|productwithrohan\.online)\S*/gi) || [])
+    .map((u) => u.replace(/[).,;:!?'"]+$/, ''));
 
   if (!LIMITS[platform]) {
     console.error(`--platform must be one of: ${Object.keys(LIMITS).join(', ')}`);
@@ -420,31 +426,52 @@ function checkSocial() {
   else if (platform === 'substack' && len > 490) warn('length', `${len} chars — very close to the 500 ceiling`);
   else pass('length', `${len}/${LIMITS[platform]} chars`);
 
-  // --- required URLs present verbatim -----------------------------------
+  // --- links ------------------------------------------------------------
+  const links = linksIn(text);
   if (platform === 'linkedin') {
-    // From 2026-11-08 (Rohan) the LinkedIn body carries exactly one link: the article. No
-    // Handbook, no Product Shots mention, no first comment. --blogurl is the one link: the article URL
-    // or, on teardown weeks, the teardown page URL (the URL itself is exempt from the Shots-mention check).
-    const bodyUrls = text.match(/https?:\/\/\S+/g) || [];
-    if (bodyUrls.length !== 1) fail('link-count', `LinkedIn body has ${bodyUrls.length} link(s); it must have exactly one (the article)`);
-    else pass('link-count', 'one link in the body');
-    if (!blogUrl) fail('required-urls', 'pass --blogurl <article url> for the LinkedIn post');
-    else if (!text.includes(blogUrl)) fail('required-urls', `body is missing the article URL (${blogUrl})`);
-    else pass('required-urls', 'article link in the body');
-  } else {
-    if (!text.includes(REQUIRED_URLS.shots)) fail('required-urls', `missing the Product Shots URL (${REQUIRED_URLS.shots})`);
-    else pass('required-urls', 'Product Shots link present');
+    // From 2026-12-13 (Rohan): no link in the body (link posts get less reach). The one link,
+    // --blogurl (article or teardown page), lives in the first comment.
+    if (links.length) fail('link-count', `LinkedIn body has ${links.length} link(s); it must have none (the link goes in the first comment)`);
+    else pass('link-count', 'no link in the body');
 
-    if (blogUrl) {
-      if (!text.includes(blogUrl)) fail('required-urls', `missing this run's blog URL (${blogUrl})`);
-      else pass('required-urls', 'blog link present');
+    const comment = commentFile ? readOrDie(commentFile).trim() : '';
+    const commentLinks = linksIn(comment);
+    if (!blogUrl) fail('first-comment', 'pass --blogurl <article or teardown url>');
+    else if (!commentFile) fail('first-comment', 'pass --comment <first-comment.txt>');
+    else if (commentLinks.length !== 1 || commentLinks[0] !== blogUrl) fail('first-comment', `first comment must hold exactly one link, ${blogUrl}; found ${commentLinks.join(', ') || 'none'}`);
+    else if (/handbook|product\s*shots?|shots (question|dashboard)/i.test(comment.replace(/https?:\/\/\S+/g, ''))) fail('first-comment', 'first comment must not mention the Handbook or Product Shots');
+    else pass('first-comment', 'one link in the first comment');
+
+    // ends (before hashtags) on a question that offers a choice
+    const body = text.replace(/(\s*#\w+)+\s*$/, '').trim();
+    const last = body.split(/\n\s*\n/).pop() || '';
+    const hasOptions = /^\s*A[.)]\s/m.test(body) && /^\s*B[.)]\s/m.test(body);
+    if (!body.endsWith('?')) fail('choice-question', 'the post must end with a question, before the hashtags');
+    else if (!hasOptions && !/\bor\b/i.test(last)) fail('choice-question', 'give a quick choice: A./B. option lines, or an "X or Y?" question');
+    else pass('choice-question', 'ends with a quick-choice question');
+
+    // image card: PNG, 1200x1500
+    if (!imageFile) fail('image', 'pass --image <card.png>; every LinkedIn post carries an image');
+    else if (!existsSync(imageFile)) fail('image', `${imageFile} not found`);
+    else {
+      const b = readFileSync(imageFile);
+      const isPng = b.length > 24 && b.toString('ascii', 1, 4) === 'PNG';
+      const w = isPng ? b.readUInt32BE(16) : 0;
+      const h = isPng ? b.readUInt32BE(20) : 0;
+      if (w !== 1200 || h !== 1500) fail('image', isPng ? `card is ${w}x${h}; it must be 1200x1500` : 'card is not a PNG');
+      else pass('image', '1200x1500 PNG');
     }
+  } else {
+    // From 2026-12-13 (Rohan): exactly one link per Substack note.
+    if (links.length !== 1) fail('link-count', `Substack note has ${links.length} link(s); it must have exactly one`);
+    else if (!links[0].startsWith('https://productwithrohan.online/')) fail('link-count', `the link must be a productwithrohan.online URL, got ${links[0]}`);
+    else if (blogUrl && links[0] !== blogUrl) fail('link-count', `the note's link is ${links[0]}, expected ${blogUrl}`);
+    else pass('link-count', 'exactly one link');
   }
 
   // --- banned content ------------------------------------------------------
   // Handbook is allowed again everywhere except LinkedIn (reversed 2026-09-20) — this
   // is now the ONLY surface still gated on it.
-  // From 2026-11-01 the LinkedIn post must mention and link the Handbook (it used to be banned there).
   if (platform === 'linkedin') {
     // From 2026-11-08 (Rohan): no Handbook and no Product Shots mention on LinkedIn for now.
     if (/handbook/i.test(text)) fail('no-handbook', 'LinkedIn post must not mention the Handbook (paused 2026-11-08)');

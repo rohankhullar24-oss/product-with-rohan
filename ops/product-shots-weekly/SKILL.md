@@ -52,12 +52,12 @@ node check.mjs blog       --file <post.md> --blogdir <dir> --date <YYYY-MM-DD>
 node check.mjs news       --file <items.json> --existing <urls.json>
 node check.mjs published  --url <url> --expect "<title substring>"
 node check.mjs recipients --file <payload.json>     # used by the separate digest task
-node check.mjs social      --platform linkedin --file <post.txt> --ctalog <linkedin-cta-log.md>
+node check.mjs social      --platform linkedin --file <post.txt> --comment <comment.txt> --image <card.png> --blogurl <url> --ctalog <linkedin-cta-log.md>
+node check.mjs social      --platform substack --file <note.txt> --blogurl <the note's one link>
 ```
 
-The `teardown` check stage and the `social --platform linkedin` check are used by this job's
-Stage 4 and Stage 5 (below). `social --platform substack` is used by
-`product-shots-teardown-substack`, not this job.
+The `teardown` check stage and the two `social` checks are used by this job's Stage 4,
+Stage 5 and Stage 6c (below).
 
 Exit 0 = publish. Exit 1 = blocked, fix and re-run. Write scratch files (drafts, JSON
 payloads) to the session scratchpad, never into the repo or this directory.
@@ -66,35 +66,36 @@ payloads) to the session scratchpad, never into the repo or this directory.
 
 **HANDBOOK — BACK ON, CAN BE USED (reversed 2026-09-20, was discontinued 2026-07-13).**
 Rohan reversed the discontinuation in-session: the Handbook can now be mentioned, linked,
-or priced again in blog posts, teardowns, and digest email. The LinkedIn carve-out that
-used to sit here was superseded on 2026-11-01 by the Handbook CTA rule below.
+or priced again in blog posts, teardowns, and digest email. LinkedIn is the exception: see the
+LinkedIn rule below.
 
-**LINKEDIN IS ARTICLE-ONLY, NO HANDBOOK, NO PRODUCT SHOTS (2026-11-08, Rohan, in-session). THIS
-SUPERSEDES EVERY LINKEDIN RULE BELOW.** Rohan noticed the last three weeks only posted teardowns
-and that evergreen and changing-PM topics work best on LinkedIn. From the next run: (1) Stage 5
-ALTERNATES week to week between this run's blog article and this run's teardown (Rohan,
-2026-11-08: "alternate between teardown and article"). Read `linkedin-cta-log.md`; post the type
-that was NOT posted most recently. The 2026-11-08 run posted both, so the next run (2026-11-15)
-posts the article, then the teardown, and so on. If the log is unclear, post the article;
-(2) the body carries exactly one link (the article URL, or the teardown page URL on teardown
-weeks) and nothing else: no
-Handbook mention or link, no Product Shots or Shots dashboard mention, no first comment; (3) lean
-Stage 3 topic choice toward evergreen subjects and the changing role of the PM, because that is
-what performs on LinkedIn. The gate enforces (2). (4) NO MENTION of the Handbook or Product Shots in any LinkedIn post, in any form, until Rohan says otherwise (2026-11-08); every LinkedIn post has exactly one link. (5) On teardown weeks the post must carry the teardown infographic PNG as an image attached to the post (Rohan, 2026-11-08). Mechanism: in the Composio workbench download the PNG from the entry's `image` URL, call `upload_local_file` to get its `s3key`, then pass `images: [{name: '<slug>.png', mimetype: 'image/png', s3key: <s3key>}]` to `LINKEDIN_CREATE_LINKED_IN_POST`; if that errors, try `LINKEDIN_REGISTER_IMAGE_UPLOAD` and attach the returned asset. Confirm the post response, then report whether the image attached. If the image will not upload, or LinkedIn crops it badly, skip the image: post the teardown with just its one link and no photo (Rohan, 2026-11-08: "just paste link, leave photo for now"), and say in the report that the image was left off and why. The gate cannot check the image, so this step is on the run. The Handbook closing section on blog posts is
-unchanged.
+**LINKEDIN ENGAGEMENT FORMAT (2026-12-13, Rohan, in-session). THIS IS THE ONLY LINKEDIN FORMAT
+RULE.** Rohan said the old posting flow was not getting engagement. His recent posts drew 1 to 5
+reactions each, and a 2026 Metricool study of 673,658 posts found that personal-profile posts
+with a link get 27% fewer impressions and 20% fewer interactions, while image posts get the
+most comments. So every post from now on:
+1. **No link in the body.** The article or teardown URL goes in the first comment, which holds
+   exactly that one link and no other.
+2. **Has an image:** a 1200x1500 card with large type, readable on a phone, showing the post's
+   sharpest numbers or the choice it asks about. Do not attach the tall teardown infographic.
+3. **Ends with a quick-choice question** (A/B/C, or either/or) that someone can answer in one
+   line. No open reflective questions.
+4. **Uses first person only for things Rohan has actually said** (for example in
+   `next-run-hints.md`). Never invent an experience, never include anything confidential, never
+   name an employer. With no real story available, write it without one and say so in one line
+   of the report.
 
-**HANDBOOK CTA IS REQUIRED ON BLOG POSTS (LinkedIn part suspended 2026-11-08) (2026-11-01, Rohan, in-session).**
-From the next run on: (1) every blog post ends with a short closing section that points to
-the Handbook (https://productwithrohan.online/handbook; 337 pages, five volumes, a one-time
-price on the page) in a sentence or two tied to that post's topic, and it is the last thing
-in the post; (2) every LinkedIn post mentions the Handbook and links
-https://productwithrohan.online/handbook in the body; (3) the article link (the blog URL, or
-the teardown page when the teardown is the angle) and the Shots dashboard link go in the
-first comment on the LinkedIn post, not in the body. The body carries exactly one link: the
-Handbook. NEVER state or hint at the Handbook's price on LinkedIn (no amount,
-currency, "one-time", "free", "cheap", discount wording), because Rohan changes it from time
-to time; the gate fails it. This supersedes the old LinkedIn Handbook ban and Stage 3 step 9's
-"don't force one". The gates enforce it. Teardown entries are unaffected.
+Also standing (2026-11-08): alternate week to week between this run's blog article and this run's
+teardown (read `linkedin-cta-log.md` and post the type that was NOT posted most recently; if
+unclear, post the article). NO MENTION of the Handbook or Product Shots in the post or its
+comment until Rohan says otherwise. Lean Stage 3 topics toward evergreen subjects and the
+changing role of the PM.
+
+**HANDBOOK CTA IS REQUIRED ON BLOG POSTS (2026-11-01, Rohan, in-session).** Every blog post
+ends with a short closing section that points to the Handbook
+(https://productwithrohan.online/handbook; 337 pages, five volumes, a one-time price on the
+page) in a sentence or two tied to that post's topic, and it is the last thing in the post.
+This does not apply to LinkedIn (see the LinkedIn rule above) or to teardown entries.
 
 **REORG AND LAYOFFS ARE RETIRED SUBJECTS — NEVER PICK EITHER AGAIN (2026-09-20).** Rohan
 flagged in-session that three blog posts on reorgs landed within four weeks (Meta/Expedia
@@ -109,13 +110,6 @@ news item can be cited (e.g. a layoff headline used as a hook for a post about s
 unrelated to reorgs/layoffs), but neither may ever be the subject the post is built
 around. This overrides any older or future next-run-hint that points toward a reorg or
 layoff angle; if one is ever written by mistake, this standing rule wins.
-
-**LINKEDIN CONTENT SOURCE (2026-09-20).** A LinkedIn post must be about this run's blog
-article or this run's teardown/product shot, whichever is the stronger post that week —
-Stage 5 picks one, not a blend of both, and judges "stronger" the same way it already
-judges a hook (which has the sharper tension, the more concrete stat, the clearer
-practical takeaway). It must mention and link the Handbook (see the Handbook CTA rule above);
-the article link goes in the first comment.
 
 **LINKEDIN IS BACK IN THIS JOB (rejoined 2026-09-08).** Removed entirely on 2026-08-13, now
 reinstated at Rohan's explicit request in chat (not inferred from `linkedin-cta-log.md` or run
@@ -323,25 +317,15 @@ stage's `teardowns.ts` entry instead of building its own.
 One LinkedIn post per run, drafted and gated the same way everything else in this pipeline
 is — no stage here posts on faith.
 
-0. **From 2026-11-08 the angle alternates between this run's blog article and this run's teardown
-   (see the standing rule at the top; log which one in `linkedin-cta-log.md`). Steps 1, 2, 5 and 6b below are superseded: no Handbook, no Shots mention, one link
-   (the article URL, or the teardown page URL) in the body, no first comment. Gate with
-   `check.mjs social --platform linkedin --file <post.txt> --blogurl <that-url> --ctalog linkedin-cta-log.md`.**
-1. **(Superseded by step 0.) Pick the angle: blog article or teardown/product shot, whichever is stronger this
-   week (2026-09-20).** Stage 5 picks one, not a blend of both — judge "stronger" the
-   way a hook gets judged anywhere else in this pipeline: sharper tension, a more
-   concrete stat, a clearer practical takeaway. If the blog post wins, lead with its
-   core tension or a News item and tie it to the live Shots question as the CTA (name
-   the specific question type, frame it as worth a few minutes). If the teardown wins,
-   lead with its sharpest stat or tension and point to the teardown page itself as the
-   CTA. Rotate phrasing week to week — check `linkedin-cta-log.md`'s last ~10 entries
-   so this week's hook and CTA phrasing are not a repeat.
-2. **Mention and link the Handbook in the body (required from 2026-11-01).** One or two
-   sentences tied to the post's topic plus https://productwithrohan.online/handbook, with no
-   price or pricing wording of any kind. The
-   body has exactly one URL, the Handbook link. The article link and the Shots dashboard link
-   go in the first comment (step 6b), and the body ends with a line like "Full article and
-   this week's Shots question are in the first comment."
+0. Format is set by the LINKEDIN ENGAGEMENT FORMAT standing rule at the top. Follow it exactly.
+1. **Pick the type** by alternation (article or teardown, the one not posted last). Open on the
+   most concrete number or tension in it. Read `linkedin-cta-log.md`'s last ~10 entries so the
+   hook and question are not a repeat.
+2. **Write three files in scratch:** the post (no URL, ends with the quick-choice question,
+   then hashtags), the first comment (one short label plus the one article or teardown URL), and
+   the card. Build the card as HTML at 1200x1500 and screenshot it to PNG with Playwright, then
+   look at the PNG and fix any clipped or unreadable text. Every number on it must match the
+   source article or teardown.
 3. Draft through `anthropic-skills:writer`, then both `anthropic-skills:humanizer` and
    `anthropic-skills:anti-ai`, then a final `anthropic-skills:ogilvy-audit` pass, revised to
    address its findings — same pipeline as the blog post and teardown copy.
@@ -349,8 +333,8 @@ is — no stage here posts on faith.
    real content (the gate's hard limit is 3,000, but that's a ceiling, not a target).
    3-5 hashtags, no em/en dashes (the gate fails on both).
 5. **GATE:** `node check.mjs social --platform linkedin --file <post.txt> --comment
-   <comment.txt> --blogurl <article-or-teardown-url> --ctalog linkedin-cta-log.md`
-   (the comment file holds the first comment text: article link plus Shots dashboard link). Fix and re-run once on a failure; a second failure stops this stage
+   <comment.txt> --image <card.png> --blogurl <article-or-teardown-url> --ctalog
+   linkedin-cta-log.md`. Fix and re-run once on a failure; a second failure stops this stage
    only (see Stop conditions).
 6. **Posting mechanism (confirmed working 2026-09-08).** Post via Composio's LinkedIn
    toolkit: `LINKEDIN_GET_MY_INFO` to resolve the author URN (`urn:li:person:a7RZ6Boa5m`,
@@ -358,7 +342,10 @@ is — no stage here posts on faith.
    LinkedIn accounts are connected under this Composio integration, all the same person,
    but this is the one to use unless Rohan says otherwise), then
    `LINKEDIN_CREATE_LINKED_IN_POST` with `visibility: PUBLIC`, `lifecycleState: PUBLISHED`,
-   and the gate-passed text as `commentary`. Confirm success from the tool response (a
+   and the gate-passed text as `commentary`, with the card attached: `upload_local_file` the PNG
+   in the Composio workbench to get its `s3key`, then pass `images: [{name, mimetype:
+   'image/png', s3key}]` (fallback `LINKEDIN_REGISTER_IMAGE_UPLOAD`). If the image will not
+   upload, post without it and say so in the report. Confirm success from the tool response (a
    `urn:li:share:...` id comes back). **In a scheduled/unattended run, a passing
    `check.mjs social --platform linkedin` gate is sufficient to publish — no chat
    confirmation is available or required, exactly like Stage 3's blog post and Stage 4's
@@ -371,13 +358,11 @@ is — no stage here posts on faith.
    (not the repo), log the CTA phrasing to `linkedin-cta-log.md` anyway (still useful for
    next run's rotation check), and report clearly that the post is drafted and gated but
    not published.
-6b. **First comment with the article link.** Right after a successful post, call
+6b. **First comment with the link.** Right after a successful post, call
    `LINKEDIN_CREATE_COMMENT_ON_POST` (account `linkedin_missay-tied`, actor
    `urn:li:person:a7RZ6Boa5m`, `target_urn` and `object` both set to the `urn:li:share:...`
-   id the post call returned). Text: two short labelled lines, the blog URL (or the
-   teardown page URL when the teardown is the angle) and the Shots dashboard URL
-   `https://productwithrohan.online/productshot/dashboard`. Max 1,250 characters. Retry once on
-   failure; if it still fails, say so in the report (the post stays up).
+   id the post call returned) with the gate-passed comment text. Retry once on failure; if it
+   still fails, say so in the report and give Rohan the comment to paste.
 7. On a successful post, append one line to `linkedin-cta-log.md` (newest entry at top,
    keep only the last ~10) recording the CTA angle and hook used, per the existing log format.
 
@@ -438,14 +423,15 @@ tool is called. This is separate from the retired Substack drafts in
 1. Write three short notes: (a) the article (this run's blog post, or a one-line "no post this
    run" skip if Stage 3 was blocked), (b) the Shots question added in Stage 1 (state the
    question type and the question itself, never the answer), (c) the teardown from Stage 4.
-2. Each note: under 480 characters including URLs, no hashtags, no em or en dashes, plain
-   Rohan voice, one idea, the relevant link (blog URL, teardown page URL) and the Shots
-   dashboard URL `https://productwithrohan.online/productshot/dashboard`. Do not state the
+2. Each note: under 480 characters including its URL, no hashtags, no em or en dashes, plain
+   Rohan voice, one idea, and **exactly one link** (2026-12-13, Rohan): the article note links
+   the blog URL, the Shots note links `https://productwithrohan.online/productshot/dashboard`,
+   the teardown note links the teardown page URL. Never add a second link. Do not state the
    Handbook price anywhere. Route the copy through the same writer, humanizer, anti-ai and
    ogilvy-audit passes as the LinkedIn post.
-3. **GATE** each: `node check.mjs social --platform substack --file <note.txt>` (add
-   `--noanswer <answer.txt>` for the Shots note, with the answer text saved to scratch).
-   Fix and re-run once; a second failure drops that note only.
+3. **GATE** each: `node check.mjs social --platform substack --file <note.txt> --blogurl
+   <that note's link>` (add `--noanswer <answer.txt>` for the Shots note, with the answer text
+   saved to scratch). Fix and re-run once; a second failure drops that note only.
 4. Put the three gate-passed notes in the final message under "Substack notes", each in its
    own code block so they copy cleanly, labelled Article, Shots and Teardown. They are not
    committed to the repo.

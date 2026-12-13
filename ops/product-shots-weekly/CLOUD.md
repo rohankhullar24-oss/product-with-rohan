@@ -70,8 +70,13 @@ for the same three reads. Still report-only.
 
 Composio's LinkedIn toolkit via the Composio connector. If that connector is not loaded in
 this session, follow `SKILL.md`'s own missing-connector rule: draft and gate, do not post,
-report it. The first comment with the article link (SKILL.md step 6b) uses the same
-connector's `LINKEDIN_CREATE_COMMENT_ON_POST`.
+report it. The first comment with the link (SKILL.md step 6b) uses the same connector's
+`LINKEDIN_CREATE_COMMENT_ON_POST`.
+
+The image card is rendered here but attached from the Composio workbench, which cannot read
+this machine's files. Upload the PNG to the public Supabase bucket `newsletter-images` under
+`linkedin/<date>.png` (same publishable-key upload as the teardown image), then in the
+workbench download that URL, `upload_local_file` it and pass the `s3key` to the post call.
 
 ## Committing
 

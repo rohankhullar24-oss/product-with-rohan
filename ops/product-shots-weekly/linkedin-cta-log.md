@@ -1,5 +1,6 @@
 # LinkedIn CTA phrasing log
 
+- 2026-12-15 — Teardown (IndiaMART): engagement format, image card, A/B/C question, link in first comment. Posted urn:li:share:7538549509233061888.
 - 2026-12-13 — Article (customer discovery interviews): led with "A customer who says 'I'd definitely use that' has told you very little.", cited the 47 experiments, then one claim and one result that would sink it, closed on "What was the last interview answer that changed your roadmap?". One link (article), no Handbook or Shots mention, no first comment. Posted (urn:li:share:7537673590700359680). Next run (2026-12-20) alternates to the teardown.
 - 2026-12-06 — Teardown (Robinhood): led with "quarterly revenue grew $150M, event contracts supplied $146M of that", then the sports share and state shutoffs, closed on whether users who lose sports contracts stay. One link (teardown page), no Handbook or Shots mention, no first comment. Teardown PNG attached through the s3key flow, not read back. Posted (urn:li:share:7535137253011120128). Next run (2026-12-13) alternates to the article.
 - 2026-11-29 — Article (WhatsApp scheduled messages and the five-question readiness framework): led with "Telegram shipped scheduled messages in 2019. WhatsApp started rolling them out to everyone this week.", body link was the article only, no Handbook or Shots mention, no first comment. Posted (urn:li:share:7532601223896711168). Next run (2026-12-06) alternates to the teardown.
@@ -9,9 +10,3 @@
 - 2026-11-08 — Teardown (Shopify): led with "sells software, earns from merchant solutions" (78% of revenue, 3.14% take), the faster-but-thinner-margin tension (35% growth at 38.5% margin vs 20% at 79.1%), closed on "which line does your next feature grow and who pays for it". Handbook line tied to interview prep; teardown page and the behavioral Shots question in the first comment. Posted.
 - 2026-11-01 — Teardown (Spotify): led with the free-versus-paid yield gap (about 15x), three numbers from the Q3 report, closed on the churn-after-price-rise metric, CTA pointed at the teardown page plus this week's Shots prioritization question (RICE worked table). Posted.
 - 2026-10-25 — Teardown (Canva): led with the 12% paid-conversion stat and the Craft-ranks-fourth tension, CTA pointed at the teardown page plus this week's Shots product_critique question (Airbnb search), closed with an open question to readers. Drafted and gate-passed, NOT posted, per Rohan.
-- 2026-08-13 — Shots: pointed at the live strategy_gtm question specifically (underdog GTM vs. a scaled incumbent), framed as "worth a look if you've pitched a launch plan with a fraction of the competitor's budget" — ties the CTA to the day's question content rather than value-of-answers, diagnostic-habit, or generic cadence framings. Hook: an engineer's stated reason for not trusting PRDs (nobody edits them when decisions change).
-
-Tracks which Product Shots CTA phrasing was used on each run, so the next run picks a different one. Newest entry at the top. Keep only the last ~10 entries.
-
-Note: entries before 2026-07-13 also log a Handbook CTA. The Handbook is discontinued and must never be mentioned again; those older entries are historical record only, not a template.
-

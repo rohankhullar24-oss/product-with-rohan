@@ -19,7 +19,6 @@
     "@vercel/analytics": "^2.0.1",
     "@zip.js/zip.js": "2.22.0",
     "docx-preview": "0.4.1",
-    "ecc-universal": "github:affaan-m/ECC",
     "exceljs": "4.4.0",
     "framer-motion": "^12.42.0",
     "gray-matter": "^4.0.3",

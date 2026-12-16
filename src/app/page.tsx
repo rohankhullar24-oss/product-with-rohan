@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Product Manager with 4+ years driving product strategy for B2B platforms. Expertise in platform growth, payments, and AI automation. 600K+ users, ₹7Cr GMV, 73% conversion.",
   openGraph: {
-    images: ["/opengraph-image"],
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online",
     title: "Rohan Khullar | Product Manager",

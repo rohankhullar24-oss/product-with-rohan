@@ -3,8 +3,8 @@ import ClientOnly from "@/components/studio/ClientOnly";
 import ViewerApp from "@/components/studio/ViewerApp";
 
 export const metadata: Metadata = {
+  title: "Free Online DOCX, PPTX & XLSX Viewer | Open Studio",
   alternates: { canonical: "/projects/studio/viewer" },
-  title: "Viewer | Open Studio",
   description:
     "View Word, PowerPoint and Excel files in your browser the way Office shows them, with layout, images and colors. Read-only and nothing is uploaded.",
 };

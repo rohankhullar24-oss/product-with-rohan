@@ -8,8 +8,9 @@ export const metadata: Metadata = {
   description:
     "Research and writing on AI agents, product management, and technology. Insights from a working Product Manager.",
   keywords: ["articles", "product management", "AI", "technology"],
+  alternates: { canonical: "/blogs", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
-    images: ["/opengraph-image"],
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/articles",
     title: "Articles | Rohan Khullar",

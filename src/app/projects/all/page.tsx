@@ -10,7 +10,7 @@ export const metadata: Metadata = {
     "Every product case study and side project Rohan Khullar has built or led, filterable by type — fintech growth work, AI-built apps, and side tools.",
   keywords: ["product manager portfolio", "case studies", "side projects", "fintech", "AI"],
   openGraph: {
-    images: ["/opengraph-image"],
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/projects/all",
     title: "All Projects | Rohan Khullar",

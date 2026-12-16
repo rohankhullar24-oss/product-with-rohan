@@ -3,76 +3,128 @@ import { getAllPosts } from "@/lib/posts";
 import { projects } from "@/lib/projects";
 import { getTeardowns } from "@/content/teardowns";
 
-const baseUrl = "https://productwithrohan.online";
-
-const STUDIO_APPS = [
-  "photo",
-  "vector",
-  "video",
-  "develop",
-  "motion",
-  "design",
-  "pdf",
-  "docs",
-  "sheets",
-  "slides",
-  "viewer",
-  "ocr",
-  "zip",
-];
-
-type Entry = MetadataRoute.Sitemap[number];
-
-function route(
-  path: string,
-  changeFrequency: Entry["changeFrequency"],
-  priority: number,
-  lastModified: Date = new Date()
-): Entry {
-  return { url: `${baseUrl}${path}`, lastModified, changeFrequency, priority };
-}
-
 export default function sitemap(): MetadataRoute.Sitemap {
+  const baseUrl = "https://productwithrohan.online";
   const posts = getAllPosts();
 
-  // Posts are also served at /articles/<slug> and /productshot/articles/<slug>,
-  // but those canonicalize to /blogs/<slug>, so only the blog URL is listed.
-  const blogRoutes = posts.map((post) => route(`/blogs/${post.slug}`, "monthly", 0.7, new Date(post.date)));
+  const blogRoutes = posts.map((post) => ({
+    url: `${baseUrl}/blogs/${post.slug}`,
+    lastModified: new Date(post.date),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
 
-  const projectRoutes = projects.map((p) => route(`/projects/${p.slug}`, "monthly", 0.6));
+  // /articles/[slug] and /productshot/articles/[slug] serve the same posts and
+  // carry a canonical to /blogs/[slug], so only the canonical URL is listed.
 
-  const teardownRoutes = getTeardowns().map((t) =>
-    route(
-      `/productshot/teardowns/${t.slug}`,
-      "monthly",
-      0.6,
-      t.publishedDate ? new Date(t.publishedDate) : undefined
-    )
-  );
+  // Case studies and demos. Internal links (href starting with "/") point at
+  // their own route; everything else is served from /projects/[slug].
+  const projectPaths = new Set<string>();
+  for (const p of projects) {
+    if (p.href?.startsWith("/") && !p.href.includes("dashboard") && !p.href.startsWith("/journey")) projectPaths.add(p.href.split("#")[0]);
+    projectPaths.add(`/projects/${p.slug}`);
+  }
+  const projectRoutes = [...projectPaths].map((path) => ({
+    url: `${baseUrl}${path}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
 
-  const studioRoutes = STUDIO_APPS.map((app) => route(`/projects/studio/${app}`, "monthly", 0.5));
-
-  const staticRoutes: MetadataRoute.Sitemap = [
-    route("", "weekly", 1),
-    route("/blogs", "weekly", 0.8),
-    route("/articles", "weekly", 0.5),
-    route("/projects/all", "monthly", 0.8),
-    route("/projects/studio", "monthly", 0.6),
-    route("/course", "monthly", 0.7),
-    route("/resume-builder", "monthly", 0.7),
-    route("/passport-photo", "monthly", 0.7),
-    route("/handbook", "monthly", 0.7),
-    route("/gift-tags", "monthly", 0.7),
-    route("/productshot", "weekly", 0.8),
-    route("/productshot/dashboard", "daily", 0.7),
-    route("/productshot/shots", "daily", 0.7),
-    route("/productshot/articles", "weekly", 0.6),
-    route("/productshot/news", "daily", 0.7),
-    route("/productshot/teardowns", "weekly", 0.7),
-    route("/privacy", "yearly", 0.2),
-    route("/terms", "yearly", 0.2),
-    route("/refund-policy", "yearly", 0.2),
+  // Open Studio: free browser tools, the pages most likely to be found by search.
+  const studioTools = ["pdf", "ocr", "zip", "docs", "sheets", "slides", "viewer", "photo", "develop", "vector", "video", "motion", "design"];
+  const studioRoutes = [
+    { url: `${baseUrl}/projects/studio`, changeFrequency: "monthly" as const, priority: 0.9 },
+    ...studioTools.map((t) => ({
+      url: `${baseUrl}/projects/studio/${t}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 
-  return [...staticRoutes, ...blogRoutes, ...projectRoutes, ...teardownRoutes, ...studioRoutes];
+  const teardownRoutes = getTeardowns().map((t) => ({
+    url: `${baseUrl}/productshot/teardowns/${t.slug}`,
+    ...(t.publishedDate && { lastModified: new Date(t.publishedDate) }),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: baseUrl,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+    {
+      url: `${baseUrl}/blogs`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/projects/all`,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/productshot/teardowns`,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/course`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/resume-builder`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/passport-photo`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/handbook`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/gift-tags`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/productshot`,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/productshot/shots`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/productshot/news`,
+      lastModified: new Date(),
+      changeFrequency: "daily",
+      priority: 0.7,
+    },
+  ];
+
+  const seen = new Set<string>();
+  return [...staticRoutes, ...studioRoutes, ...blogRoutes, ...teardownRoutes, ...projectRoutes].filter((r) => {
+    if (seen.has(r.url)) return false;
+    seen.add(r.url);
+    return true;
+  });
 }

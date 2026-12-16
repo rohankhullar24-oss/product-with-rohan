@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "A detailed PRD for a retailer lead-generation and assignment funnel: problem statement, success metrics, form and website requirements, and field-agent app rollout.",
   keywords: ["PRD", "product requirements document", "lead generation", "product management"],
   openGraph: {
-    images: ["/opengraph-image"],
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/projects/lead-gen-prd",
     title: "Lead Generation PRD",

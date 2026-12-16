@@ -3,8 +3,8 @@ import ClientOnly from "@/components/studio/ClientOnly";
 import VectorApp from "@/components/studio/VectorApp";
 
 export const metadata: Metadata = {
+  title: "Free Online Vector Editor & SVG Maker (Illustrator Alternative) | Open Studio",
   alternates: { canonical: "/projects/studio/vector" },
-  title: "Vector | Open Studio",
   description:
     "A free, Illustrator-lite vector editor in your browser: pen and pencil, shapes, text, gradients, boolean operations, alignment, and SVG/PNG export.",
 };

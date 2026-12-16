@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   description: 'Learn to build AI apps in 6 weeks. Master LLMs, agents, ML models, RAG systems, and deployment. 5+ projects. Free forever. No prerequisites.',
   keywords: ['AI course', 'machine learning', 'LLM', 'AI education', 'free course', 'AI agents'],
   openGraph: {
-    images: ["/opengraph-image"],
+    images: ["/og"],
     type: 'website',
     url: 'https://productwithrohan.online/course',
     title: 'Applied AI Course | Learn AI in 6 Weeks',

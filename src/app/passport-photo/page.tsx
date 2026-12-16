@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "AI Passport Photo Maker (India) | Rohan Khullar",
   description,
   openGraph: {
-    images: ["/opengraph-image"],
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/passport-photo",
     title: "AI Passport Photo Maker (India)",

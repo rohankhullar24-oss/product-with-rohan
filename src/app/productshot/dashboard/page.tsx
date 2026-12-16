@@ -8,7 +8,6 @@ import GuestBanner from "./guest-banner";
 export const metadata: Metadata = {
   title: { absolute: "PM News, Articles & Practice Shots | Product Shots" },
   description: "Today's PM practice question, the latest product news and new articles, all in one place.",
-  alternates: { canonical: "/productshot/dashboard" },
 };
 
 export const revalidate = 3600;

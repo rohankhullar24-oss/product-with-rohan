@@ -35,10 +35,9 @@ export async function generateMetadata({
     description: post.description,
     keywords: ["articles", "product management", "AI", "technology"],
     authors: [{ name: "Rohan Khullar" }],
-    // Same post as /blogs/<slug>: consolidate ranking signals on the blog URL.
+    // Same post as /blogs/[slug]; point search engines at one URL.
     alternates: { canonical: `/blogs/${slug}` },
     openGraph: {
-      images: ["/opengraph-image"],
       type: "article",
       url: url,
       title: post.title,

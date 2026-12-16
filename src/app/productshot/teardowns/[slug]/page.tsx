@@ -21,6 +21,7 @@ export async function generateMetadata({
     title: `${teardown.company} | Product Shots`,
     description: teardown.dek,
     alternates: { canonical: `/productshot/teardowns/${slug}` },
+    openGraph: { type: "article", title: `${teardown.company} teardown`, description: teardown.dek },
   };
 }
 

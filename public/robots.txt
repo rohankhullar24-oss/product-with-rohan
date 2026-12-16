@@ -2,5 +2,14 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /.next/
+# Signed-in and personal areas: nothing here for search results.
+Disallow: /journey
+Disallow: /course/dashboard
+Disallow: /productshot/dashboard
+Disallow: /productshot/login
+Disallow: /productshot/bookmarks
+Disallow: /productshot/files
+Disallow: /handbook/success
+Disallow: /unsubscribe
 
 Sitemap: https://productwithrohan.online/sitemap.xml

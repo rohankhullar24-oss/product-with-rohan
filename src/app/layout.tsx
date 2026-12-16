@@ -32,8 +32,9 @@ export const metadata: Metadata = {
   authors: [{ name: "Rohan Khullar", url: "https://productwithrohan.online" }],
   creator: "Rohan Khullar",
   metadataBase: new URL("https://productwithrohan.online"),
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
-    images: ["/opengraph-image"],
+    images: ["/og"],
     type: "website",
     locale: "en_US",
     url: "https://productwithrohan.online",
@@ -41,12 +42,14 @@ export const metadata: Metadata = {
     title: "Rohan Khullar | Product Manager | AI & Growth Strategy",
     description:
       "Product Manager with 4+ years driving product strategy for B2B platforms. Expertise in platform growth, payments, and AI automation.",
+    images: [{ url: "/og", width: 1200, height: 630, alt: "Product with Rohan" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Rohan Khullar | Product Manager",
     description:
       "Product Manager with 4+ years driving product strategy for B2B platforms.",
+    images: ["/og"],
   },
   robots: {
     index: true,

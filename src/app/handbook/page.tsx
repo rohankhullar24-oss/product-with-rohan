@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description:
     "A complete Product Manager handbook — five volumes covering PM foundations, product sense, execution, AI product management, and company interview guides. ₹499, one-time.",
   openGraph: {
-    images: ["/opengraph-image"],
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/handbook",
     title: "The Product Manager Handbook | Rohan Khullar",

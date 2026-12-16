@@ -34,6 +34,7 @@ src/
 │   │                                 linked from the homepage's 8-item featured subset
 │   ├── will-you-go-on-a-date-with-me/  one-off novelty page (src/lib/date-invite.ts)
 │   ├── privacy, terms, refund-policy, unsubscribe, sitemap.ts
+│   ├── feed.xml, llms.txt, og        RSS feed, AI-search site map, default share image (route handlers)
 │   └── globals.css
 ├── components/                      shared/page-level React components (Navbar, Hero,
 │                                     About, Experience, Projects, Skills, Contact, Footer,

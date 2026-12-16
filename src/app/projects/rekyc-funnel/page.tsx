@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     "An interactive prototype of a merchant re-KYC flow: CKYC OTP or Aadhaar verification, shop details and photo capture, MCC confirmation, and completion.",
   keywords: ["re-KYC", "merchant onboarding", "KYC funnel", "product prototype", "fintech"],
   openGraph: {
-    images: ["/opengraph-image"],
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/projects/rekyc-funnel",
     title: "Merchant Re-KYC Journey",

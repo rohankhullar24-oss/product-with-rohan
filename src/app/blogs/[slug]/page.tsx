@@ -17,22 +17,6 @@ function loadPost(slug: string) {
   }
 }
 
-// Escape "<" so content can never close the <script> tag early.
-function blogPostingJsonLd(post: { title: string; description: string; date: string; image?: string }, slug: string) {
-  const url = `https://productwithrohan.online/blogs/${slug}`;
-  return JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.description,
-    datePublished: post.date,
-    ...(post.image && { image: [post.image] }),
-    url,
-    mainEntityOfPage: url,
-    author: { "@type": "Person", name: "Rohan Khullar", url: "https://productwithrohan.online" },
-  }).replace(/</g, "\\u003c");
-}
-
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
 }
@@ -53,9 +37,11 @@ export async function generateMetadata({
     authors: [{ name: "Rohan Khullar" }],
     alternates: { canonical: `/blogs/${slug}` },
     openGraph: {
-      images: ["/opengraph-image"],
+      images: ["/og"],
       type: "article",
       url: url,
+      publishedTime: post.date,
+      authors: ["Rohan Khullar"],
       title: post.title,
       description: post.description,
       siteName: "Product with Rohan",
@@ -77,11 +63,24 @@ export default async function BlogPostPage({
 
   return (
     <main className="flex-1 bg-white dark:bg-slate-950 px-6 py-16 sm:py-24">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: blogPostingJsonLd(post, slug) }}
-      />
       <article className="mx-auto max-w-3xl">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "BlogPosting",
+              headline: post.title,
+              description: post.description,
+              datePublished: post.date,
+              url: `https://productwithrohan.online/blogs/${slug}`,
+              mainEntityOfPage: `https://productwithrohan.online/blogs/${slug}`,
+              ...(post.image && { image: new URL(post.image, "https://productwithrohan.online").toString() }),
+              author: { "@type": "Person", name: "Rohan Khullar", url: "https://productwithrohan.online" },
+              publisher: { "@type": "Person", name: "Rohan Khullar", url: "https://productwithrohan.online" },
+            }).replace(/</g, "\\u003c"),
+          }}
+        />
         <Link href="/blogs" className="text-sm text-accent hover:underline">
           ← Back to blogs
         </Link>

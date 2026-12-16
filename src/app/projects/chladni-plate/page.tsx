@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "interactive physics",
   ],
   openGraph: {
-    images: ["/opengraph-image"],
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/projects/chladni-plate",
     title: "The Chladni Plate",

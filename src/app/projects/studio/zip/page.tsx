@@ -3,7 +3,8 @@ import ClientOnly from "@/components/studio/ClientOnly";
 import ZipApp from "@/components/studio/ZipApp";
 
 export const metadata: Metadata = {
-  title: "Zip | Open Studio",
+  title: "Open Zip Files Online, Including Password-Protected | Open Studio",
+  alternates: { canonical: "/projects/studio/zip" },
   description:
     "Open, preview and extract zip files in your browser, including password-protected ones, and create new zips with optional AES-256 passwords. Nothing is uploaded.",
 };

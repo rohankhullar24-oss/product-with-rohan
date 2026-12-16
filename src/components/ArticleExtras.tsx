@@ -10,12 +10,12 @@ export function readingMinutes(markdown: string): number {
 }
 
 // Link preview images, from the post's frontmatter `image`. Posts without one
-// keep the small text-only card.
+// get the site's default card (/og).
 export function previewMetadata(post: { title: string; image?: string }): {
   images?: { url: string; alt: string }[];
   card: "summary" | "summary_large_image";
 } {
-  if (!post.image) return { card: "summary" };
+  if (!post.image) return { images: [{ url: "/og", alt: post.title }], card: "summary_large_image" };
   return { images: [{ url: post.image, alt: post.title }], card: "summary_large_image" };
 }
 

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { STUDIO_APPS } from "@/components/studio/apps";
 
 export const metadata: Metadata = {
-  title: "Open Studio | Seven Free Creative Apps in Your Browser",
+  title: "Open Studio | 13 Free Creative & Office Apps in Your Browser",
   description:
     "Free, browser-based alternatives to Photoshop, Illustrator, Premiere Pro, Lightroom, After Effects, InDesign, Acrobat, Word, Excel and PowerPoint, plus OCR and zip tools. No install, no account, and your files never leave your device.",
   keywords: ["adobe alternative", "office alternative", "free photo editor", "online video editor", "pdf editor", "docx editor", "xlsx editor", "ocr", "zip extractor"],

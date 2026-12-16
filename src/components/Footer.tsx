@@ -6,6 +6,9 @@ export default function Footer() {
       <div className="mx-auto max-w-5xl px-6 py-6 flex flex-col items-center gap-2 text-center text-xs text-slate-500 dark:text-slate-600">
         <div>© {new Date().getFullYear()} Rohan Khullar, Product with Rohan</div>
         <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+          <Link href="/services" className="hover:text-accent transition-colors">
+            AI Automation Services
+          </Link>
           <Link href="/privacy" className="hover:text-accent transition-colors">
             Privacy Policy
           </Link>

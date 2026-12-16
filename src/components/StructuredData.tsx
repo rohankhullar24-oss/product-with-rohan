@@ -5,7 +5,7 @@ export default function StructuredData() {
     name: "Rohan Khullar",
     url: "https://productwithrohan.online",
     sameAs: [
-      "https://www.linkedin.com/in/rohan-khullar",
+      "https://www.linkedin.com/in/rohankhullar/",
       "https://twitter.com/rohankhullar24",
       "https://github.com/rohankhullar24-oss",
       "https://www.instagram.com/product.with.rohan/",

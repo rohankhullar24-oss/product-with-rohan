@@ -1,18 +1,40 @@
 import Link from "next/link";
 import { Metadata } from "next";
 
+const pageTitle = "AI & WhatsApp Automation Services, Gurugram | Rohan Khullar";
+const pageDescription =
+  "WhatsApp automation, AI chatbots and lead follow-up for clinics, coaching institutes, real estate brokers and D2C brands in Gurugram and Delhi NCR. Fixed prices from ₹29,999.";
+
 export const metadata: Metadata = {
   alternates: { canonical: "/services" },
-  title: "AI Automation for Small Businesses | Rohan Khullar",
-  description:
-    "Done-for-you AI automations that answer, follow up and book every enquiry on WhatsApp. Fixed-price packages from ₹29,999 for clinics, coaching institutes, real estate brokers and D2C brands.",
+  title: pageTitle,
+  description: pageDescription,
+  keywords: [
+    "AI automation services",
+    "AI automation agency Gurugram",
+    "WhatsApp automation",
+    "WhatsApp chatbot for business",
+    "WhatsApp Business API setup",
+    "AI chatbot for clinics",
+    "WhatsApp automation for coaching institutes",
+    "real estate lead follow-up automation",
+    "lead management automation",
+    "n8n automation",
+    "small business automation India",
+    "Delhi NCR",
+  ],
   openGraph: {
-    images: ["/og"],
+    images: [{ url: "/og/services", width: 1200, height: 630, alt: "AI and WhatsApp automation for small businesses" }],
     type: "website",
     url: "https://productwithrohan.online/services",
-    title: "AI Automation for Small Businesses | Rohan Khullar",
-    description:
-      "Done-for-you AI automations that answer, follow up and book every enquiry on WhatsApp. Fixed-price packages from ₹29,999.",
+    title: pageTitle,
+    description: pageDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: ["/og/services"],
   },
 };
 
@@ -22,25 +44,25 @@ const enquiryHref =
 const segments = [
   {
     name: "Clinics",
-    detail: "Dental, skin and physio clinics",
+    detail: "WhatsApp booking for dental, skin and physio clinics",
     leak: "Missed calls, late replies and no-show appointments.",
     fix: "Instant replies, booking, reminders and review requests.",
   },
   {
     name: "Coaching institutes",
-    detail: "Tuition, test prep and skill classes",
+    detail: "Admission enquiries for tuition, test prep and skill classes",
     leak: "Admission-season enquiries that nobody has time to answer.",
     fix: "Answers on fees and batches, demo-class booking and follow-ups.",
   },
   {
     name: "Real estate brokers",
-    detail: "Portal, ad and walk-in leads",
+    detail: "Lead follow-up for portal, ad and walk-in leads",
     leak: "Leads go cold within hours of the first enquiry.",
     fix: "A reply in minutes, qualifying questions and site-visit booking.",
   },
   {
     name: "D2C brands",
-    detail: "Brands selling on their own site and Instagram",
+    detail: "WhatsApp support for brands selling online and on Instagram",
     leak: "Order questions and abandoned carts pile up.",
     fix: "Order updates, a FAQ assistant, and cart and review nudges.",
   },
@@ -183,16 +205,78 @@ const faqs = [
   },
 ];
 
+const priceNumber = (price: string) => price.replace(/[^0-9]/g, "");
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Product with Rohan: AI and WhatsApp automation",
+  url: "https://productwithrohan.online/services",
+  description: pageDescription,
+  email: "rohankhullar24@gmail.com",
+  telephone: "+91-8982305748",
+  address: { "@type": "PostalAddress", addressLocality: "Gurugram", addressRegion: "Haryana", addressCountry: "IN" },
+  areaServed: [
+    { "@type": "City", name: "Gurugram" },
+    { "@type": "AdministrativeArea", name: "Delhi NCR" },
+  ],
+  founder: { "@type": "Person", name: "Rohan Khullar", url: "https://productwithrohan.online" },
+  priceRange: "₹7,999 to ₹1,49,999",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "AI automation packages and care plans",
+    itemListElement: [
+      ...packages.map((p) => ({
+        "@type": "Offer",
+        name: p.name,
+        description: p.bestFor,
+        price: priceNumber(p.price),
+        priceCurrency: "INR",
+      })),
+      ...carePlans.map((c) => ({
+        "@type": "Offer",
+        name: `${c.name} care plan`,
+        price: priceNumber(c.price),
+        priceCurrency: "INR",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: priceNumber(c.price),
+          priceCurrency: "INR",
+          unitCode: "MON",
+        },
+      })),
+    ],
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
+};
+
 export default function ServicesPage() {
   return (
     <main className="flex-1 bg-white dark:bg-slate-950 px-6 py-16 sm:py-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema).replace(/</g, "\\u003c") }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c") }}
+      />
       <div className="mx-auto max-w-5xl">
         <Link href="/" className="text-sm text-accent hover:underline">
           ← Back to home
         </Link>
 
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
-          AI automation for small businesses
+          AI and WhatsApp automation services · Gurugram and Delhi NCR
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
           Answer, follow up and book every enquiry, automatically
@@ -218,10 +302,12 @@ export default function ServicesPage() {
         </div>
 
         <section className="mt-16">
-          <h2 className="text-lg font-semibold text-navy dark:text-white">Who it&apos;s for</h2>
+          <h2 className="text-lg font-semibold text-navy dark:text-white">
+            Who I build WhatsApp automation for
+          </h2>
           <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-400">
-            Owner-run businesses that get 50 or more enquiries a month on WhatsApp, Instagram or
-            their website, and lose some because nobody replies fast enough.
+            Owner-run businesses in Gurugram and Delhi NCR that get 50 or more enquiries a month on
+            WhatsApp, Instagram or their website, and lose some because nobody replies fast enough.
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {segments.map((s) => (
@@ -243,7 +329,9 @@ export default function ServicesPage() {
         </section>
 
         <section id="packages" className="mt-16 scroll-mt-24">
-          <h2 className="text-lg font-semibold text-navy dark:text-white">Packages</h2>
+          <h2 className="text-lg font-semibold text-navy dark:text-white">
+            AI automation packages and pricing
+          </h2>
           <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-400">
             One-time, fixed prices in INR. You pay 50% to start and 50% when it goes live.
           </p>
@@ -357,7 +445,7 @@ export default function ServicesPage() {
         </section>
 
         <section className="mt-16">
-          <h2 className="text-lg font-semibold text-navy dark:text-white">Questions</h2>
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Common questions</h2>
           <div className="mt-6 space-y-6">
             {faqs.map((f) => (
               <div key={f.q}>

@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { NewsItem } from "@/types/database";
 import NewsClient from "./news-client";
+
+export const metadata: Metadata = {
+  title: { absolute: "PM News: AI, Corporate & Hiring | Product Shots" },
+  description: "Curated, daily product management news across AI, corporate moves and hiring, summarised for busy PMs.",
+  alternates: { canonical: "/productshot/news" },
+};
 
 export const revalidate = 3600;
 

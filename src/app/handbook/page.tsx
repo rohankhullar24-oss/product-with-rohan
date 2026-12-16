@@ -3,10 +3,12 @@ import { Metadata } from "next";
 import HandbookCheckout from "@/components/HandbookCheckout";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/handbook" },
   title: "The Product Manager Handbook | Rohan Khullar",
   description:
     "A complete Product Manager handbook — five volumes covering PM foundations, product sense, execution, AI product management, and company interview guides. ₹499, one-time.",
   openGraph: {
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/handbook",
     title: "The Product Manager Handbook | Rohan Khullar",

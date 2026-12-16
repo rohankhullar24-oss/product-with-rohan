@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTeardowns } from "@/content/teardowns";
 
 export const metadata = {
+  alternates: { canonical: "/productshot/teardowns" },
   title: "Teardowns | Product Shots",
 };
 

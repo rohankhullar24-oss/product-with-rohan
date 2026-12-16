@@ -41,7 +41,11 @@ export function getAllPosts(): Post[] {
   return posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 }
 
+const SLUG_RE = /^[a-z0-9][a-z0-9-]*$/i;
+
 export function getPostBySlug(slug: string): PostWithContent {
+  // Only plain slugs: a decoded param like "../../x" must never reach the filesystem.
+  if (!SLUG_RE.test(slug)) throw new Error(`Invalid post slug: ${slug}`);
   const fileContents = fs.readFileSync(path.join(postsDirectory, `${slug}.md`), "utf8");
   const { data, content } = matter(fileContents);
   return { slug, content, ...(data as PostFrontmatter) };

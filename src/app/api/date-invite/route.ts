@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isRateLimited } from "@/lib/rate-limit";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
 import { FOOD_OPTIONS, PLAN_OPTIONS, formatDate, formatTime } from "@/lib/date-invite";
 
@@ -7,6 +8,10 @@ const TIME_RE = /^\d{2}:\d{2}$/;
 const NOTIFY_EMAIL = "rohankhullar24@gmail.com";
 
 export async function POST(request: NextRequest) {
+  if (isRateLimited(request, "date-invite", 3, 10 * 60_000)) {
+    return NextResponse.json({ error: "Too many requests. Please slow down." }, { status: 429 });
+  }
+
   const body = (await request.json().catch(() => null)) as {
     date?: string;
     time?: string;

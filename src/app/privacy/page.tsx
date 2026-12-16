@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy | Rohan Khullar",
   description: "How Product with Rohan collects, uses, and protects your data.",
   robots: { index: true, follow: true },

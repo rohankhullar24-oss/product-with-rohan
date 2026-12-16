@@ -6,6 +6,7 @@ import HandbookDownloadButton from "@/components/HandbookDownloadButton";
 import { GIFT_TAGS_PRICE_INR, isPaidGiftTagOrder } from "@/lib/gift-tags";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/gift-tags" },
   title: "Christmas Gift Tag Pack (Printable) | Rohan Khullar",
   description: `32 printable Christmas gift tags in 4 colour styles. A4 PDF, ₹${GIFT_TAGS_PRICE_INR}, instant download.`,
 };

@@ -6,9 +6,11 @@ import { PASSPORT_PHOTO_PRICE_INR } from "@/lib/passport-photo/presets";
 const description = `Upload a selfie, get a passport photo: AI white background, optional suit, exact 35 × 45 mm crop, under 50 KB, plus a 6 × 4 in print sheet. ₹${PASSPORT_PHOTO_PRICE_INR} per photo.`;
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/passport-photo" },
   title: "AI Passport Photo Maker (India) | Rohan Khullar",
   description,
   openGraph: {
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/passport-photo",
     title: "AI Passport Photo Maker (India)",

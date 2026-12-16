@@ -1,8 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { createPublicClient } from "@/lib/supabase/public";
 import { getArticles } from "@/lib/articles/fetch-posts";
 import type { NewsItem } from "@/types/database";
 import GuestBanner from "./guest-banner";
+
+export const metadata: Metadata = {
+  title: { absolute: "PM News, Articles & Practice Shots | Product Shots" },
+  description: "Today's PM practice question, the latest product news and new articles, all in one place.",
+};
 
 export const revalidate = 3600;
 

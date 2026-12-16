@@ -1,9 +1,21 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
 import { ReadNext, articleMarkdownExtras, readingMinutes, socialImages } from "@/components/ArticleExtras";
+
+// Unknown slugs 404 instead of throwing a 500 from readFileSync.
+export const dynamicParams = false;
+
+function loadPost(slug: string) {
+  try {
+    return getPostBySlug(slug);
+  } catch {
+    notFound();
+  }
+}
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({ slug: post.slug }));
@@ -15,7 +27,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = loadPost(slug);
   const url = `https://productwithrohan.online/blogs/${slug}`;
 
   return socialImages(post, {
@@ -25,6 +37,7 @@ export async function generateMetadata({
     authors: [{ name: "Rohan Khullar" }],
     alternates: { canonical: `/blogs/${slug}` },
     openGraph: {
+      images: ["/og"],
       type: "article",
       url: url,
       publishedTime: post.date,
@@ -46,7 +59,7 @@ export default async function BlogPostPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = getPostBySlug(slug);
+  const post = loadPost(slug);
 
   return (
     <main className="flex-1 bg-white dark:bg-slate-950 px-6 py-16 sm:py-24">

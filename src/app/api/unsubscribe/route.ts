@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Too many requests. Please slow down." }, { status: 429 });
   }
 
-  const { email } = (await request.json()) as { email?: string };
+  const { email } = (await request.json().catch(() => ({}))) as { email?: string };
   const normalized = email?.trim().toLowerCase();
 
   if (!normalized || !EMAIL_RE.test(normalized)) {

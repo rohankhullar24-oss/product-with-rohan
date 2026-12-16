@@ -42,7 +42,9 @@ export async function generateMetadata({
     title: `${project.title} | Product with Rohan`,
     description: project.description,
     keywords: project.tags,
+    alternates: { canonical: `/projects/${slug}` },
     openGraph: {
+      images: ["/og"],
       type: "website",
       url,
       title: project.title,

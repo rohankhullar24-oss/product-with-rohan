@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   keywords: ["blog", "product management", "AI", "technology"],
   alternates: { canonical: "/blogs", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
+    images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/blogs",
     title: "Blogs | Rohan Khullar",

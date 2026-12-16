@@ -18,6 +18,7 @@ src/
 │   ├── api/                         route handlers (see below)
 │   ├── articles/[slug], blogs/[slug]  markdown content, rendered via src/lib/posts.ts
 │   ├── handbook/                    a paid PDF handbook funnel (Razorpay checkout → email delivery)
+│   ├── services/                    AI automation services offer page (packages, care plans, contact)
 │   ├── resume-builder/              resume tailoring tool (parses + rewrites a resume with Claude)
 │   ├── passport-photo/              paid AI passport photo maker (Gemini → crop → Razorpay → JPEG, see below)
 │   ├── course/                      a mini course area (signup, weekly content, dashboard)

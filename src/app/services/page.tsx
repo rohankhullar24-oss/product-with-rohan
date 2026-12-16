@@ -1,0 +1,403 @@
+import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
+  title: "AI Automation for Small Businesses | Rohan Khullar",
+  description:
+    "Done-for-you AI automations that answer, follow up and book every enquiry on WhatsApp. Fixed-price packages from ₹29,999 for clinics, coaching institutes, real estate brokers and D2C brands.",
+  openGraph: {
+    images: ["/og"],
+    type: "website",
+    url: "https://productwithrohan.online/services",
+    title: "AI Automation for Small Businesses | Rohan Khullar",
+    description:
+      "Done-for-you AI automations that answer, follow up and book every enquiry on WhatsApp. Fixed-price packages from ₹29,999.",
+  },
+};
+
+const enquiryHref =
+  "mailto:rohankhullar24@gmail.com?subject=" + encodeURIComponent("AI automation enquiry");
+
+const segments = [
+  {
+    name: "Clinics",
+    detail: "Dental, skin and physio clinics",
+    leak: "Missed calls, late replies and no-show appointments.",
+    fix: "Instant replies, booking, reminders and review requests.",
+  },
+  {
+    name: "Coaching institutes",
+    detail: "Tuition, test prep and skill classes",
+    leak: "Admission-season enquiries that nobody has time to answer.",
+    fix: "Answers on fees and batches, demo-class booking and follow-ups.",
+  },
+  {
+    name: "Real estate brokers",
+    detail: "Portal, ad and walk-in leads",
+    leak: "Leads go cold within hours of the first enquiry.",
+    fix: "A reply in minutes, qualifying questions and site-visit booking.",
+  },
+  {
+    name: "D2C brands",
+    detail: "Brands selling on their own site and Instagram",
+    leak: "Order questions and abandoned carts pile up.",
+    fix: "Order updates, a FAQ assistant, and cart and review nudges.",
+  },
+  {
+    name: "Salons, gyms and cafes",
+    detail: "Businesses that live on repeat customers",
+    leak: "Regulars drift away without anyone noticing.",
+    fix: "Reminders, renewals and offers to past customers.",
+  },
+];
+
+const packages = [
+  {
+    name: "Lead Catcher",
+    price: "₹29,999",
+    time: "Live in 7 to 10 days",
+    bestFor: "Your first automation, for one lead source.",
+    items: [
+      "Leads from WhatsApp, your website form and one ad or portal source, collected in one sheet or CRM",
+      "An instant WhatsApp reply from templates you approve",
+      "A 3-step follow-up for leads who don't reply",
+      "A daily lead summary on WhatsApp",
+      "14 days of fixes after launch",
+    ],
+  },
+  {
+    name: "AI Front Desk",
+    price: "₹74,999",
+    time: "Live in 3 weeks",
+    bestFor: "Businesses with daily enquiries and bookings.",
+    featured: true,
+    items: [
+      "Everything in Lead Catcher, for up to 3 lead sources",
+      "An AI assistant trained on your prices, timings and FAQs, with handoff to your staff",
+      "Qualifying questions and lead scoring",
+      "Appointments, demos or site visits booked into Google Calendar, with reminders",
+      "A Google review request after each visit",
+      "A weekly report on leads, replies and bookings",
+      "30 days of fixes after launch",
+    ],
+  },
+  {
+    name: "Business Autopilot",
+    price: "₹1,49,999",
+    time: "Live in 5 weeks",
+    bestFor: "Owners who want leads, bookings and reporting handled.",
+    items: [
+      "Everything in AI Front Desk, for all your lead sources",
+      "An AI assistant that replies in English, Hindi and Hinglish",
+      "Rescheduling and no-show follow-up",
+      "Re-engagement of old leads and past customers",
+      "Weekly posting to Instagram and your Google Business Profile from a calendar you approve",
+      "A weekly owner report from your sales and leads data",
+      "2 custom workflows of your choice",
+      "30 days of fixes, then the first month of the Grow plan free",
+    ],
+  },
+];
+
+const carePlans = [
+  {
+    name: "Care",
+    price: "₹7,999 / month",
+    items: [
+      "Monitoring, with fixes within 2 working days",
+      "Up to 2 small changes a month, such as a new reply, FAQ or price update",
+      "A monthly health check",
+    ],
+  },
+  {
+    name: "Grow",
+    price: "₹19,999 / month",
+    items: [
+      "Everything in Care",
+      "One new automation or major change each month",
+      "AI reply tuning from your real chats",
+      "A monthly results report with one improvement idea",
+    ],
+  },
+];
+
+const steps = [
+  {
+    title: "A 20-minute call",
+    body: "You show me where enquiries come from and where they get stuck. I suggest the smallest setup that fixes it.",
+  },
+  {
+    title: "A fixed quote",
+    body: "You get one price and one scope in writing. You pay 50% to start and 50% when it goes live.",
+  },
+  {
+    title: "Build and test",
+    body: "I build on your own WhatsApp number and accounts, and test every reply with you before customers see it.",
+  },
+  {
+    title: "Go live",
+    body: "Your team gets a short walkthrough, and I watch the first weeks closely and fix anything that needs it.",
+  },
+];
+
+const proof = [
+  {
+    title: "Automated content pages",
+    body: "My own Instagram and YouTube pages research, create and post every day on a schedule, with no manual work.",
+    href: "https://www.instagram.com/product.with.rohan/",
+    linkLabel: "See @product.with.rohan",
+  },
+  {
+    title: "SMS Sorter",
+    body: "An Android app I built solo that sorts bank alerts, OTPs and promotions, and turns bills and train trips into reminders.",
+    href: "/projects/sms-sorter",
+    linkLabel: "Read the case study",
+  },
+  {
+    title: "Daily research digests",
+    body: "Scheduled jobs that search the web, filter what matters and email a ready-to-read digest every morning.",
+  },
+  {
+    title: "Product background",
+    body: "4+ years as a product manager on a merchant platform serving 600K+ businesses, so I start from your process, not the tech.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What else will I pay for?",
+    a: "The WhatsApp Business platform (about ₹1,000 to ₹3,000 a month on entry plans), Meta's message fees, and AI usage, which is usually under ₹2,000 a month for a small business. These go on your own accounts, so you always own your number, your data and your bills.",
+  },
+  {
+    q: "Do I need a new WhatsApp number?",
+    a: "Usually not. Your existing business number can be moved to the WhatsApp Business Platform. I'll tell you on the first call if anything about your number needs to change.",
+  },
+  {
+    q: "Will the AI say something wrong to my customers?",
+    a: "It answers only from the prices, timings and FAQs you approve, and hands the chat to your staff when it isn't sure. You review its replies before launch.",
+  },
+  {
+    q: "Who owns the setup?",
+    a: "You do. Everything runs on your accounts, and you get the logins and a written handover at go-live.",
+  },
+];
+
+export default function ServicesPage() {
+  return (
+    <main className="flex-1 bg-white dark:bg-slate-950 px-6 py-16 sm:py-24">
+      <div className="mx-auto max-w-5xl">
+        <Link href="/" className="text-sm text-accent hover:underline">
+          ← Back to home
+        </Link>
+
+        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
+          AI automation for small businesses
+        </p>
+        <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
+          Answer, follow up and book every enquiry, automatically
+        </h1>
+        <p className="mt-3 max-w-2xl text-slate dark:text-slate-400">
+          Most customers book with whoever replies first. I set up AI assistants on your WhatsApp
+          that reply in seconds, answer common questions, follow up with leads who go quiet and
+          book the slot into your calendar. Fixed prices, built on your own accounts.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={enquiryHref}
+            className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            Book a free 20-minute call
+          </a>
+          <a
+            href="#packages"
+            className="rounded-lg border border-slate-200 dark:border-slate-700 px-5 py-3 text-sm font-semibold text-navy dark:text-white transition-colors hover:border-accent"
+          >
+            See packages
+          </a>
+        </div>
+
+        <section className="mt-16">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Who it&apos;s for</h2>
+          <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-400">
+            Owner-run businesses that get 50 or more enquiries a month on WhatsApp, Instagram or
+            their website, and lose some because nobody replies fast enough.
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {segments.map((s) => (
+              <div
+                key={s.name}
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6"
+              >
+                <h3 className="text-base font-semibold text-navy dark:text-white">{s.name}</h3>
+                <p className="text-xs text-slate-400 dark:text-slate-500">{s.detail}</p>
+                <p className="mt-3 text-sm text-slate dark:text-slate-400">
+                  <b className="text-navy dark:text-white">The leak:</b> {s.leak}
+                </p>
+                <p className="mt-2 text-sm text-slate dark:text-slate-400">
+                  <b className="text-navy dark:text-white">The fix:</b> {s.fix}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="packages" className="mt-16 scroll-mt-24">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Packages</h2>
+          <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-400">
+            One-time, fixed prices in INR. You pay 50% to start and 50% when it goes live.
+          </p>
+          <div className="mt-6 grid gap-6 lg:grid-cols-3">
+            {packages.map((p) => (
+              <div
+                key={p.name}
+                className={`flex flex-col rounded-xl border bg-white dark:bg-slate-900 p-6 ${
+                  p.featured
+                    ? "border-accent"
+                    : "border-slate-200 dark:border-slate-700"
+                }`}
+              >
+                {p.featured && (
+                  <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+                    Most popular fit
+                  </p>
+                )}
+                <h3 className="mt-1 text-lg font-semibold text-navy dark:text-white">{p.name}</h3>
+                <p className="mt-2 text-2xl font-semibold text-navy dark:text-white">{p.price}</p>
+                <p className="text-xs text-slate-400 dark:text-slate-500">{p.time}</p>
+                <p className="mt-3 text-sm text-slate dark:text-slate-400">{p.bestFor}</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
+                  {p.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 rounded-xl bg-slate-50 dark:bg-slate-900 p-4 text-sm text-slate dark:text-slate-400">
+            <b className="text-navy dark:text-white">Founding clients:</b> my first 3 clients get
+            40% off any package, in return for a written testimonial, permission to share results
+            and a 15-minute feedback call.
+          </p>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Monthly care plans</h2>
+          <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-400">
+            Keep things running and improving after launch. Care plans start after the free fixes
+            period, with a 3-month minimum.
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {carePlans.map((c) => (
+              <div
+                key={c.name}
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6"
+              >
+                <h3 className="text-lg font-semibold text-navy dark:text-white">{c.name}</h3>
+                <p className="mt-1 text-xl font-semibold text-navy dark:text-white">{c.price}</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
+                  {c.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">How it works</h2>
+          <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <li
+                key={s.title}
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6"
+              >
+                <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+                  Step {i + 1}
+                </p>
+                <h3 className="mt-2 text-base font-semibold text-navy dark:text-white">{s.title}</h3>
+                <p className="mt-2 text-sm text-slate dark:text-slate-400">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">What I&apos;ve built</h2>
+          <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-400">
+            I build and run automations like these for myself every day.
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            {proof.map((p) => (
+              <div
+                key={p.title}
+                className="rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6"
+              >
+                <h3 className="text-base font-semibold text-navy dark:text-white">{p.title}</h3>
+                <p className="mt-2 text-sm text-slate dark:text-slate-400">{p.body}</p>
+                {p.href &&
+                  (p.href.startsWith("/") ? (
+                    <Link href={p.href} className="mt-3 inline-block text-sm text-accent hover:underline">
+                      {p.linkLabel} →
+                    </Link>
+                  ) : (
+                    <a
+                      href={p.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-block text-sm text-accent hover:underline"
+                    >
+                      {p.linkLabel} →
+                    </a>
+                  ))}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-16">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Questions</h2>
+          <div className="mt-6 space-y-6">
+            {faqs.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-sm font-semibold text-navy dark:text-white">{f.q}</h3>
+                <p className="mt-1 max-w-3xl text-sm text-slate dark:text-slate-400">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="contact"
+          className="mt-16 rounded-xl bg-navy dark:bg-slate-900 p-8 text-center"
+        >
+          <h2 className="text-2xl font-semibold text-white">Let&apos;s fix your enquiry leak</h2>
+          <p className="mx-auto mt-2 max-w-xl text-sm text-slate-300">
+            Tell me what your business does and where your enquiries come from. I reply within
+            one working day. I take on 2 new builds a month.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-6 text-sm">
+            <a href={enquiryHref} className="text-slate-300 hover:text-accent">
+              <span className="block text-xs uppercase tracking-widest text-slate-500">Email</span>
+              rohankhullar24@gmail.com
+            </a>
+            <a href="tel:+918982305748" className="text-slate-300 hover:text-accent">
+              <span className="block text-xs uppercase tracking-widest text-slate-500">Phone</span>
+              +91-8982305748
+            </a>
+            <a
+              href="https://www.linkedin.com/in/rohankhullar/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-accent"
+            >
+              <span className="block text-xs uppercase tracking-widest text-slate-500">LinkedIn</span>
+              linkedin.com/in/rohankhullar
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}

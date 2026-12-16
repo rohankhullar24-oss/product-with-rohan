@@ -34,7 +34,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://productwithrohan.online"),
   alternates: { types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
-    images: ["/og"],
     type: "website",
     locale: "en_US",
     url: "https://productwithrohan.online",

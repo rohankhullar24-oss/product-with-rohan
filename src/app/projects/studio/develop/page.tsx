@@ -3,7 +3,8 @@ import ClientOnly from "@/components/studio/ClientOnly";
 import DevelopApp from "@/components/studio/DevelopApp";
 
 export const metadata: Metadata = {
-  title: "Develop | Open Studio",
+  title: "Free Online Photo Library & Editor (Lightroom Alternative) | Open Studio",
+  alternates: { canonical: "/projects/studio/develop" },
   description:
     "A free, Lightroom-lite photo library and developer in your browser: ratings and picks, white balance, exposure and tone, tone curve, HSL mixer, histogram and batch export.",
 };

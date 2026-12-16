@@ -3,7 +3,8 @@ import ClientOnly from "@/components/studio/ClientOnly";
 import DocsApp from "@/components/studio/DocsApp";
 
 export const metadata: Metadata = {
-  title: "Docs | Open Studio",
+  title: "Free Online Word Editor: Edit DOCX, Convert to PDF | Open Studio",
+  alternates: { canonical: "/projects/studio/docs" },
   description:
     "A free, Word-lite editor in your browser: open, write and save .docx files, bold and italic paragraphs, convert to and from PDF, and shrink Office files. Nothing is uploaded.",
 };

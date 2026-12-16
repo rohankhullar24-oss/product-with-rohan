@@ -3,7 +3,8 @@ import ClientOnly from "@/components/studio/ClientOnly";
 import OcrApp from "@/components/studio/OcrApp";
 
 export const metadata: Metadata = {
-  title: "Scan | Open Studio",
+  title: "Free Online OCR: Image to Text in 12 Languages | Open Studio",
+  alternates: { canonical: "/projects/studio/ocr" },
   description:
     "Free OCR in your browser: turn a photo or scanned page into editable text in 12 languages, then copy it or save it as text, Word or a searchable PDF.",
 };

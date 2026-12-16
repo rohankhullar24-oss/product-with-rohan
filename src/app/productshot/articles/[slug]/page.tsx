@@ -13,6 +13,8 @@ export async function generateMetadata({
   return {
     title: article ? `${article.title} | Product Shots` : "Article | Product Shots",
     description: article?.description,
+    // Same post as /blogs/[slug]; point search engines at one URL.
+    alternates: { canonical: `/blogs/${slug}` },
   };
 }
 

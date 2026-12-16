@@ -2,6 +2,7 @@ import { getArticles } from "@/lib/articles/fetch-posts";
 import ArticlesClient from "./articles-client";
 
 export const metadata = {
+  alternates: { canonical: "/productshot/articles" },
   title: "Articles | Product Shots",
 };
 

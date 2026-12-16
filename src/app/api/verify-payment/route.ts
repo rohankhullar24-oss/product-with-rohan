@@ -1,8 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isRateLimited } from "@/lib/rate-limit";
 import { verifyRazorpaySignature } from "@/lib/razorpay";
 
 export async function POST(request: NextRequest) {
-  const body = (await request.json()) as {
+  if (isRateLimited(request, "verify-payment", 20, 60_000)) {
+    return NextResponse.json({ error: "Too many requests. Please slow down." }, { status: 429 });
+  }
+
+  const body = (await request.json().catch(() => ({}))) as {
     razorpay_order_id?: string;
     razorpay_payment_id?: string;
     razorpay_signature?: string;

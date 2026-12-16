@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/refund-policy" },
   title: "Refund & Cancellation Policy | Rohan Khullar",
   description: "Refund and cancellation policy for The Product Manager Handbook.",
   robots: { index: true, follow: true },

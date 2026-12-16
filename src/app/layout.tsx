@@ -33,6 +33,7 @@ export const metadata: Metadata = {
   creator: "Rohan Khullar",
   metadataBase: new URL("https://productwithrohan.online"),
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     locale: "en_US",
     url: "https://productwithrohan.online",

@@ -1,6 +1,7 @@
 import { readFile } from "fs/promises";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
+import { isRateLimited } from "@/lib/rate-limit";
 import { isOtherProductOrder, verifyRazorpaySignature } from "@/lib/razorpay";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
 
@@ -14,7 +15,11 @@ const FILES = [
 ];
 
 export async function POST(request: NextRequest) {
-  const body = (await request.json()) as {
+  if (isRateLimited(request, "handbook-email", 5, 10 * 60_000)) {
+    return NextResponse.json({ error: "Too many emails. Try again in a few minutes." }, { status: 429 });
+  }
+
+  const body = (await request.json().catch(() => ({}))) as {
     email?: string;
     order_id?: string;
     payment_id?: string;

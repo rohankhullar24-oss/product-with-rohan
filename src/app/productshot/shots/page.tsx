@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { ShotQuestion } from "@/types/database";
 import ShotsClient from "./shots-client";
+
+export const metadata: Metadata = {
+  title: { absolute: "Daily PM Interview Practice Questions | Product Shots" },
+  description: "Daily product-sense practice questions (guesstimates, metrics, prioritisation, strategy and more) with full written answers.",
+  alternates: { canonical: "/productshot/shots" },
+};
 
 export const revalidate = 3600;
 

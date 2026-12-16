@@ -3,11 +3,13 @@ import { Metadata } from "next";
 import { getAllPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/articles" },
   title: "Articles | Rohan Khullar | AI, Product, and Technology Insights",
   description:
     "Research and writing on AI agents, product management, and technology. Insights from a working Product Manager.",
   keywords: ["articles", "product management", "AI", "technology"],
   openGraph: {
+    images: ["/opengraph-image"],
     type: "website",
     url: "https://productwithrohan.online/articles",
     title: "Articles | Rohan Khullar",

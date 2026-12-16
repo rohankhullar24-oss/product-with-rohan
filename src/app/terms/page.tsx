@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Service | Rohan Khullar",
   description: "Terms governing use of Product with Rohan, the PM Handbook, and the AI Resume Builder.",
   robots: { index: true, follow: true },

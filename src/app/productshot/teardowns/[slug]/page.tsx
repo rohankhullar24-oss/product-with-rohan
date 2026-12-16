@@ -20,6 +20,7 @@ export async function generateMetadata({
   return {
     title: `${teardown.company} | Product Shots`,
     description: teardown.dek,
+    alternates: { canonical: `/productshot/teardowns/${slug}` },
   };
 }
 

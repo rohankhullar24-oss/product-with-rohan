@@ -33,12 +33,50 @@ const nextConfig: NextConfig = {
           key: "X-Frame-Options",
           value: "SAMEORIGIN",
         },
+        // The legacy XSS auditor is gone from modern browsers and could itself
+        // be abused in old ones; "0" is the current OWASP recommendation.
         {
           key: "X-XSS-Protection",
-          value: "1; mode=block",
+          value: "0",
+        },
+        {
+          key: "Referrer-Policy",
+          value: "strict-origin-when-cross-origin",
+        },
+        // Camera/mic are used by the inspector, issue-check and passport-photo
+        // tools on this origin only; nothing embedded may ask for them.
+        {
+          key: "Permissions-Policy",
+          value: "camera=(self), microphone=(self), geolocation=(self), browsing-topics=()",
+        },
+        // Deliberately minimal: blocks clickjacking, <base> hijacking and
+        // plugin content without touching scripts (GTM, Razorpay, Supabase).
+        {
+          key: "Content-Security-Policy",
+          value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+        },
+        {
+          key: "Strict-Transport-Security",
+          value: "max-age=63072000; includeSubDomains",
         },
       ],
     },
+    // Signed-in apps, account flows and unlisted tools: keep them out of search.
+    ...[
+      "/journey/:path*",
+      "/productshot/login",
+      "/productshot/bookmarks",
+      "/productshot/files/:path*",
+      "/productshot/auth/:path*",
+      "/course/dashboard",
+      "/course/signup",
+      "/unsubscribe",
+      "/handbook/success",
+      "/api/:path*",
+    ].map((source) => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    })),
   ],
 };
 

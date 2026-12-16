@@ -5,6 +5,7 @@ export const dynamic = "force-dynamic";
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { safeNextPath } from "@/lib/auth/safe-next";
 
 const CROSS_BROWSER_LINK_ERROR =
   "That link didn't work — this usually happens when it's opened in a different browser or app than the one you requested it from (e.g. an email app's built-in browser). Enter the code from the same email instead, or request a new link and open it in the same browser you're signing in from.";
@@ -30,7 +31,7 @@ function describeCallbackError(raw: string): string {
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") ?? "/journey";
+  const next = safeNextPath(searchParams.get("next"), "/journey");
   const callbackErrorRaw = searchParams.get("error");
   const callbackError = callbackErrorRaw ? describeCallbackError(callbackErrorRaw) : null;
 

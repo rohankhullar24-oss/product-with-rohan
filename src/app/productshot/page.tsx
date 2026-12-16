@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: { absolute: "Product Shots: Finshots for Product Managers" },
+  description: "Bite-sized daily PM practice questions, curated product and AI news, and weekly articles to sharpen your product thinking.",
+  alternates: { canonical: "/productshot" },
+};
 
 export const dynamic = "force-dynamic";
 

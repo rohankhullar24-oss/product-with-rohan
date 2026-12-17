@@ -452,11 +452,11 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "Free AI Course Platform",
+    title: "AI for PMs: From PRD to Prototype",
     description:
-      "A work-in-progress interactive course platform teaching Applied AI concepts. Features 6 weeks of curriculum, video lessons, downloadable starter code, and progress tracking. Currently a prototype being built in public.",
+      "A self-paced, animated course that teaches product managers how AI products really work, in English and Hindi. Week 1 is free; weeks 2 to 6 are being animated.",
     fullDescription:
-      "Building an interactive course platform to teach Applied AI concepts from first principles. The platform features a 6-week curriculum covering LLMs, autonomous agents, ML models, RAG systems, production deployment, and AI capstone projects. Each week includes structured lessons, hands-on project briefs, downloadable Python starter code, and progress tracking. Currently live as a prototype, videos and expanded content coming soon. Designed to be a practical, hands-on introduction to AI engineering.",
+      "A six-week course for product managers: how LLMs work, prompting and designing for when the AI is wrong, using your own data, agents and tools, evals, safety and cost, and shipping. Every lesson is a short animated video in English and in Hindi, and each week adds to one build, a support chatbot, so learners finish with a working prototype, an AI PRD and an eval plan. Week 1 is free; a waitlist collects interest for the full course before it is sold.",
     tags: ["Side Project", "WIP", "AI Education"],
     href: "/course",
     slug: "free-ai-course",

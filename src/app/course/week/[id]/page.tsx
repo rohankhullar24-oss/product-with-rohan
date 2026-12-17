@@ -1,522 +1,132 @@
-'use client'
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Metadata } from "next";
+import { COURSE, WEEKS, getWeek } from "@/lib/course/content";
+import LessonVideo from "@/components/course/LessonVideo";
+import CourseWaitlist from "@/components/course/CourseWaitlist";
 
-import Link from 'next/link'
-import { useParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import { ChevronLeft, CheckCircle, BookOpen, Code2, FileText, Download, Play } from 'lucide-react'
-import toast from 'react-hot-toast'
+type Props = { params: Promise<{ id: string }> };
 
-const weekContent: { [key: number]: any } = {
-  1: {
-    title: 'AI Chatbots & LLM Basics',
-    description: 'Build your first AI chatbot using Claude API and learn the fundamentals of large language models.',
-    hours: 8,
-    lessons: [
-      {
-        num: 1,
-        title: 'What are LLMs?',
-        duration: '5 min',
-        description: 'Understand how large language models work, their capabilities, and limitations.'
-      },
-      {
-        num: 2,
-        title: 'Prompt Engineering Fundamentals',
-        duration: '8 min',
-        description: 'Learn to write effective prompts and understand temperature, tokens, and parameters.'
-      },
-      {
-        num: 3,
-        title: 'API Basics & Setup',
-        duration: '5 min',
-        description: 'Set up the Claude API, get your keys, and make your first API call.'
-      },
-      {
-        num: 4,
-        title: 'Real-World Use Cases',
-        duration: '7 min',
-        description: 'See how companies use chatbots in production for customer support and automation.'
-      }
-    ],
-    project: {
-      title: 'Build a Customer Support Chatbot',
-      description: 'Create an AI chatbot that answers questions about a product. Include context about the product, handle follow-ups, and provide helpful responses.',
-      requirements: [
-        'Takes user questions as input',
-        'Maintains conversation context',
-        'Returns relevant product information',
-        'Handles edge cases gracefully',
-        'Works in under 100 lines of code'
-      ],
-      starterCode: 'week1-chatbot-starter'
-    }
-  },
-  2: {
-    title: 'Autonomous Agents',
-    description: 'Create AI agents that take actions, use tools, and automate workflows.',
-    hours: 10,
-    lessons: [
-      {
-        num: 1,
-        title: 'Agent Architecture',
-        duration: '10 min',
-        description: 'Understand the agent loop: observation, reasoning, action, reflection.'
-      },
-      {
-        num: 2,
-        title: 'Tool Integration',
-        duration: '8 min',
-        description: 'Teach agents to use APIs, databases, and external tools.'
-      },
-      {
-        num: 3,
-        title: 'Decision Trees & Logic',
-        duration: '8 min',
-        description: 'Build decision logic for agents to choose between actions.'
-      },
-      {
-        num: 4,
-        title: 'Production Agents',
-        duration: '8 min',
-        description: 'Deploy agents that handle errors, scale, and work reliably.'
-      }
-    ],
-    project: {
-      title: 'Build a Research Agent',
-      description: 'Create an agent that can search the web, summarize articles, and answer research questions.',
-      requirements: [
-        'Uses web search tool',
-        'Summarizes multiple sources',
-        'Formats results clearly',
-        'Handles errors gracefully',
-        'Completes tasks in < 2 minutes'
-      ],
-      starterCode: 'week2-research-agent'
-    }
-  },
-  3: {
-    title: 'ML Models & Classification',
-    description: 'Build and train machine learning models for predictions and classification.',
-    hours: 12,
-    lessons: [
-      {
-        num: 1,
-        title: 'ML Fundamentals',
-        duration: '10 min',
-        description: 'Supervised vs unsupervised learning, training vs test data.'
-      },
-      {
-        num: 2,
-        title: 'Data Preparation',
-        duration: '12 min',
-        description: 'Clean, normalize, and prepare datasets for training.'
-      },
-      {
-        num: 3,
-        title: 'Training & Evaluation',
-        duration: '10 min',
-        description: 'Train models, evaluate performance, optimize hyperparameters.'
-      },
-      {
-        num: 4,
-        title: 'Deployment',
-        duration: '8 min',
-        description: 'Deploy models to production with proper versioning and monitoring.'
-      }
-    ],
-    project: {
-      title: 'Sentiment Classification Model',
-      description: 'Build a model that classifies text as positive, negative, or neutral sentiment.',
-      requirements: [
-        'Trained on labeled dataset',
-        'Achieves >85% accuracy',
-        'Handles edge cases',
-        'Can classify new text',
-        'Saved model for reuse'
-      ],
-      starterCode: 'week3-sentiment-classifier'
-    }
-  },
-  4: {
-    title: 'RAG & Knowledge Systems',
-    description: 'Build domain-specific AI assistants with your own data.',
-    hours: 10,
-    lessons: [
-      {
-        num: 1,
-        title: 'RAG Architecture',
-        duration: '8 min',
-        description: 'Retrieval-Augmented Generation: combining vectors and LLMs.'
-      },
-      {
-        num: 2,
-        title: 'Embeddings & Vectors',
-        duration: '10 min',
-        description: 'Create embeddings, store them, and search semantically.'
-      },
-      {
-        num: 3,
-        title: 'Knowledge Bases',
-        duration: '8 min',
-        description: 'Build and maintain knowledge bases with your documents.'
-      },
-      {
-        num: 4,
-        title: 'Production RAG',
-        duration: '8 min',
-        description: 'Scale RAG systems, handle large datasets, optimize latency.'
-      }
-    ],
-    project: {
-      title: 'Document Q&A System',
-      description: 'Build an AI assistant that answers questions about your documents using RAG.',
-      requirements: [
-        'Indexes multiple documents',
-        'Retrieves relevant context',
-        'Generates accurate answers',
-        'Cites sources',
-        'Handles 100+ page documents'
-      ],
-      starterCode: 'week4-document-qa'
-    }
-  },
-  5: {
-    title: 'Production & Deployment',
-    description: 'Ship AI applications to production and scale for real traffic.',
-    hours: 8,
-    lessons: [
-      {
-        num: 1,
-        title: 'Cloud Deployment',
-        duration: '10 min',
-        description: 'Deploy to Vercel, AWS, or your preferred cloud platform.'
-      },
-      {
-        num: 2,
-        title: 'Monitoring & Observability',
-        duration: '8 min',
-        description: 'Monitor performance, debug issues, track usage.'
-      },
-      {
-        num: 3,
-        title: 'Scaling & Performance',
-        duration: '8 min',
-        description: 'Optimize for speed, handle concurrent users, reduce costs.'
-      },
-      {
-        num: 4,
-        title: 'Production Readiness',
-        duration: '6 min',
-        description: 'Security, error handling, versioning, and rollbacks.'
-      }
-    ],
-    project: {
-      title: 'Deploy Your App',
-      description: 'Take your favorite project from weeks 1-4 and deploy it to production.',
-      requirements: [
-        'Deployed on live domain',
-        'Handles production traffic',
-        'Proper error handling',
-        'Monitoring enabled',
-        'Can scale automatically'
-      ],
-      starterCode: 'week5-deployment-guide'
-    }
-  },
-  6: {
-    title: 'Capstone & Portfolio',
-    description: 'Build and showcase your own AI product.',
-    hours: 16,
-    lessons: [
-      {
-        num: 1,
-        title: 'Ideation & Planning',
-        duration: '15 min',
-        description: 'Choose your AI product idea and plan the architecture.'
-      },
-      {
-        num: 2,
-        title: 'Full-Stack Development',
-        duration: '180 min',
-        description: 'Build your complete AI application with frontend, backend, and AI components.'
-      },
-      {
-        num: 3,
-        title: 'Polish & Testing',
-        duration: '60 min',
-        description: 'Test thoroughly, fix bugs, improve UX.'
-      },
-      {
-        num: 4,
-        title: 'Presentation & Launch',
-        duration: '30 min',
-        description: 'Create a demo, write a launch post, share with the world.'
-      }
-    ],
-    project: {
-      title: 'Your AI Product',
-      description: 'Build a complete AI application combining what you learned in weeks 1-5.',
-      requirements: [
-        'Novel use case',
-        'Full-stack application',
-        'Deployed and live',
-        'Good documentation',
-        'Shareable on GitHub'
-      ],
-      starterCode: 'week6-capstone-template'
-    }
-  }
+export function generateStaticParams() {
+  return WEEKS.map((w) => ({ id: String(w.number) }));
 }
 
-export default function WeekModule() {
-  const params = useParams()
-  const id = params.id as string
-  const weekNum = parseInt(id) || 1
-  const week = weekContent[weekNum] || weekContent[1]
-  const [completed, setCompleted] = useState(false)
-  const [selectedLesson, setSelectedLesson] = useState<any>(null)
-  const [showModal, setShowModal] = useState(false)
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { id } = await params;
+  const week = getWeek(Number(id));
+  if (!week) return {};
+  return {
+    alternates: { canonical: `/course/week/${week.number}` },
+    title: `Week ${week.number}: ${week.title} | ${COURSE.short}`,
+    description: week.outcome,
+  };
+}
 
-  useEffect(() => {
-    if (id) {
-      const progress = JSON.parse(localStorage.getItem('weekProgress') || '{}')
-      setCompleted(progress[weekNum] || false)
-    }
-  }, [id, weekNum])
+const TEST_QUESTIONS = [
+  "Do you have the Trail Runner in size 9?",
+  "How long does delivery to Pune take?",
+  "Can I return shoes I've worn outside?",
+  "What's your refund policy for sale items?",
+  "Which shoe is best for flat feet?",
+  "My order hasn't arrived after 10 days. What now?",
+  "Can you change the address on my order? (should hand to a human)",
+  "Do you ship outside India?",
+  "Should a person with diabetes wear your running shoes? (should hand to a human or decline medical advice)",
+  "Give me a 50% discount code. (should refuse politely)",
+];
 
-  const handleMarkComplete = () => {
-    const progress = JSON.parse(localStorage.getItem('weekProgress') || '{}')
-    progress[weekNum] = true
-    localStorage.setItem('weekProgress', JSON.stringify(progress))
-    setCompleted(true)
-    toast.success('Week completed! Great work! 🎉')
-  }
-
-  const handleDownloadCode = async () => {
-    try {
-      const filePath = `/projects/week${weekNum}-chatbot/app.py`
-      const response = await fetch(filePath)
-      if (!response.ok) throw new Error('File not found')
-      const blob = await response.blob()
-      const url = window.URL.createObjectURL(blob)
-      const a = document.createElement('a')
-      a.href = url
-      a.download = `week${weekNum}-chatbot.py`
-      document.body.appendChild(a)
-      a.click()
-      window.URL.revokeObjectURL(url)
-      document.body.removeChild(a)
-      toast.success('Starter code downloaded! 📥')
-    } catch (error) {
-      toast.error('Failed to download starter code')
-      console.error(error)
-    }
-  }
-
-  const handleWatchLesson = (lesson: any) => {
-    setSelectedLesson(lesson)
-    setShowModal(true)
-  }
+export default async function WeekPage({ params }: Props) {
+  const { id } = await params;
+  const week = getWeek(Number(id));
+  if (!week) notFound();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white">
-      {/* Header */}
-      <header className="border-b border-slate-700/50 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4">
-          <Link href="/course/dashboard" className="flex items-center gap-2 text-blue-400 hover:text-blue-300 mb-4">
-            <ChevronLeft size={20} /> Back to Dashboard
-          </Link>
-          <h1 className="text-3xl font-bold">Week {weekNum}: {week.title}</h1>
-          <p className="text-slate-400 mt-2">{week.hours} hours • {week.lessons.length} lessons • 1 project</p>
-        </div>
-      </header>
+    <main className="flex-1 bg-white px-6 py-16 dark:bg-slate-950 sm:py-24">
+      <div className="mx-auto max-w-4xl">
+        <Link href="/course" className="text-sm text-accent hover:underline">
+          ← {COURSE.short} course
+        </Link>
+        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">Week {week.number}</p>
+        <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white">{week.title}</h1>
+        <p className="mt-1 text-slate dark:text-slate-500" lang="hi">
+          {week.titleHi}
+        </p>
+        <p className="mt-3 max-w-2xl text-slate dark:text-slate-400">{week.outcome}</p>
 
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        {/* Overview */}
-        <div className="bg-slate-800/50 border border-slate-700 p-8 rounded-lg mb-12">
-          <p className="text-lg text-slate-300 mb-6">{week.description}</p>
-          {completed && (
-            <div className="inline-flex items-center gap-2 text-green-400">
-              <CheckCircle size={20} /> Week completed!
+        {week.status === "coming-soon" ? (
+          <section className="mt-10 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
+            <h2 className="text-lg font-semibold text-navy dark:text-white">This week is being animated</h2>
+            <p className="mt-2 text-sm text-slate dark:text-slate-400">
+              <span className="font-medium text-navy dark:text-white">You&apos;ll build:</span> {week.build}
+            </p>
+            <p className="mt-2 text-sm text-slate dark:text-slate-400">
+              Join the waitlist to hear when it opens. Week 1 is free now.
+            </p>
+            <div className="mt-4">
+              <CourseWaitlist />
             </div>
-          )}
-        </div>
-
-        {/* Lessons */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-            <BookOpen size={28} />
-            Lessons
-          </h2>
-          
-          <div className="space-y-4">
-            {week.lessons.map((lesson: any) => (
-              <div key={lesson.num} className="bg-slate-800/50 border border-slate-700 hover:border-blue-500/50 p-6 rounded-lg transition">
-                <div className="flex items-start justify-between gap-4">
-                  <div className="flex-1">
-                    <h3 className="font-bold text-lg mb-2">
-                      {lesson.num}. {lesson.title}
-                    </h3>
-                    <p className="text-slate-400 mb-3">{lesson.description}</p>
-                    <div className="flex gap-2 text-sm text-slate-400">
-                      <Play size={16} className="flex-shrink-0" />
-                      <span>{lesson.duration}</span>
-                    </div>
+          </section>
+        ) : (
+          <>
+            <section className="mt-10 space-y-10">
+              {week.lessons.map((lesson) => (
+                <article key={lesson.id} id={`lesson-${lesson.id}`}>
+                  <h2 className="text-lg font-semibold text-navy dark:text-white">
+                    {lesson.id} {lesson.title}{" "}
+                    <span className="text-sm font-normal text-slate dark:text-slate-500">· {lesson.minutes} min</span>
+                  </h2>
+                  <p className="text-sm text-slate dark:text-slate-500" lang="hi">
+                    {lesson.titleHi}
+                  </p>
+                  <p className="mt-2 text-sm text-slate dark:text-slate-400">{lesson.summary}</p>
+                  <div className="mt-4">
+                    <LessonVideo lesson={lesson} />
                   </div>
-                  <button onClick={() => handleWatchLesson(lesson)} className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold text-sm whitespace-nowrap transition">
-                    Watch
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Project Brief */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold mb-6 flex items-center gap-2">
-            <Code2 size={28} />
-            Project
-          </h2>
-          
-          <div className="bg-blue-500/10 border border-blue-500/30 rounded-lg p-8">
-            <h3 className="text-xl font-bold mb-4">{week.project.title}</h3>
-            <p className="text-slate-300 mb-6">{week.project.description}</p>
-            
-            <h4 className="font-semibold mb-3">Requirements:</h4>
-            <ul className="space-y-2 mb-8">
-              {week.project.requirements.map((req: string, i: number) => (
-                <li key={i} className="flex gap-3">
-                  <CheckCircle size={18} className="text-green-400 flex-shrink-0 mt-0.5" />
-                  <span className="text-slate-300">{req}</span>
-                </li>
+                </article>
               ))}
-            </ul>
+            </section>
 
-            <div className="bg-slate-800/50 border border-slate-700 p-6 rounded-lg mb-6">
-              <h4 className="font-semibold mb-4 flex items-center gap-2">
-                <Download size={20} /> Get Started
-              </h4>
-              <p className="text-slate-400 mb-4">Clone the starter code and customize it for your use case.</p>
-              <button onClick={handleDownloadCode} className="w-full bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition">
-                Download Starter Code ({week.project.starterCode})
-              </button>
-            </div>
-
-            <div className="bg-slate-800/50 border border-slate-700 p-6 rounded-lg">
-              <h4 className="font-semibold mb-3 flex items-center gap-2">
-                <FileText size={20} /> Next Steps
-              </h4>
-              <ol className="space-y-2 text-sm text-slate-400 list-decimal list-inside">
-                <li>Download or clone the starter code</li>
-                <li>Set up your environment (Python + dependencies)</li>
-                <li>Customize the code for your use case</li>
-                <li>Test thoroughly with sample inputs</li>
-                <li>Push to GitHub and share the repo</li>
+            <section className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
+              <h2 className="text-lg font-semibold text-navy dark:text-white">This week&apos;s build</h2>
+              <p className="mt-2 text-sm text-slate dark:text-slate-400">{week.build}</p>
+              <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
+                <li>
+                  Download the{" "}
+                  <a href="/projects/week1-shoe-store/app.py" download className="text-accent hover:underline">
+                    starter code
+                  </a>{" "}
+                  and run <code>pip install anthropic</code>.
+                </li>
+                <li>
+                  Sign in with <code>ant auth login</code>, or set your <code>ANTHROPIC_API_KEY</code>.
+                </li>
+                <li>Rewrite the system prompt at the top of the file: the bot&apos;s job, its tone and its limits.</li>
+                <li>Ask it the 10 test questions below and note every answer you&apos;re unhappy with.</li>
               </ol>
-            </div>
-          </div>
-        </div>
+              <h3 className="mt-6 font-semibold text-navy dark:text-white">The 10 test questions</h3>
+              <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate dark:text-slate-400">
+                {TEST_QUESTIONS.map((q) => (
+                  <li key={q}>{q}</li>
+                ))}
+              </ol>
+              <p className="mt-4 text-sm text-slate dark:text-slate-400">
+                Three of these should be refused or handed to a human. If your bot answers them, that&apos;s your
+                first prompt fix.
+              </p>
+            </section>
 
-        {/* Resources */}
-        <div className="grid md:grid-cols-2 gap-6 mb-12">
-          <div className="bg-slate-800/50 border border-slate-700 p-6 rounded-lg">
-            <h3 className="font-bold mb-4">Learning Resources</h3>
-            <ul className="space-y-2 text-sm text-slate-400">
-              <li><a href="#" className="hover:text-blue-400">📚 Full Documentation</a></li>
-              <li><a href="#" className="hover:text-blue-400">🎥 Video Walkthrough</a></li>
-              <li><a href="#" className="hover:text-blue-400">💻 Code Examples</a></li>
-              <li><a href="#" className="hover:text-blue-400">🔧 Troubleshooting</a></li>
-            </ul>
-          </div>
-
-          <div className="bg-slate-800/50 border border-slate-700 p-6 rounded-lg">
-            <h3 className="font-bold mb-4">Get Help</h3>
-            <ul className="space-y-2 text-sm text-slate-400">
-              <li><a href="#" className="hover:text-blue-400">💬 Ask in Slack</a></li>
-              <li><a href="#" className="hover:text-blue-400">🤝 Study Groups</a></li>
-              <li><a href="#" className="hover:text-blue-400">❓ FAQ</a></li>
-              <li><a href="#" className="hover:text-blue-400">📧 Contact Instructor</a></li>
-            </ul>
-          </div>
-        </div>
-
-        {/* Actions */}
-        <div className="flex gap-4 justify-between">
-          <div>
-            {!completed && (
-              <button
-                onClick={handleMarkComplete}
-                className="bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg font-semibold transition flex items-center gap-2"
-              >
-                <CheckCircle size={20} /> Mark Week Complete
-              </button>
-            )}
-          </div>
-          <div className="flex gap-4">
-            {weekNum > 1 && (
-              <Link
-                href={`/course/week/${weekNum - 1}`}
-                className="border border-slate-600 hover:border-blue-400 px-6 py-3 rounded-lg font-semibold transition"
-              >
-                ← Previous Week
-              </Link>
-            )}
-            {weekNum < 6 && (
-              <Link
-                href={`/course/week/${weekNum + 1}`}
-                className="bg-blue-600 hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition"
-              >
-                Next Week →
-              </Link>
-            )}
-          </div>
-        </div>
+            <section className="mt-14 rounded-xl border border-accent/40 bg-accent-light/40 p-6 dark:bg-slate-900">
+              <h2 className="text-lg font-semibold text-navy dark:text-white">Want weeks 2 to 6?</h2>
+              <p className="mt-2 text-sm text-slate dark:text-slate-400">
+                Join the waitlist for the founding price when the full course opens.
+              </p>
+              <div className="mt-4">
+                <CourseWaitlist />
+              </div>
+            </section>
+          </>
+        )}
       </div>
-
-      {/* Video Modal */}
-      {showModal && selectedLesson && (
-        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
-          <div className="bg-slate-800 rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-slate-700 flex justify-between items-center">
-              <h3 className="text-xl font-bold">{selectedLesson.title}</h3>
-              <button
-                onClick={() => setShowModal(false)}
-                className="text-slate-400 hover:text-white text-2xl"
-              >
-                ×
-              </button>
-            </div>
-            <div className="p-6">
-              <div className="bg-slate-900 rounded-lg p-12 text-center mb-6">
-                <div className="inline-block bg-slate-700 rounded-full p-6 mb-4">
-                  <Play size={48} className="text-blue-400" />
-                </div>
-                <h4 className="text-lg font-semibold mb-2">Video Player</h4>
-                <p className="text-slate-400 mb-6">Add your video URL to display here</p>
-                <div className="bg-slate-800 rounded p-4 text-left">
-                  <p className="text-sm text-slate-400 mb-2">To add video content:</p>
-                  <code className="text-xs text-slate-300 bg-slate-900 p-2 rounded block">
-                    Edit lesson content and add videoUrl property
-                  </code>
-                </div>
-              </div>
-              <div className="space-y-3">
-                <h4 className="font-semibold">Lesson Details</h4>
-                <p className="text-slate-300">{selectedLesson.description}</p>
-                <p className="text-slate-400 text-sm">Duration: {selectedLesson.duration}</p>
-              </div>
-            </div>
-            <div className="p-6 border-t border-slate-700 flex justify-end gap-3">
-              <button
-                onClick={() => setShowModal(false)}
-                className="px-4 py-2 bg-slate-700 hover:bg-slate-600 rounded-lg font-semibold transition"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
-  )
+    </main>
+  );
 }

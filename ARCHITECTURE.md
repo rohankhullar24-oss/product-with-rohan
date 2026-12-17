@@ -21,7 +21,7 @@ src/
 │   ├── services/                    AI automation services offer page (packages, care plans, contact)
 │   ├── resume-builder/              resume tailoring tool (parses + rewrites a resume with Claude)
 │   ├── passport-photo/              paid AI passport photo maker (Gemini → crop → Razorpay → JPEG, see below)
-│   ├── course/                      a mini course area (signup, weekly content, dashboard)
+│   ├── course/                      AI for PMs course: landing, week pages (content in src/lib/course)
 │   ├── productshot/                 a distinct sub-product with its own login/session flow
 │   │                                 via src/lib/auth + src/lib/supabase (see subroutes below)
 │   ├── projects/                    small interactive demos embedded as pages

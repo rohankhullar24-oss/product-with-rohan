@@ -1,15 +1,18 @@
 import { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Applied AI Course | Learn AI in 6 Weeks | Free',
-  description: 'Learn to build AI apps in 6 weeks. Master LLMs, agents, ML models, RAG systems, and deployment. 5+ projects. Free forever. No prerequisites.',
-  keywords: ['AI course', 'machine learning', 'LLM', 'AI education', 'free course', 'AI agents'],
+  alternates: { canonical: '/course' },
+  title: 'From PRD to Prototype: AI for Product Managers | Product with Rohan',
+  description:
+    'A self-paced, animated AI course for product managers, in English and Hindi. Learn how LLMs work, then build an AI prototype, an AI PRD and an eval plan. Week 1 is free.',
+  keywords: ['AI for product managers', 'AI PM course', 'LLM course', 'AI PRD', 'evals', 'Hindi AI course'],
   openGraph: {
-    images: ["/og"],
+    images: ['/og'],
     type: 'website',
     url: 'https://productwithrohan.online/course',
-    title: 'Applied AI Course | Learn AI in 6 Weeks',
-    description: 'Learn to build AI apps in 6 weeks. Master LLMs, agents, ML models, RAG systems, and deployment.',
+    title: 'From PRD to Prototype: AI for Product Managers',
+    description:
+      'Self-paced, animated, in English and Hindi. Build an AI prototype, an AI PRD and an eval plan. Week 1 is free.',
   },
 }
 

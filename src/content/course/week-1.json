@@ -21,8 +21,8 @@
       "title": "From PRD to Prototype",
       "sub": "AI for Product Managers"
      },
-     "en": "Hi, I'm Rohan. I'm a product manager, and most of my week now involves AI. I build with it, I spec features that use it, and I answer questions from people who expect it to do things it can't.",
-     "hi": "Hi, मैं Rohan हूँ। मैं एक product manager हूँ, और अब मेरे हफ्ते का ज़्यादातर काम AI से जुड़ा है। मैं इसके साथ build करता हूँ, इसके features के spec लिखता हूँ, और उन लोगों के सवालों के जवाब देता हूँ जो इससे वो उम्मीद करते हैं जो ये कर नहीं सकता।"
+     "en": "Hi, and welcome. This course is by Rohan, a product manager whose week now mostly involves AI: building with it, writing specs for features that use it, and answering questions from people who expect it to do things it can't.",
+     "hi": "Hi, और स्वागत है। ये course Rohan का है, एक product manager जिनके हफ्ते का ज़्यादातर काम अब AI से जुड़ा है: इसके साथ build करना, इसके features के spec लिखना, और उन लोगों के सवालों के जवाब देना जो इससे वो उम्मीद करते हैं जो ये कर नहीं सकता।"
     },
     {
      "scene": {
@@ -817,8 +817,8 @@
       "label": "gap reported between benchmark scores and real-world task performance",
       "source": "Product with Rohan: AI Agents in Enterprise, 2026"
      },
-     "en": "This gap is real. One study I covered found a thirty seven percent gap between how agents scored on benchmarks and how they did on real work.",
-     "hi": "ये gap असली है। जिस एक study के बारे में मैंने लिखा, उसमें agents के benchmark scores और असली काम पर उनके performance के बीच सैंतीस percent का gap मिला।"
+     "en": "This gap is real. A 2026 industry report on AI agents, covered on Product with Rohan, found a gap of about thirty seven percent between how agents scored on benchmarks and how they did on real work.",
+     "hi": "ये gap असली है। AI agents पर 2026 की एक industry report, जिसकी बात Product with Rohan पर हुई, उसमें agents के benchmark scores और असली काम पर उनके performance के बीच करीब सैंतीस percent का gap मिला।"
     },
     {
      "scene": {

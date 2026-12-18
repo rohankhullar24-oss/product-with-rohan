@@ -65,7 +65,7 @@ export default async function CourseLanding({ searchParams }: Props) {
         </Link>
 
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
-          Self-paced · English and हिंदी · A new week every Friday
+          Self-paced · Tutorials in English · Videos in English and हिंदी · A new week every Friday
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
           Your AI PM portfolio in 6 weeks

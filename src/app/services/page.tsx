@@ -43,6 +43,10 @@ export const metadata: Metadata = {
 const enquiryHref =
   "mailto:rohankhullar24@gmail.com?subject=" + encodeURIComponent("AI automation enquiry");
 
+const whatsappHref =
+  "https://wa.me/918982305748?text=" +
+  encodeURIComponent("Hi Rohan, I saw your AI automation services page and want to know more.");
+
 const segments = [
   {
     name: "Clinics",
@@ -354,6 +358,14 @@ export default function ServicesPage() {
             Book a free 20-minute call
           </a>
           <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-lg bg-[#25D366] px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+          >
+            Chat on WhatsApp
+          </a>
+          <a
             href="#packages"
             className="rounded-lg border border-slate-200 dark:border-slate-700 px-5 py-3 text-sm font-semibold text-navy dark:text-white transition-colors hover:border-accent"
           >
@@ -564,6 +576,15 @@ export default function ServicesPage() {
             <a href={enquiryHref} className="text-slate-300 hover:text-accent">
               <span className="block text-xs uppercase tracking-widest text-slate-500">Email</span>
               rohankhullar24@gmail.com
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-accent"
+            >
+              <span className="block text-xs uppercase tracking-widest text-slate-500">WhatsApp</span>
+              +91-8982305748
             </a>
             <a href="tel:+918982305748" className="text-slate-300 hover:text-accent">
               <span className="block text-xs uppercase tracking-widest text-slate-500">Phone</span>

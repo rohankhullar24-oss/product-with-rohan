@@ -123,7 +123,23 @@ export default async function BlogPostPage({
           </ReactMarkdown>
         </div>
 
-        <div className="mt-12 flex items-start gap-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-6">
+        <div className="mt-12 rounded-xl border border-accent/40 bg-accent/5 p-6">
+          <p className="text-xs font-semibold uppercase tracking-wide text-accent">Free course week</p>
+          <p className="mt-2 font-semibold text-navy dark:text-white">
+            From PRD to Prototype: AI for Product Managers
+          </p>
+          <p className="mt-1 text-sm text-slate dark:text-slate-400">
+            Learn how LLMs work, in plain words for PMs. Week 1 is free, in English and Hindi.
+          </p>
+          <Link
+            href="/course"
+            className="mt-3 inline-flex items-center text-sm font-semibold text-accent hover:underline"
+          >
+            Start week 1 free →
+          </Link>
+        </div>
+
+        <div className="mt-6 flex items-start gap-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-6">
           <div>
             <p className="font-semibold text-navy dark:text-white">Rohan Khullar</p>
             <p className="mt-1 text-sm text-slate dark:text-slate-400">

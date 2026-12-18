@@ -1,5 +1,6 @@
 # LinkedIn CTA phrasing log
 
+- 2026-12-18 — Shots: A product sense question you can answer in one line. Posted urn:li:share:7539636653339115520.
 - 2026-12-15 — Teardown (IndiaMART): engagement format, image card, A/B/C question, link in first comment. Posted urn:li:share:7538549509233061888.
 - 2026-12-13 — Article (customer discovery interviews): led with "A customer who says 'I'd definitely use that' has told you very little.", cited the 47 experiments, then one claim and one result that would sink it, closed on "What was the last interview answer that changed your roadmap?". One link (article), no Handbook or Shots mention, no first comment. Posted (urn:li:share:7537673590700359680). Next run (2026-12-20) alternates to the teardown.
 - 2026-12-06 — Teardown (Robinhood): led with "quarterly revenue grew $150M, event contracts supplied $146M of that", then the sports share and state shutoffs, closed on whether users who lose sports contracts stay. One link (teardown page), no Handbook or Shots mention, no first comment. Teardown PNG attached through the s3key flow, not read back. Posted (urn:li:share:7535137253011120128). Next run (2026-12-13) alternates to the article.

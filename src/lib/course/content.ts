@@ -115,9 +115,20 @@ const OPENS_AT: Record<number, string> = {
   6: "2027-01-15T00:00:00+05:30",
 };
 
-// Lessons with a rendered video. Add an id here once its two files are uploaded.
+// Lessons with a rendered video. Lesson 1.2 ships in public/; every other
+// video is in the private Storage bucket below and plays through
+// /api/course/video, which checks access. Add a lesson id to READY once its
+// English and Hindi files are uploaded.
+export const VIDEO_BUCKET = "course-videos";
+const READY: string[] = [];
 const VIDEOS: Record<string, { en: string; hi: string }> = {
   "1.2": { en: "/course/videos/lesson-1-2-en.mp4", hi: "/course/videos/lesson-1-2-hi.mp4" },
+  ...Object.fromEntries(
+    READY.map((id) => {
+      const f = `/api/course/video/lesson-${id.replace(".", "-")}`;
+      return [id, { en: `${f}-en.mp4`, hi: `${f}-hi.mp4` }];
+    }),
+  ),
 };
 
 export function withVideos(raw: unknown, status: Week["status"]): Week {

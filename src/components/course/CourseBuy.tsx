@@ -101,7 +101,7 @@ export default function CourseBuy({ price, fullPrice, courseName, next = "/cours
         )}
       </p>
       <p className="mt-1 text-sm text-slate dark:text-slate-400">
-        {founding ? "Founding price. " : ""}One-time payment. All six weeks, English and हिंदी, plus the bonuses.
+        {founding ? "Founding price. " : ""}One-time payment. All six weeks, with tutorials in English and videos in English and हिंदी, plus the bonuses.
         Card and UPI.
       </p>
       <form onSubmit={buy} className="mt-4 flex flex-col gap-3 sm:flex-row">

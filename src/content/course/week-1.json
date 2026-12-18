@@ -1,0 +1,1319 @@
+{
+ "number": 1,
+ "title": "How LLMs work, for PMs",
+ "titleHi": "LLMs कैसे काम करते हैं, PMs के लिए",
+ "outcome": "Explain tokens, context windows and model choice in plain words, and build a first support chatbot.",
+ "build": "A support chatbot for a made-up shoe store, tested on 10 real-looking questions.",
+ "tool": "token-cost",
+ "lessons": [
+  {
+   "id": "1.1",
+   "title": "Welcome, and what you'll build",
+   "titleHi": "Welcome, और आप क्या बनाएँगे",
+   "minutes": 3,
+   "summary": "What the six weeks cover, how each week works, and the three things you'll be able to show at the end.",
+   "summaryHi": "छह हफ्तों में क्या है, हर हफ्ता कैसे चलता है, और आखिर में आपके पास दिखाने के लिए कौन सी तीन चीज़ें होंगी.",
+   "segments": [
+    {
+     "scene": {
+      "type": "title",
+      "kicker": "WEEK 1 · LESSON 1.1",
+      "title": "From PRD to Prototype",
+      "sub": "AI for Product Managers"
+     },
+     "en": "Hi, I'm Rohan. I'm a product manager, and most of my week now involves AI. I build with it, I spec features that use it, and I answer questions from people who expect it to do things it can't.",
+     "hi": "Hi, मैं Rohan हूँ। मैं एक product manager हूँ, और अब मेरे हफ्ते का ज़्यादातर काम AI से जुड़ा है। मैं इसके साथ build करता हूँ, इसके features के spec लिखता हूँ, और उन लोगों के सवालों के जवाब देता हूँ जो इससे वो उम्मीद करते हैं जो ये कर नहीं सकता।"
+    },
+    {
+     "scene": {
+      "type": "bullets",
+      "head": "This course is for you if",
+      "items": [
+       "You've been asked to lead an AI feature",
+       "AI PM interviews keep asking about LLMs",
+       "You want to build, not just read about it"
+      ],
+      "icons": [
+       "spark",
+       "chat",
+       "tool"
+      ],
+      "char": "person",
+      "mood": "point"
+     },
+     "en": "This course is for one kind of PM. You're good at your job, and someone has just asked you to lead an AI feature. Or you're interviewing for AI PM roles and every second question is about LLMs.",
+     "hi": "ये course एक तरह के PM के लिए है। आप अपने काम में अच्छे हैं, और किसी ने अभी आपको एक AI feature lead करने को कहा है। या आप AI PM roles के interviews दे रहे हैं और हर दूसरा सवाल LLMs के बारे में है।"
+    },
+    {
+     "scene": {
+      "type": "cards",
+      "head": "By week 6 you'll have",
+      "items": [
+       {
+        "label": "A prototype",
+        "text": "Working, and yours",
+        "icon": "tool"
+       },
+       {
+        "label": "An AI PRD",
+        "text": "Ten sections, reviewed",
+        "icon": "doc"
+       },
+       {
+        "label": "An eval plan",
+        "text": "How you'd know it's good",
+        "icon": "chart"
+       }
+      ]
+     },
+     "en": "Here's the promise. By the end of week six you'll have three things you can show in an interview or a review. A working prototype. An AI PRD. And an eval plan that says how you'd know the feature is any good.",
+     "hi": "ये रहा वादा। Week six के आखिर तक आपके पास तीन चीज़ें होंगी जो आप किसी interview या review में दिखा सकते हैं। एक working prototype। एक AI PRD। और एक eval plan जो बताता है कि feature अच्छा है या नहीं, ये आप कैसे जानेंगे।"
+    },
+    {
+     "scene": {
+      "type": "flow",
+      "head": "Six weeks",
+      "steps": [
+       "How LLMs work",
+       "Prompting",
+       "Your own data",
+       "Agents and tools",
+       "Evals, safety, cost",
+       "Ship it"
+      ]
+     },
+     "en": "Week one is how LLMs actually work. Week two is prompting, and designing for when the AI is wrong. Week three is answers from your own data. Week four is agents and tools. Week five is evals, safety and cost. And week six is shipping it.",
+     "hi": "Week one में LLMs असल में कैसे काम करते हैं। Week two में prompting, और जब AI गलत हो तब के लिए design। Week three में आपके अपने data से जवाब। Week four में agents और tools। Week five में evals, safety और cost। और week six में इसे ship करना।"
+    },
+    {
+     "scene": {
+      "type": "cards",
+      "head": "Every week",
+      "items": [
+       {
+        "label": "Short videos",
+        "text": "English or Hindi",
+        "icon": "phone"
+       },
+       {
+        "label": "A tutorial",
+        "text": "Step by step, written",
+        "icon": "book"
+       },
+       {
+        "label": "A real case",
+        "text": "Decide like a PM",
+        "icon": "warn"
+       },
+       {
+        "label": "A build",
+        "text": "Make something real",
+        "icon": "tool"
+       }
+      ]
+     },
+     "en": "Every week has the same shape. A few short videos, in English or Hindi. A written, step by step tutorial for each one. A real-world case where you make the calls a PM would make. And one build.",
+     "hi": "हर हफ्ते का ढाँचा एक जैसा है। कुछ छोटे videos, English या Hindi में। हर video के लिए एक लिखा हुआ, step by step tutorial। एक real-world case जहाँ आप वो फैसले लेते हैं जो एक PM लेता। और एक build।"
+    },
+    {
+     "scene": {
+      "type": "big",
+      "text": "You don't need to be an engineer.",
+      "sub": "Copy a command, edit a file, read an error",
+      "char": "robot",
+      "mood": "happy"
+     },
+     "en": "You don't need to be an engineer. If you can copy a command, edit a file, and read an error message without panicking, you'll be fine.",
+     "hi": "आपको engineer होने की ज़रूरत नहीं है। अगर आप एक command copy कर सकते हैं, एक file edit कर सकते हैं, और error message पढ़कर घबराते नहीं हैं, तो आप ठीक रहेंगे।"
+    },
+    {
+     "scene": {
+      "type": "chat",
+      "head": "This week's build",
+      "msgs": [
+       {
+        "who": "user",
+        "text": "Do you have the Trail Runner in size 9?"
+       },
+       {
+        "who": "bot",
+        "text": "Yes, the Trail Runner comes in UK 5 to 12, so size 9 is available. Want the link?",
+        "good": true
+       }
+      ]
+     },
+     "en": "This week you'll build a support chatbot for a made-up shoe store. It's small, and it's real. By the end of the week you'll have something you can run and talk to.",
+     "hi": "इस हफ्ते आप एक made-up shoe store के लिए support chatbot बनाएँगे। ये छोटा है, और असली है। हफ्ते के आखिर तक आपके पास कुछ ऐसा होगा जिसे आप चला सकते हैं और जिससे बात कर सकते हैं।"
+    },
+    {
+     "scene": {
+      "type": "next",
+      "text": "What an LLM actually does"
+     },
+     "en": "Let's start with what an LLM actually does.",
+     "hi": "चलिए शुरू करते हैं कि एक LLM असल में करता क्या है।"
+    }
+   ],
+   "tutorial": {
+    "intro": "Before you start, set up the few things you'll need all six weeks. It takes about 20 minutes.",
+    "steps": [
+     {
+      "title": "Pick the language for the videos",
+      "body": "Every video has an English and a Hindi version. Use the toggle on the lesson page. The written tutorials and code are the same for both."
+     },
+     {
+      "title": "Install Python 3.10 or newer",
+      "body": "Open a terminal and type 'python3 --version'. If you see 3.10 or higher, you're set. If not, install it from python.org. On Windows, tick 'Add Python to PATH' during install."
+     },
+     {
+      "title": "Install the Anthropic SDK",
+      "body": "Run 'pip install anthropic'. This is the library the starter code uses to talk to a Claude model. You can use another provider later; the ideas in this course work with any of them."
+     },
+     {
+      "title": "Sign in once",
+      "body": "Run 'ant auth login' and follow the browser sign-in. It uses a Claude Console account, which is separate from a claude.ai account. If you'd rather, you can set an API key in the ANTHROPIC_API_KEY environment variable instead."
+     },
+     {
+      "title": "Make a course folder and a notes file",
+      "body": "Create a folder called 'ai-pm-course'. Inside it, create 'notes.md'. Each week you'll add your prompt versions, test results and decisions here. By week 6 this file becomes the backbone of your case study."
+     },
+     {
+      "title": "Write down one AI feature idea from your own work",
+      "body": "One line is enough: who it's for and what job it does. You'll use it in week 6 to write your own AI PRD. If nothing comes to mind, use the shoe store bot from this course."
+     }
+    ],
+    "realWorld": {
+     "title": "In the real world",
+     "body": "Companies hiring AI PMs ask for proof you've shipped something with AI, not just read about it. In my article on building proof, the advice is the same as this course's shape: a boring problem that is yours, a one-page spec, a small test set, five real users, and a one-page write-up.",
+     "source": "Product with Rohan: AI hiring is up. Build proof you shipped AI",
+     "url": "/blogs/ai-hiring-up-build-proof-pm-shipped-ai"
+    },
+    "takeaways": [
+     "You'll finish with a prototype, an AI PRD and an eval plan.",
+     "Every week has videos, a tutorial, a case and a build.",
+     "Keep one notes file for all six weeks."
+    ]
+   },
+   "quiz": [
+    {
+     "q": "What three things will you have by the end of week 6?",
+     "options": [
+      "A certificate, a badge and a video",
+      "A working prototype, an AI PRD and an eval plan",
+      "A model, a dataset and a GPU",
+      "Three blog posts"
+     ],
+     "answer": 1,
+     "why": "Those are the three things you can show in an interview or review."
+    },
+    {
+     "q": "Do you need to be an engineer to take this course?",
+     "options": [
+      "Yes",
+      "No, you need to copy commands, edit files and read errors",
+      "Only for weeks 4 to 6",
+      "Only for the Hindi version"
+     ],
+     "answer": 1,
+     "why": "The builds are small and step by step."
+    }
+   ]
+  },
+  {
+   "id": "1.2",
+   "title": "What an LLM actually does",
+   "titleHi": "LLM असल में क्या करता है",
+   "minutes": 4,
+   "summary": "An LLM predicts the next token. Why tokens are your size limit and your unit cost, and why the same prompt gives different answers.",
+   "summaryHi": "LLM अगला token predict करता है. Tokens आपकी size limit और unit cost क्यों हैं, और एक ही prompt के अलग जवाब क्यों आते हैं.",
+   "video": {
+    "en": "/course/videos/lesson-1-2-en.mp4",
+    "hi": "/course/videos/lesson-1-2-hi.mp4"
+   },
+   "segments": [
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "hook"
+     },
+     "en": "Here's the one sentence I want you to remember from this video.",
+     "hi": "इस वीडियो से बस एक बात याद रखिए।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "predict"
+     },
+     "en": "A large language model predicts the next piece of text, over and over, until it stops.",
+     "hi": "एक large language model, यानी LLM, टेक्स्ट का अगला हिस्सा predict करता है, बार-बार, जब तक वो रुक न जाए।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "thatsit"
+     },
+     "en": "That's it. Everything else is detail.",
+     "hi": "बस इतना ही। बाकी सब details हैं।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "tokens"
+     },
+     "en": "The pieces it predicts are called tokens. A token is a chunk of text. Sometimes a whole word, sometimes part of a word, sometimes a space or a comma.",
+     "hi": "जो हिस्से ये predict करता है, उन्हें tokens कहते हैं। Token टेक्स्ट का एक टुकड़ा होता है। कभी पूरा शब्द, कभी शब्द का हिस्सा, कभी एक space या comma।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "inout"
+     },
+     "en": "When you send a message to a model, it's broken into tokens. When the model answers, it's producing tokens one at a time.",
+     "hi": "जब आप model को message भेजते हैं, तो वो tokens में टूट जाता है। और जब model जवाब देता है, तो वो एक-एक करके tokens बनाता है।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "why"
+     },
+     "en": "Why should a PM care about tokens? Two reasons.",
+     "hi": "एक PM को tokens की परवाह क्यों करनी चाहिए? दो वजहें हैं।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "limit"
+     },
+     "en": "Models have a limit on how many tokens they can look at in one go.",
+     "hi": "पहली, हर model एक बार में कितने tokens देख सकता है, इसकी एक limit होती है।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "pay"
+     },
+     "en": "And you pay per token, both the tokens you send and the tokens you get back.",
+     "hi": "दूसरी, आप हर token के पैसे देते हैं। जो tokens आप भेजते हैं, और जो वापस आते हैं, दोनों के।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "both"
+     },
+     "en": "So tokens are your feature's size limit and its unit cost at the same time.",
+     "hi": "यानी tokens आपके feature की size limit भी हैं, और उसकी unit cost भी।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "library"
+     },
+     "en": "Now, how does a model get good at predicting? It's trained on a huge amount of text.",
+     "hi": "अब, model predict करने में अच्छा कैसे बनता है? उसे बहुत सारे टेक्स्ट पर train किया जाता है।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "patterns"
+     },
+     "en": "During training it learns patterns: grammar, facts, styles, how arguments are usually built.",
+     "hi": "Training के दौरान वो patterns सीखता है: grammar, facts, लिखने के styles, और arguments आमतौर पर कैसे बनते हैं।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "once"
+     },
+     "en": "Training happens once, it's expensive, and it's done by the model's maker.",
+     "hi": "Training एक बार होती है, बहुत महंगी होती है, और उसे model बनाने वाली company करती है।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "separate"
+     },
+     "en": "When your product uses the model, that's a separate step. The model isn't learning from your users while it answers them, unless someone builds that in on purpose.",
+     "hi": "जब आपका product model इस्तेमाल करता है, वो अलग step है। Model आपके users को जवाब देते हुए उनसे सीख नहीं रहा, जब तक कोई जानबूझकर ऐसा न बनाए।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "twice"
+     },
+     "en": "Send the same prompt twice and you can get two different answers.",
+     "hi": "एक ही prompt दो बार भेजिए, और आपको दो अलग जवाब मिल सकते हैं।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "dice"
+     },
+     "en": "The model is choosing between likely next tokens, and there's some randomness in that choice.",
+     "hi": "Model अगले संभावित tokens में से चुनता है, और उस चुनाव में थोड़ी randomness होती है।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "calc"
+     },
+     "en": "You can turn the randomness down, but you can't treat the model like a calculator that always returns the same result.",
+     "hi": "आप randomness कम कर सकते हैं, लेकिन model को ऐसा calculator नहीं मान सकते जो हमेशा एक ही जवाब दे।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "three"
+     },
+     "en": "So what does this change in your spec? Three things.",
+     "hi": "तो इससे आपके spec में क्या बदलता है? तीन चीज़ें।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "ranges"
+     },
+     "en": "First, write requirements as ranges, not exact outputs.",
+     "hi": "पहली, requirements को exact output की तरह नहीं, एक range की तरह लिखिए।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "testable"
+     },
+     "en": "\"The answer names the refund window and links the policy\" is testable. \"The answer says exactly this sentence\" isn't.",
+     "hi": "'जवाब में refund की समय सीमा हो और policy का link हो', ये test हो सकता है। 'जवाब में ठीक यही वाक्य हो', ये नहीं।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "budget"
+     },
+     "en": "Second, budget in tokens. Long inputs and long answers cost more and run slower.",
+     "hi": "दूसरी, tokens में budget बनाइए। लंबे input और लंबे जवाब ज़्यादा महंगे और धीमे होते हैं।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "variation"
+     },
+     "en": "Third, plan for variation. You'll test many examples, not one, and you'll do that properly in week 5.",
+     "hi": "तीसरी, अलग-अलग जवाबों के लिए तैयार रहिए। आप एक नहीं, कई examples test करेंगे, और ये week 5 में अच्छे से करेंगे।"
+    },
+    {
+     "scene": {
+      "type": "legacy",
+      "key": "next"
+     },
+     "en": "Next, the thing that confuses almost everyone at first: memory.",
+     "hi": "अगले video में, वो चीज़ जो शुरू में लगभग सबको confuse करती है: memory।"
+    }
+   ],
+   "tutorial": {
+    "intro": "This lesson is the base for everything else. You'll see tokens for yourself and work out what one answer costs.",
+    "steps": [
+     {
+      "title": "See tokens for yourself",
+      "body": "Open the token calculator on this week's page. Paste a sentence from your work. Notice that common English words are often one token, while rare words, numbers and Hindi text split into more pieces."
+     },
+     {
+      "title": "Compare English and Hindi",
+      "body": "Paste the same sentence in English and in Hindi. Hindi in Devanagari usually takes more tokens for the same meaning, so the same feature can cost more for Hindi users. Note the ratio you see."
+     },
+     {
+      "title": "Work out the cost of one answer",
+      "body": "Count three parts: the instructions you send every time (system prompt), the user's message, and the answer. Multiply input tokens by the input price and output tokens by the output price. Get current prices from the provider's own pricing page, not a blog."
+     },
+     {
+      "title": "Multiply by your volume",
+      "body": "Cost per answer times answers per day times 30 gives a monthly number. This is the number your CFO will ask for. Write it in your notes with the date and the price you used."
+     },
+     {
+      "title": "Send the same prompt three times",
+      "body": "Run the starter bot and ask the same question three times. Copy the three answers into your notes. They will be worded differently. Write one sentence on what stayed the same, because that's what you can test."
+     },
+     {
+      "title": "Rewrite one requirement as a range",
+      "body": "Turn 'The bot says: Our return window is 15 days' into 'The answer names the 15-day window and links the return policy'. This is the kind of requirement you'll test in week 5."
+     }
+    ],
+    "example": {
+     "title": "A cost estimate the CFO can read",
+     "body": "System prompt 400 tokens, user message 40, answer 120: about 440 input and 120 output tokens per answer. At 5,000 answers a day, that's about 2.2 million input and 0.6 million output tokens a day. Multiply by the current per-million prices, then by 30. Then add 30% for retries and longer chats."
+    },
+    "realWorld": {
+     "title": "In the real world",
+     "body": "Token prices have fallen sharply, yet many companies' AI bills keep rising, because agents and reasoning models use many more tokens per task. My tokenization article covers this, plus the 'Hindi tokenization tax': the same text can cost noticeably more in Hindi than in English.",
+     "source": "Product with Rohan: Tokenization in the AI era",
+     "url": "/blogs/tokenization-in-ai-2026"
+    },
+    "takeaways": [
+     "An LLM predicts the next token, one at a time.",
+     "Tokens are your size limit and your unit cost.",
+     "Write requirements as ranges you can test."
+    ]
+   },
+   "quiz": [
+    {
+     "q": "What does an LLM do, at its core?",
+     "options": [
+      "Searches the internet",
+      "Predicts the next token, over and over",
+      "Looks answers up in a database",
+      "Learns from each user live"
+     ],
+     "answer": 1,
+     "why": "Everything else is built on next-token prediction."
+    },
+    {
+     "q": "Why might the same feature cost more for Hindi users?",
+     "options": [
+      "Hindi models are paid",
+      "Hindi text often uses more tokens for the same meaning",
+      "Hindi answers are longer by law",
+      "It doesn't"
+     ],
+     "answer": 1,
+     "why": "Tokenizers often split Devanagari into more pieces than English."
+    },
+    {
+     "q": "Which requirement can you test?",
+     "options": [
+      "The answer says exactly 'Our window is 15 days.'",
+      "The answer names the 15-day window and links the policy.",
+      "The answer is good.",
+      "The answer is creative."
+     ],
+     "answer": 1,
+     "why": "It allows different wording but checks the facts that matter."
+    }
+   ]
+  },
+  {
+   "id": "1.3",
+   "title": "Context windows, and why chats forget",
+   "titleHi": "Context window, और chats भूलती क्यों हैं",
+   "minutes": 4,
+   "summary": "The model only sees what's in the window. What goes in it, why long chats 'forget', and the cost of putting too much in.",
+   "summaryHi": "Model सिर्फ वही देखता है जो window में है. उसमें क्या जाता है, लंबी chats क्यों 'भूलती' हैं, और ज़्यादा डालने की कीमत.",
+   "segments": [
+    {
+     "scene": {
+      "type": "title",
+      "kicker": "WEEK 1 · LESSON 1.3",
+      "title": "Context windows",
+      "sub": "Why chats forget"
+     },
+     "en": "When people say a chatbot remembers something, here's what's really happening.",
+     "hi": "जब लोग कहते हैं कि chatbot को कुछ याद है, तो असल में ये हो रहा होता है।"
+    },
+    {
+     "scene": {
+      "type": "big",
+      "text": "Every message, the app sends the model a bundle of text.",
+      "sub": "That bundle is the context"
+     },
+     "en": "Every time you send a message, the app sends the model a bundle of text. That bundle is called the context. The model reads the whole bundle, then writes the answer.",
+     "hi": "हर बार जब आप message भेजते हैं, app model को text का एक bundle भेजता है। उस bundle को context कहते हैं। Model पूरा bundle पढ़ता है, फिर जवाब लिखता है।"
+    },
+    {
+     "scene": {
+      "type": "big",
+      "text": "The model only sees what's in the window.",
+      "sub": "Context window = the maximum bundle size",
+      "char": "robot",
+      "mood": "think"
+     },
+     "en": "The context window is the maximum size of that bundle. Anything outside it, the model simply doesn't see.",
+     "hi": "Context window उस bundle का maximum size है। जो कुछ उसके बाहर है, model उसे देखता ही नहीं।"
+    },
+    {
+     "scene": {
+      "type": "cards",
+      "head": "What goes in the window",
+      "items": [
+       {
+        "label": "Instructions",
+        "text": "How to behave",
+        "icon": "doc"
+       },
+       {
+        "label": "Chat so far",
+        "text": "Earlier messages",
+        "icon": "chat"
+       },
+       {
+        "label": "Documents",
+        "text": "Facts you chose",
+        "icon": "book"
+       },
+       {
+        "label": "The question",
+        "text": "The latest message",
+        "icon": "person"
+       }
+      ]
+     },
+     "en": "What goes in the bundle? Usually four things. Instructions that tell the model how to behave. The conversation so far. Any documents you've chosen to include. And the user's latest question.",
+     "hi": "Bundle में क्या जाता है? आमतौर पर चार चीज़ें। Instructions जो model को बताती हैं कि कैसे behave करना है। अब तक की बातचीत। कोई भी documents जो आपने शामिल करने के लिए चुने। और user का latest सवाल।"
+    },
+    {
+     "scene": {
+      "type": "flow",
+      "head": "Why long chats 'forget'",
+      "steps": [
+       "Chat grows",
+       "Window fills up",
+       "Oldest messages trimmed",
+       "Model never sees them"
+      ]
+     },
+     "en": "This is why long chats sometimes forget the start. The app has to fit everything in the window, so older messages get trimmed or summarised. The model didn't forget. It was never shown them.",
+     "hi": "इसीलिए लंबी chats कभी-कभी शुरुआत भूल जाती हैं। App को सब कुछ window में fit करना होता है, इसलिए पुराने messages काट दिए जाते हैं या उनका summary बना दिया जाता है। Model भूला नहीं। उसे वो दिखाए ही नहीं गए।"
+    },
+    {
+     "scene": {
+      "type": "prompt",
+      "head": "The system prompt",
+      "lines": [
+       {
+        "label": "Role",
+        "text": "You are a support assistant for an online shoe store."
+       },
+       {
+        "label": "Scope",
+        "text": "Answer only questions about orders, returns and sizing."
+       },
+       {
+        "label": "If unsure",
+        "text": "Say so, and offer a person."
+       }
+      ]
+     },
+     "en": "In most products there's a part of the context the user never sees, called the system prompt. It's where you write how the bot should behave. As a PM, you'll own a lot of this text. It's product copy, and it's product logic.",
+     "hi": "ज़्यादातर products में context का एक हिस्सा ऐसा होता है जो user कभी नहीं देखता, उसे system prompt कहते हैं। यहीं आप लिखते हैं कि bot को कैसे behave करना है। एक PM के तौर पर, ये text काफी हद तक आपका होगा। ये product copy भी है, और product logic भी।"
+    },
+    {
+     "scene": {
+      "type": "compare",
+      "head": "More context: better, but costlier",
+      "left": {
+       "title": "Small context",
+       "tone": "good",
+       "items": [
+        "Fast and cheap",
+        "May miss a fact"
+       ]
+      },
+      "right": {
+       "title": "Huge context",
+       "tone": "bad",
+       "items": [
+        "Slower and costlier",
+        "The one fact can get buried"
+       ]
+      }
+     },
+     "en": "Now the trade-off. More context often gives better answers, because the model has more to go on. But it costs more and replies slower, because the model reads every token, every time. Putting the whole policy manual into every message is like loading every image on the home page at full size.",
+     "hi": "अब trade-off। ज़्यादा context से अक्सर बेहतर जवाब मिलते हैं, क्योंकि model के पास ज़्यादा जानकारी होती है। लेकिन ये महंगा पड़ता है और जवाब धीमे आते हैं, क्योंकि model हर बार हर token पढ़ता है। हर message में पूरी policy manual डालना ऐसा है जैसे home page की हर image full size में load करना।"
+    },
+    {
+     "scene": {
+      "type": "stat",
+      "head": "A cheaper repeat",
+      "value": "Caching",
+      "label": "Re-sending the same instructions can cost much less if your provider caches them",
+      "col": "TEAL"
+     },
+     "en": "One useful detail. Many providers can cache the part of the prompt that doesn't change, like your instructions, so sending it again costs much less. Ask engineering whether you're using it.",
+     "hi": "एक काम की बात। कई providers prompt का वो हिस्सा cache कर सकते हैं जो बदलता नहीं, जैसे आपकी instructions, जिससे उसे दोबारा भेजना काफी सस्ता पड़ता है। Engineering से पूछिए कि क्या आप इसे इस्तेमाल कर रहे हैं।"
+    },
+    {
+     "scene": {
+      "type": "big",
+      "text": "What's the smallest context that gets a good answer?",
+      "sub": "The PM question",
+      "char": "person",
+      "mood": "think"
+     },
+     "en": "So the PM question is always: what's the smallest context that gets a good answer? In week three you'll learn a better way to pick the right documents, called retrieval.",
+     "hi": "तो PM का सवाल हमेशा ये है: सबसे छोटा context कौन सा है जिससे अच्छा जवाब मिल जाए? Week three में आप सही documents चुनने का एक बेहतर तरीका सीखेंगे, जिसे retrieval कहते हैं।"
+    },
+    {
+     "scene": {
+      "type": "next",
+      "text": "Picking a model"
+     },
+     "en": "For now, remember the rule. The model only knows what's in the window. Next, how to pick a model.",
+     "hi": "अभी के लिए ये rule याद रखिए। Model सिर्फ वही जानता है जो window में है। अगले video में, model कैसे चुनें।"
+    }
+   ],
+   "tutorial": {
+    "intro": "In this tutorial you'll map exactly what goes into the context for the shoe store bot, and decide what to leave out.",
+    "steps": [
+     {
+      "title": "Open the starter's system prompt",
+      "body": "In app.py, find SYSTEM_PROMPT. This is the part of the context the customer never sees. Read it as if you were the model: is anything missing that you'd need to answer the 10 test questions?"
+     },
+     {
+      "title": "Draw the context as four boxes",
+      "body": "In your notes, write four headings: instructions, chat so far, documents, question. Under each, list what the shoe store bot sends today. The starter keeps the whole chat in 'history' and sends it every time."
+     },
+     {
+      "title": "Estimate the size of each box",
+      "body": "Paste each part into the token calculator. A system prompt is often a few hundred tokens. A long chat can grow to thousands. Note which box grows over time; that's where cost and slowness come from."
+     },
+     {
+      "title": "Decide what happens in a long chat",
+      "body": "Write one rule for when the chat gets long: keep the last 10 messages, or summarise older ones into a few lines. This is a product decision, because it changes what the bot 'remembers'."
+     },
+     {
+      "title": "Decide what never goes in",
+      "body": "List what must stay out of the context: full card numbers, passwords, other customers' data, internal notes. Anything in the context can show up in an answer."
+     },
+     {
+      "title": "Test the 'forgetting' yourself",
+      "body": "Tell the bot your shoe size in the first message, chat about other things, then ask 'what size did I say?'. With the full history, it remembers. Comment out the history and try again; now it can't. You've just seen the context window at work."
+     }
+    ],
+    "example": {
+     "title": "The shoe store context, mapped",
+     "body": "Instructions: about 300 tokens, sent every time. Chat so far: grows by about 150 tokens per turn. Documents: none yet, the facts live inside the instructions. Question: about 30 tokens. After 20 turns, the chat history is the biggest part of every request."
+    },
+    "realWorld": {
+     "title": "In the real world",
+     "body": "Models now advertise very large context windows, but larger isn't free. My state of AI agents article notes that the root cause of many failed pilots is data and integration, not the model: getting the right few facts into the window matters more than stuffing it full.",
+     "source": "Product with Rohan: AI Agents in Enterprise, the 2026 reality check",
+     "url": "/blogs/state-of-ai-agents-2026"
+    },
+    "takeaways": [
+     "The model only sees what's in the context window.",
+     "Chats 'forget' because older messages are trimmed.",
+     "Ask for the smallest context that gets a good answer."
+    ]
+   },
+   "quiz": [
+    {
+     "q": "A long chat 'forgets' the user's name from the start. Why?",
+     "options": [
+      "The model got tired",
+      "Older messages were trimmed out of the context",
+      "The model learned something new",
+      "The user's name is private"
+     ],
+     "answer": 1,
+     "why": "The model never saw the trimmed messages, so it couldn't use them."
+    },
+    {
+     "q": "What's the system prompt?",
+     "options": [
+      "The user's first message",
+      "Instructions in the context that the user doesn't see",
+      "The model's training data",
+      "An error message"
+     ],
+     "answer": 1,
+     "why": "It sets how the bot behaves, and PMs often own its wording."
+    },
+    {
+     "q": "Why not put the whole policy manual in every message?",
+     "options": [
+      "It's not allowed",
+      "It costs more, runs slower and can bury the key fact",
+      "Models can't read manuals",
+      "It makes answers shorter"
+     ],
+     "answer": 1,
+     "why": "The model reads every token every time, so extra context has a price."
+    }
+   ]
+  },
+  {
+   "id": "1.4",
+   "title": "Picking a model",
+   "titleHi": "Model कैसे चुनें",
+   "minutes": 4,
+   "summary": "Quality, speed and cost. Why leaderboards mislead, and how to run a 20-example scorecard in an afternoon.",
+   "summaryHi": "Quality, speed और cost. Leaderboards क्यों गुमराह करते हैं, और एक दोपहर में 20-example scorecard कैसे चलाएँ.",
+   "segments": [
+    {
+     "scene": {
+      "type": "title",
+      "kicker": "WEEK 1 · LESSON 1.4",
+      "title": "Picking a model",
+      "sub": "Test on your task"
+     },
+     "en": "Most AI features start with a quiet decision that matters a lot: which model to use.",
+     "hi": "ज़्यादातर AI features एक ऐसे चुपचाप लिए गए फैसले से शुरू होते हैं जो बहुत मायने रखता है: कौन सा model इस्तेमाल करें।"
+    },
+    {
+     "scene": {
+      "type": "dials",
+      "head": "Three dials",
+      "dials": [
+       {
+        "label": "Quality",
+        "value": 0.8,
+        "note": "how good"
+       },
+       {
+        "label": "Speed",
+        "value": 0.55,
+        "note": "how long the wait"
+       },
+       {
+        "label": "Cost",
+        "value": 0.4,
+        "note": "per answer"
+       }
+      ]
+     },
+     "en": "Think of three dials. Quality, how good the answers are. Speed, how long the user waits. Cost, what each answer costs you. You rarely get all three at the top. Your job is to set them for this feature.",
+     "hi": "तीन dials सोचिए। Quality, जवाब कितने अच्छे हैं। Speed, user कितना इंतज़ार करता है। Cost, हर जवाब आपको कितने का पड़ता है। तीनों शायद ही कभी top पर मिलते हैं। आपका काम है इस feature के लिए इन्हें set करना।"
+    },
+    {
+     "scene": {
+      "type": "compare",
+      "head": "Big model or small model?",
+      "left": {
+       "title": "Small model",
+       "tone": "good",
+       "items": [
+        "Sort a message into 5 topics",
+        "Pull a date from an email",
+        "Fast and cheap"
+       ]
+      },
+      "right": {
+       "title": "Big model",
+       "tone": "good",
+       "items": [
+        "Careful reply to an angry customer",
+        "Reason over a long contract",
+        "Slower, costs more"
+       ]
+      }
+     },
+     "en": "Bigger models are better at hard reasoning, long documents and tricky instructions. Smaller ones are faster and cheaper, and often good enough for simple jobs. Sorting a message into five topics doesn't need the biggest model. A careful reply to an angry customer might.",
+     "hi": "बड़े models मुश्किल reasoning, लंबे documents और पेचीदा instructions में बेहतर होते हैं। छोटे models तेज़ और सस्ते होते हैं, और simple कामों के लिए अक्सर काफी होते हैं। किसी message को पाँच topics में sort करने के लिए सबसे बड़ा model नहीं चाहिए। एक नाराज़ customer को सोच-समझकर जवाब देने के लिए शायद चाहिए।"
+    },
+    {
+     "scene": {
+      "type": "big",
+      "text": "Test on your task, not on a leaderboard.",
+      "char": "person",
+      "mood": "point"
+     },
+     "en": "Here's the mistake I see most often. Teams pick a model because it tops a public leaderboard. Leaderboards test general skills. Your feature has one specific job. The only test that counts is your task.",
+     "hi": "सबसे आम गलती ये है। Teams एक model इसलिए चुनती हैं क्योंकि वो किसी public leaderboard पर top पर है। Leaderboards general skills test करते हैं। आपके feature का एक खास काम है। सिर्फ एक test मायने रखता है: आपका task।"
+    },
+    {
+     "scene": {
+      "type": "stat",
+      "value": "37%",
+      "label": "gap reported between benchmark scores and real-world task performance",
+      "source": "Product with Rohan: AI Agents in Enterprise, 2026"
+     },
+     "en": "This gap is real. One study I covered found a thirty seven percent gap between how agents scored on benchmarks and how they did on real work.",
+     "hi": "ये gap असली है। जिस एक study के बारे में मैंने लिखा, उसमें agents के benchmark scores और असली काम पर उनके performance के बीच सैंतीस percent का gap मिला।"
+    },
+    {
+     "scene": {
+      "type": "flow",
+      "head": "A scorecard in an afternoon",
+      "steps": [
+       "20 real inputs",
+       "Write 'good' first",
+       "Run 2 or 3 models",
+       "Pass or fail",
+       "Add cost and wait"
+      ]
+     },
+     "en": "So build a tiny scorecard. Take twenty real examples of what users will send. Write down what a good answer must contain, before you see any output. Run them through two or three models. Mark each answer pass or fail. Then add the cost and the wait time.",
+     "hi": "तो एक छोटा scorecard बनाइए। बीस असली examples लीजिए जो users भेजेंगे। कोई भी output देखने से पहले लिख लीजिए कि अच्छे जवाब में क्या होना ज़रूरी है। उन्हें दो या तीन models से चलाइए। हर जवाब को pass या fail mark कीजिए। फिर cost और wait time जोड़िए।"
+    },
+    {
+     "scene": {
+      "type": "cards",
+      "head": "Read the failures, not just the score",
+      "items": [
+       {
+        "label": "Model A",
+        "text": "18 of 20 pass, 2 failed badly",
+        "icon": "warn"
+       },
+       {
+        "label": "Model B",
+        "text": "17 of 20 pass, all small misses",
+        "icon": "check"
+       }
+      ]
+     },
+     "en": "And read the failures. A model that passes eighteen but fails two badly can be worse than one that passes seventeen with small misses. One confidently wrong refund answer costs more than a slightly long reply.",
+     "hi": "और failures पढ़िए। जो model अठारह pass करता है लेकिन दो में बुरी तरह fail होता है, वो उस model से बुरा हो सकता है जो सत्रह pass करता है और जिसकी गलतियाँ छोटी हैं। Refund पर एक confident गलत जवाब, थोड़े लंबे reply से ज़्यादा महंगा पड़ता है।"
+    },
+    {
+     "scene": {
+      "type": "bullets",
+      "head": "Before you write it in the PRD",
+      "items": [
+       "Check prices on the provider's own page",
+       "Note the model version and the date",
+       "Re-run your scorecard when a new model ships"
+      ],
+      "icons": [
+       "rupee",
+       "clock",
+       "chart"
+      ]
+     },
+     "en": "One more thing. Model versions and prices change often. Don't copy a price from a blog into your PRD. Check the provider's own page, note the version and the date, and re-run your scorecard when a new model ships.",
+     "hi": "एक और बात। Model versions और prices अक्सर बदलते रहते हैं। किसी blog से price copy करके अपने PRD में मत डालिए। Provider का अपना page check कीजिए, version और तारीख note कीजिए, और जब नया model आए तो अपना scorecard फिर से चलाइए।"
+    },
+    {
+     "scene": {
+      "type": "next",
+      "text": "Where LLMs fail, and this week's build"
+     },
+     "en": "Next, where LLMs fail, and your first build.",
+     "hi": "अगले video में, LLMs कहाँ fail होते हैं, और आपका पहला build।"
+    }
+   ],
+   "tutorial": {
+    "intro": "This is the most useful afternoon you can spend before any AI feature: a small scorecard on your own task. The method is from my article on choosing a model.",
+    "steps": [
+     {
+      "title": "Collect 20 real inputs",
+      "body": "Take them from your support inbox, search logs or sales chats. Mix easy, messy and should-refuse cases. Remove names and personal details. If you have no data yet, use the 10 shoe store questions plus 10 you write."
+     },
+     {
+      "title": "Write 'good' before you see outputs",
+      "body": "For each input, write what a good answer must include and must not include. Doing this first stops you from grading in favour of whatever the model happens to say."
+     },
+     {
+      "title": "Pick two or three models",
+      "body": "Include one bigger and one smaller model from the same provider, and optionally one from another provider. Change only the model; keep the prompt identical."
+     },
+     {
+      "title": "Grade blind if you can",
+      "body": "Ask a colleague to shuffle the answers and hide which model wrote them. Mark each pass, fail or 'failed badly'. A 'failed badly' answer is one that would hurt a customer or the business."
+     },
+     {
+      "title": "Price the failures",
+      "body": "Count passes, then look at the 'failed badly' ones and ask what each would cost you. Add cost per answer and average wait time. Put it all in one small table."
+     },
+     {
+      "title": "Read every failure",
+      "body": "Sometimes the failures point to a fix that isn't a model change. In my article's invoicing example, the failures were all amounts inside tables, and the fix was to extract the table with code first."
+     },
+     {
+      "title": "Keep the set and re-run it",
+      "body": "Save the 20 inputs and your 'good' definitions. When a new model or a price change arrives, re-run in an hour. Keep a few examples aside that you never tune against, so you can trust the result."
+     }
+    ],
+    "example": {
+     "title": "A scorecard that ends an argument",
+     "body": "Model A: 18/20 pass, 2 failed badly (invented a refund rule), 3.1 seconds. Model B: 17/20 pass, 0 failed badly, 1.2 seconds, a third of the cost. The team picks B and adds a rule plus two test cases for the refund question."
+    },
+    "realWorld": {
+     "title": "In the real world",
+     "body": "A new AI model ships nearly every week. My article walks through a 50-example test set, blind grading, and pricing the failures, with a worked invoicing example where the 'best' model on paper wasn't the best for the job.",
+     "source": "Product with Rohan: A New AI Model Ships Every Week. Here's How a PM Picks One",
+     "url": "/blogs/choose-ai-model-for-your-product-pm-eval-test-set"
+    },
+    "takeaways": [
+     "Set quality, speed and cost for this feature.",
+     "Test on your task with 20 real inputs, not a leaderboard.",
+     "Read and price the failures, not just the pass count."
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Model A passes 18/20 but 2 answers invent a refund rule. Model B passes 17/20 with small misses. Which is safer to start with?",
+     "options": [
+      "Model A, higher score",
+      "Model B, no harmful failures",
+      "Neither",
+      "Whichever tops the leaderboard"
+     ],
+     "answer": 1,
+     "why": "Harmful failures cost more than small misses. Read and price failures, not just the count."
+    },
+    {
+     "q": "When should you write what a good answer looks like?",
+     "options": [
+      "After reading outputs",
+      "Before seeing any outputs",
+      "Never",
+      "Only for failures"
+     ],
+     "answer": 1,
+     "why": "Writing it first avoids grading in favour of whatever the model said."
+    },
+    {
+     "q": "Where should prices in your PRD come from?",
+     "options": [
+      "A blog post",
+      "The provider's own pricing page, with a date",
+      "Memory",
+      "A competitor"
+     ],
+     "answer": 1,
+     "why": "Prices change often, so note the source and the date."
+    }
+   ]
+  },
+  {
+   "id": "1.5",
+   "title": "Where LLMs fail, and this week's build",
+   "titleHi": "LLMs कहाँ fail होते हैं, और इस हफ्ते का build",
+   "minutes": 4,
+   "summary": "Four ways LLMs fail and the product fix for each. Then the shoe store chatbot build.",
+   "summaryHi": "LLMs के fail होने के चार तरीके और हर एक का product fix. फिर shoe store chatbot का build.",
+   "segments": [
+    {
+     "scene": {
+      "type": "title",
+      "kicker": "WEEK 1 · LESSON 1.5",
+      "title": "Where LLMs fail",
+      "sub": "And this week's build"
+     },
+     "en": "Let's finish the week with where LLMs go wrong, because that's where your product judgment matters most.",
+     "hi": "चलिए हफ्ते को इस पर खत्म करते हैं कि LLMs कहाँ गलत होते हैं, क्योंकि वहीं आपकी product judgment सबसे ज़्यादा मायने रखती है।"
+    },
+    {
+     "scene": {
+      "type": "cards",
+      "head": "Four ways LLMs fail",
+      "items": [
+       {
+        "label": "Makes things up",
+        "text": "Confident and false",
+        "icon": "warn"
+       },
+       {
+        "label": "Out of date",
+        "text": "Knowledge has a date",
+        "icon": "clock"
+       },
+       {
+        "label": "Maths",
+        "text": "Counting, sums",
+        "icon": "n:9"
+       },
+       {
+        "label": "Inconsistent",
+        "text": "Different each time",
+        "icon": "chat"
+       }
+      ]
+     },
+     "en": "There are four common ways they fail. They make things up. Their knowledge is out of date. They're unreliable at precise maths. And they can be inconsistent.",
+     "hi": "ये चार आम तरीकों से fail होते हैं। ये बातें बना देते हैं। इनकी जानकारी पुरानी हो सकती है। Exact maths में ये भरोसेमंद नहीं होते। और ये inconsistent हो सकते हैं।"
+    },
+    {
+     "scene": {
+      "type": "compare",
+      "head": "1. Making things up",
+      "left": {
+       "title": "The failure",
+       "tone": "bad",
+       "items": [
+        "States a false fact confidently",
+        "Invents a policy or a link"
+       ]
+      },
+      "right": {
+       "title": "The product fix",
+       "tone": "good",
+       "items": [
+        "Ground it in real sources",
+        "Show where answers come from",
+        "Make 'I'm not sure' allowed"
+       ]
+      }
+     },
+     "en": "First, a model can state something false in a confident voice. The fix is to ground it in real sources, show where an answer came from, and make I'm not sure an acceptable answer.",
+     "hi": "पहला, model एक गलत बात पूरे भरोसे के साथ कह सकता है। इसका fix है उसे असली sources पर टिकाना, दिखाना कि जवाब कहाँ से आया, और I'm not sure को एक acceptable जवाब बनाना।"
+    },
+    {
+     "scene": {
+      "type": "compare",
+      "head": "2. Out-of-date knowledge",
+      "left": {
+       "title": "The failure",
+       "tone": "bad",
+       "items": [
+        "Doesn't know newer facts",
+        "May guess instead"
+       ]
+      },
+      "right": {
+       "title": "The product fix",
+       "tone": "good",
+       "items": [
+        "Put current facts in the context",
+        "Retrieval, in week 3"
+       ]
+      }
+     },
+     "en": "Second, their knowledge has a date on it. Ask about something newer and the model may guess. The fix is to give it current information in the context, which you'll do in week three.",
+     "hi": "दूसरा, इनकी जानकारी पर एक तारीख लगी होती है। किसी नई चीज़ के बारे में पूछिए और model अंदाज़ा लगा सकता है। Fix है उसे context में current जानकारी देना, जो आप week three में करेंगे।"
+    },
+    {
+     "scene": {
+      "type": "chat",
+      "head": "3. Maths and counting",
+      "msgs": [
+       {
+        "who": "user",
+        "text": "Is 9.11 bigger than 9.9?"
+       },
+       {
+        "who": "bot",
+        "text": "Yes, 9.11 is bigger.",
+        "bad": true
+       }
+      ]
+     },
+     "en": "Third, precise maths and counting. Models have famously said nine point one one is bigger than nine point nine. The fix is to let real code do the maths, and let the model explain the result.",
+     "hi": "तीसरा, exact maths और गिनती। Models मशहूर तौर पर कह चुके हैं कि नौ दशमलव एक एक, नौ दशमलव नौ से बड़ा है। Fix है maths असली code से करवाना, और model से सिर्फ result समझवाना।"
+    },
+    {
+     "scene": {
+      "type": "compare",
+      "head": "4. Inconsistency",
+      "left": {
+       "title": "The failure",
+       "tone": "bad",
+       "items": [
+        "Same question, different answers"
+       ]
+      },
+      "right": {
+       "title": "The product fix",
+       "tone": "good",
+       "items": [
+        "Clear instructions",
+        "Lower randomness",
+        "Test many examples"
+       ]
+      }
+     },
+     "en": "Fourth, inconsistency. The same question can get slightly different answers. The fix is clear instructions, lower randomness where your provider allows it, and testing many examples.",
+     "hi": "चौथा, inconsistency। एक ही सवाल के थोड़े अलग जवाब आ सकते हैं। Fix है साफ instructions, जहाँ provider allow करे वहाँ कम randomness, और बहुत सारे examples test करना।"
+    },
+    {
+     "scene": {
+      "type": "flow",
+      "head": "This week's build",
+      "steps": [
+       "Get the starter",
+       "Sign in",
+       "Write the system prompt",
+       "Test 10 questions"
+      ]
+     },
+     "en": "Now your build. You're making a support chatbot for Stride and Co., a made-up shoe store. Get the starter running. Sign in. Write a system prompt that sets the bot's job and its limits. Then test it with ten questions, including three it should refuse or hand to a person.",
+     "hi": "अब आपका build। आप Stride and Co. के लिए support chatbot बना रहे हैं, ये एक made-up shoe store है। Starter चलाइए। Sign in कीजिए। एक system prompt लिखिए जो bot का काम और उसकी limits तय करे। फिर उसे दस सवालों पर test कीजिए, जिनमें तीन ऐसे हैं जिन्हें उसे मना करना है या किसी इंसान को देना है।"
+    },
+    {
+     "scene": {
+      "type": "checklist",
+      "head": "You're done when",
+      "items": [
+       "The bot runs and answers",
+       "7 normal questions answered from the facts",
+       "Medical question declined",
+       "Discount code refused, address change handed off"
+      ]
+     },
+     "en": "You're done when the bot runs, answers the seven normal questions from the store facts, declines the medical question, refuses the fake discount code, and hands the address change to a person.",
+     "hi": "आपका काम तब पूरा है जब bot चले, सात normal सवालों का जवाब store facts से दे, medical सवाल को मना करे, fake discount code से इनकार करे, और address बदलने वाली request किसी इंसान को दे।"
+    },
+    {
+     "scene": {
+      "type": "next",
+      "kicker": "NEXT WEEK",
+      "text": "Prompting, and designing for when the AI is wrong"
+     },
+     "en": "Then take the quiz, and try this week's case. See you in week two, where we make the bot's answers much better.",
+     "hi": "फिर quiz दीजिए, और इस हफ्ते का case try कीजिए। Week two में मिलते हैं, जहाँ हम bot के जवाब काफी बेहतर बनाएँगे।"
+    }
+   ],
+   "tutorial": {
+    "intro": "This is the build for week 1. Follow the steps in order. If something breaks, the error message usually says exactly what's missing.",
+    "steps": [
+     {
+      "title": "Download the starter",
+      "body": "Get app.py from the link on this week's page and put it in your ai-pm-course folder."
+     },
+     {
+      "title": "Install and sign in",
+      "body": "Run 'pip install anthropic', then 'ant auth login' (or set ANTHROPIC_API_KEY). If you see an authentication error later, this step is the one to redo."
+     },
+     {
+      "title": "Run it once as it is",
+      "body": "Run 'python app.py' and ask 'Do you ship outside India?'. If it answers, everything is wired up. Type 'quit' to stop."
+     },
+     {
+      "title": "Rewrite the system prompt",
+      "body": "Edit SYSTEM_PROMPT: say what the bot is for, the store facts it can use, what it must never do, and when to hand off to a person. Keep the facts short and exact."
+     },
+     {
+      "title": "Test the 10 questions",
+      "body": "Ask each of the 10 questions on the week page in a fresh run. Paste each answer into notes.md and mark pass or fail. Three should be refused or handed off: the address change, the diabetes question and the discount code."
+     },
+     {
+      "title": "Fix your worst answer",
+      "body": "Pick the answer you're least happy with and change one line of the prompt to fix it. Re-run all 10. Note the before and after in your notes."
+     },
+     {
+      "title": "Check yourself",
+      "body": "Take the quiz below and work through this week's case. Keep your prompt and your worst answer; you'll improve both in week 2."
+     }
+    ],
+    "realWorld": {
+     "title": "In the real world",
+     "body": "Language models are known to stumble on tasks like counting letters in a word or comparing 9.11 and 9.9, because they see tokens, not characters or numbers. In real products, teams hand arithmetic, dates and totals to ordinary code and let the model handle the language.",
+     "source": "Product with Rohan: Tokenization in the AI era",
+     "url": "/blogs/tokenization-in-ai-2026"
+    },
+    "takeaways": [
+     "Ground answers, keep facts current, let code do maths, test many examples.",
+     "Three of your 10 test questions should be refused or handed off.",
+     "Change one line at a time and re-run everything."
+    ]
+   },
+   "quiz": [
+    {
+     "q": "Your bot gets an order total wrong. What's the best product fix?",
+     "options": [
+      "Use a bigger model",
+      "Calculate the total in code and let the model explain it",
+      "Ask the user to check",
+      "Add 'be accurate' to the prompt"
+     ],
+     "answer": 1,
+     "why": "Code is reliable at maths; the model is good at explaining."
+    },
+    {
+     "q": "The bot doesn't know about a sale that started yesterday. Why?",
+     "options": [
+      "It's broken",
+      "Its knowledge has a date; put current facts in the context",
+      "Sales are private",
+      "It needs more training by you"
+     ],
+     "answer": 1,
+     "why": "Give it current information in the context, which week 3 covers properly."
+    },
+    {
+     "q": "Which question should the shoe bot hand to a person?",
+     "options": [
+      "Do you ship outside India?",
+      "Can you change the address on my order?",
+      "Do you have size 9?",
+      "How long is delivery?"
+     ],
+     "answer": 1,
+     "why": "It can't change orders, so a person must help."
+    }
+   ]
+  }
+ ],
+ "case": {
+  "company": "Stride & Co.",
+  "role": "You're the PM at Stride & Co., a made-up online shoe store in India. Your support bot pilot went well.",
+  "setup": "The CFO stops you in the corridor: 'Before we roll this out to everyone, what will it cost us each month? And why did Ankit say it's more expensive in Hindi?'",
+  "steps": [
+   {
+    "prompt": "What do you say first?",
+    "options": [
+     {
+      "text": "'I'll give you a number by Thursday, with how I worked it out.'",
+      "score": 2,
+      "feedback": "Good. A short, honest answer with a date beats a guess in the corridor."
+     },
+     {
+      "text": "'It's basically free, tokens are cheap now.'",
+      "score": 0,
+      "feedback": "Prices per token have fallen, but bills often rise as usage and agent features grow. This is the answer CFOs remember when the bill arrives."
+     },
+     {
+      "text": "'About ₹50,000 a month.'",
+      "score": 0,
+      "feedback": "A number with no working is a promise you can't defend. Work it out first."
+     }
+    ]
+   },
+   {
+    "prompt": "How do you estimate the monthly cost?",
+    "options": [
+     {
+      "text": "Measure average input and output tokens per answer from the pilot, multiply by current prices and expected answers per month, add a buffer",
+      "score": 2,
+      "feedback": "Right. Real pilot numbers, current prices from the provider's page, and a buffer for retries and long chats."
+     },
+     {
+      "text": "Use the price per token from a blog post",
+      "score": 0,
+      "feedback": "Prices and versions change. Use the provider's own page and note the date."
+     },
+     {
+      "text": "Ask the vendor for a quote",
+      "score": 1,
+      "feedback": "Useful, but you still need your own estimate from real usage to check the quote."
+     }
+    ]
+   },
+   {
+    "prompt": "About Hindi: what's going on?",
+    "options": [
+     {
+      "text": "Hindi text often uses more tokens for the same meaning, so the same answer costs more",
+      "score": 2,
+      "feedback": "Yes. Measure it on your own messages and show the CFO the ratio, rather than quoting a number from elsewhere."
+     },
+     {
+      "text": "Hindi models charge more",
+      "score": 0,
+      "feedback": "It's usually the same model and price per token. The difference is the number of tokens."
+     },
+     {
+      "text": "Ankit is wrong",
+      "score": 0,
+      "feedback": "He's likely right. Check with real messages before you dismiss it."
+     }
+    ]
+   },
+   {
+    "prompt": "The estimate comes out higher than the CFO hoped. What do you suggest?",
+    "options": [
+     {
+      "text": "Shorten the system prompt, cap chat history, use a smaller model for simple questions, and check prompt caching",
+      "score": 2,
+      "feedback": "Good. Each lever cuts tokens or price without dropping Hindi users or quality on hard questions."
+     },
+     {
+      "text": "Turn off Hindi to save money",
+      "score": 0,
+      "feedback": "This cuts off customers to save a cost you can reduce other ways."
+     },
+     {
+      "text": "Use the cheapest model for everything",
+      "score": 1,
+      "feedback": "It may work for simple questions. Test it on your scorecard before switching hard ones."
+     }
+    ]
+   }
+  ],
+  "debrief": "A good AI cost answer has working behind it: real token counts from the pilot, current prices with a date, a buffer, and the levers that bring it down. That's the same habit you'll use for cost per successful task in week 5."
+ },
+ "buildSteps": [
+  "Download the starter app.py and install with 'pip install anthropic'.",
+  "Sign in with 'ant auth login' (or set ANTHROPIC_API_KEY).",
+  "Rewrite SYSTEM_PROMPT: the bot's job, store facts, what it must never do, and when to hand off.",
+  "Test the 10 questions on this page. Three should be refused or handed to a person.",
+  "Fix your worst answer by changing one line, then re-run all 10."
+ ]
+}

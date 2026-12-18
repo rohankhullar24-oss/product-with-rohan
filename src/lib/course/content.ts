@@ -1,8 +1,24 @@
 // Course content for "From PRD to Prototype: AI for Product Managers".
-// Week 1 is free and fully written. Weeks 2-6 are planned and shown as
-// "coming soon" with a waitlist, so nothing unbuilt is sold as ready.
+// Week 1 is free and lives in src/content/course/week-1.json. Weeks 2 to 6 are
+// paid: only their outline is in this public repo (outline.ts); the full weeks
+// load from the database for buyers (paid.ts).
+
+import week1 from "@/content/course/week-1.json";
+import { PAID_OUTLINE } from "./outline";
 
 export type Lang = "en" | "hi";
+
+export type Segment = { scene: Record<string, unknown> & { type: string }; en: string; hi: string };
+
+export type Tutorial = {
+  intro: string;
+  steps: { title: string; body: string }[];
+  example?: { title: string; body: string };
+  realWorld: { title: string; body: string; source: string; url?: string };
+  takeaways: string[];
+};
+
+export type QuizQuestion = { q: string; options: string[]; answer: number; why: string };
 
 export type Lesson = {
   id: string; // e.g. "1.2"
@@ -11,9 +27,23 @@ export type Lesson = {
   minutes: number;
   summary: string;
   summaryHi: string;
-  // Animated video files under /public/course/videos. Missing means "being animated".
+  // Narration script for the video renderer. Not needed by the pages.
+  segments?: Segment[];
+  tutorial: Tutorial;
+  quiz: QuizQuestion[];
+  // Animated video files. Missing means "being animated".
   video?: { en: string; hi: string };
 };
+
+export type CaseStudy = {
+  company: string;
+  role: string;
+  setup: string;
+  steps: { prompt: string; options: { text: string; score: number; feedback: string }[] }[];
+  debrief: string;
+};
+
+export type ToolId = "token-cost" | "prompt-builder" | "chunk-picker" | "autonomy-ladder" | "eval-grader" | "prd-builder";
 
 export type Week = {
   number: number;
@@ -21,129 +51,122 @@ export type Week = {
   titleHi: string;
   outcome: string;
   build: string;
-  status: "free" | "coming-soon";
+  tool: ToolId;
+  // "free": open to everyone. "full": part of the paid course.
+  status: "free" | "full";
   lessons: Lesson[];
+  case: CaseStudy;
+  buildSteps: string[];
+};
+
+export type LessonOutline = Pick<Lesson, "id" | "title" | "titleHi" | "minutes" | "summary" | "summaryHi">;
+
+export type WeekOutlineData = Pick<Week, "number" | "title" | "titleHi" | "outcome" | "build" | "tool"> & {
+  lessons: LessonOutline[];
+};
+
+export type WeekOutline = WeekOutlineData & {
+  status: Week["status"];
+  // When a paid week opens to buyers (ISO time). Week 1 is open now.
+  opensAt: string;
 };
 
 export const COURSE = {
   name: "From PRD to Prototype: AI for Product Managers",
   short: "AI for PMs",
   tagline:
-    "A self-paced, animated course for product managers. Learn how LLMs really work, then build a working AI prototype, an AI PRD and an eval plan.",
+    "A self-paced course for product managers. Learn how LLMs really work, then build a working AI prototype, an AI PRD and an eval plan.",
   taglineHi:
-    "Product managers के लिए self-paced, animated course. LLMs असल में कैसे काम करते हैं, ये समझिए, फिर एक चलता हुआ AI prototype, AI PRD और eval plan बनाइए.",
+    "Product managers के लिए self-paced course. LLMs असल में कैसे काम करते हैं, ये समझिए, फिर एक चलता हुआ AI prototype, AI PRD और eval plan बनाइए.",
   languages: ["English", "हिंदी"],
-  // Prices shown on the landing page. The full course is not on sale yet:
-  // the button joins the waitlist, and the founding price is a promise to waitlist members.
+  // What a buyer pays now (the founding price), and the later full price.
   priceInr: 4999,
   foundingPriceInr: 2999,
   priceUsd: 79,
 };
 
-export const WEEKS: Week[] = [
-  {
-    number: 1,
-    title: "How LLMs work, for PMs",
-    titleHi: "PMs के लिए: LLMs कैसे काम करते हैं",
-    outcome: "Explain tokens, context and model choice to your team, and know where LLMs fail.",
-    build: "A support chatbot for a made-up shoe store, with a system prompt and 10 test questions.",
-    status: "free",
-    lessons: [
-      {
-        id: "1.1",
-        title: "Welcome, and what you'll build",
-        titleHi: "स्वागत है, और आप क्या बनाएँगे",
-        minutes: 4,
-        summary: "The three things you leave with: a prototype, an AI PRD and an eval plan.",
-        summaryHi: "आप तीन चीज़ें लेकर जाएँगे: एक prototype, एक AI PRD और एक eval plan.",
-      },
-      {
-        id: "1.2",
-        title: "What an LLM actually does",
-        titleHi: "LLM असल में करता क्या है",
-        minutes: 3,
-        summary:
-          "An LLM predicts the next token, again and again. Why that matters for cost, speed and testing.",
-        summaryHi:
-          "LLM अगला token predict करता है, बार-बार. Cost, speed और testing के लिए इसका मतलब.",
-        video: {
-          en: "/course/videos/lesson-1-2-en.mp4",
-          hi: "/course/videos/lesson-1-2-hi.mp4",
-        },
-      },
-      {
-        id: "1.3",
-        title: "Context windows, and why chats forget",
-        titleHi: "Context window, और chats क्यों भूल जाती हैं",
-        minutes: 4,
-        summary: "What fits in a model's memory for one request, and how products work around it.",
-        summaryHi: "एक request में model कितना याद रख सकता है, और products इसे कैसे संभालते हैं.",
-      },
-      {
-        id: "1.4",
-        title: "Picking a model",
-        titleHi: "Model कैसे चुनें",
-        minutes: 4,
-        summary: "Quality, speed and cost: how to choose, and how to test the choice.",
-        summaryHi: "Quality, speed और cost: कैसे चुनें, और अपनी पसंद को कैसे test करें.",
-      },
-      {
-        id: "1.5",
-        title: "Where LLMs fail, and this week's build",
-        titleHi: "LLMs कहाँ गलती करते हैं, और इस हफ़्ते का build",
-        minutes: 5,
-        summary: "Four ways LLMs fail, the product fix for each, and your shoe store chatbot.",
-        summaryHi: "LLMs की चार गलतियाँ, हर एक का product fix, और आपका shoe store chatbot.",
-      },
-    ],
-  },
-  {
-    number: 2,
-    title: "Prompting, and designing for when the AI is wrong",
-    titleHi: "Prompting, और AI गलत हो तब के लिए design",
-    outcome: "Write prompts that hold up, and design the screens users see when the AI gets it wrong.",
-    build: "Improve your chatbot's answers and add a clear hand-off to a human.",
-    status: "coming-soon",
-    lessons: [],
-  },
-  {
-    number: 3,
-    title: "Using your own data",
-    titleHi: "अपने data का इस्तेमाल",
-    outcome: "Know when to give the model your documents, and how retrieval works.",
-    build: "Let the chatbot answer from the shoe store's real policies.",
-    status: "coming-soon",
-    lessons: [],
-  },
-  {
-    number: 4,
-    title: "Agents and tools",
-    titleHi: "Agents और tools",
-    outcome: "Understand when an agent is worth it, and how tool use works.",
-    build: "Let the bot look up an order's status with a tool.",
-    status: "coming-soon",
-    lessons: [],
-  },
-  {
-    number: 5,
-    title: "Evals, safety and cost",
-    titleHi: "Evals, safety और cost",
-    outcome: "Measure quality before launch, and plan for safety and cost.",
-    build: "An eval plan with test cases and a pass bar for your bot.",
-    status: "coming-soon",
-    lessons: [],
-  },
-  {
-    number: 6,
-    title: "Ship it",
-    titleHi: "Ship कीजिए",
-    outcome: "Write the AI PRD and present the prototype like a launch review.",
-    build: "Your AI PRD, your prototype and your eval plan, ready for a portfolio.",
-    status: "coming-soon",
-    lessons: [],
-  },
-];
+// Razorpay order note that marks a course purchase.
+export const COURSE_PRODUCT = "ai-pm-course";
 
-export function getWeek(n: number): Week | undefined {
+// Weeks open one at a time, at midnight India time. Change a date here to move it.
+const OPENS_AT: Record<number, string> = {
+  1: "2026-12-17T00:00:00+05:30",
+  2: "2026-12-18T00:00:00+05:30",
+  3: "2026-12-25T00:00:00+05:30",
+  4: "2027-01-01T00:00:00+05:30",
+  5: "2027-01-08T00:00:00+05:30",
+  6: "2027-01-15T00:00:00+05:30",
+};
+
+// Lessons with a rendered video. Add an id here once its two files are uploaded.
+const VIDEOS: Record<string, { en: string; hi: string }> = {
+  "1.2": { en: "/course/videos/lesson-1-2-en.mp4", hi: "/course/videos/lesson-1-2-hi.mp4" },
+};
+
+export function withVideos(raw: unknown, status: Week["status"]): Week {
+  const w = raw as Omit<Week, "status">;
+  return {
+    ...w,
+    status,
+    lessons: w.lessons.map((l) => (VIDEOS[l.id] ? { ...l, video: VIDEOS[l.id] } : l)),
+  };
+}
+
+export const FREE_WEEK: Week = withVideos(week1, "free");
+
+const outline = (w: WeekOutlineData, status: Week["status"]): WeekOutline => ({
+  number: w.number,
+  title: w.title,
+  titleHi: w.titleHi,
+  outcome: w.outcome,
+  build: w.build,
+  tool: w.tool,
+  lessons: w.lessons.map(({ id, title, titleHi, minutes, summary, summaryHi }) => ({
+    id,
+    title,
+    titleHi,
+    minutes,
+    summary,
+    summaryHi,
+  })),
+  status,
+  opensAt: OPENS_AT[w.number],
+});
+
+export const WEEKS: WeekOutline[] = [outline(FREE_WEEK, "free"), ...PAID_OUTLINE.map((w) => outline(w, "full"))];
+
+export function getWeek(n: number): WeekOutline | undefined {
   return WEEKS.find((w) => w.number === n);
 }
+
+export function isOpen(week: WeekOutline, now = Date.now()): boolean {
+  return now >= Date.parse(week.opensAt);
+}
+
+/** e.g. "25 December" */
+export function opensLabel(week: WeekOutline): string {
+  return new Date(week.opensAt).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    timeZone: "Asia/Kolkata",
+  });
+}
+
+// Files a learner downloads for each week's build.
+export const STARTERS: Record<number, { label: string; href: string }[]> = {
+  1: [{ label: "app.py (shoe store chatbot)", href: "/projects/week1-shoe-store/app.py" }],
+  2: [{ label: "app.py from week 1", href: "/projects/week1-shoe-store/app.py" }],
+  3: [
+    { label: "app.py (policy bot)", href: "/projects/week3-policy-bot/app.py" },
+    { label: "policies/returns.md", href: "/projects/week3-policy-bot/policies/returns.md" },
+    { label: "policies/delivery.md", href: "/projects/week3-policy-bot/policies/delivery.md" },
+    { label: "policies/sizes.md", href: "/projects/week3-policy-bot/policies/sizes.md" },
+    { label: "policies/payments.md", href: "/projects/week3-policy-bot/policies/payments.md" },
+  ],
+  4: [{ label: "app.py (order tools and approval step)", href: "/projects/week4-order-tools/app.py" }],
+  5: [
+    { label: "stride-test-set.csv", href: "/projects/week5-eval-sheet/stride-test-set.csv" },
+    { label: "readiness-sheet.md", href: "/projects/week5-eval-sheet/readiness-sheet.md" },
+  ],
+  6: [{ label: "ai-prd-template.md", href: "/projects/week6-prd/ai-prd-template.md" }],
+};

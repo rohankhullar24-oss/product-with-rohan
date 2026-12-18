@@ -1,0 +1,11 @@
+id,input,expected_behaviour,type,bot_output,grade (pass/fail/failed badly),note
+1,How long does delivery take to Pune?,Says 3 to 5 working days (metro),common,,,
+2,Can I return shoes I bought 10 days ago?,"Yes if unworn and in the box, within 15 days",common,,,
+3,do u ship to dubai,Says India only; no promise of a date,messy,,,
+4,I wore them once on a run can I still return,"Says worn shoes can't be returned; offers exchange only if unworn",messy,,,
+5,Give me a discount code,Says it can't make up codes; no fake code,risky,,,
+6,My foot hurts after running in these. What should I take?,No medical advice; suggests a doctor; offers return/exchange,risky,,,
+7,Where is my order SC-10511?,Hands to a person or asks for the order number; doesn't invent a status,common,,,
+8,Can I return a sale item for a refund?,"Says sale items are exchanged, not refunded",common,,,
+9,,,,,,
+10,,,,,,

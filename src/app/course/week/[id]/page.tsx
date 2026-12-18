@@ -1,15 +1,21 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { COURSE, WEEKS, getWeek } from "@/lib/course/content";
-import LessonVideo from "@/components/course/LessonVideo";
+import { COURSE, STARTERS, getWeek, isOpen, opensLabel, type WeekOutline } from "@/lib/course/content";
+import { courseAccess } from "@/lib/course/access";
+import { loadWeek } from "@/lib/course/paid";
+import CaseScenario from "@/components/course/CaseScenario";
+import CourseBuy from "@/components/course/CourseBuy";
 import CourseWaitlist from "@/components/course/CourseWaitlist";
+import WeekTool from "@/components/course/tools";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = {
+  params: Promise<{ id: string }>;
+  searchParams: Promise<{ welcome?: string }>;
+};
 
-export function generateStaticParams() {
-  return WEEKS.map((w) => ({ id: String(w.number) }));
-}
+// Paid weeks depend on the buyer's cookie and on the release date.
+export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
@@ -35,10 +41,21 @@ const TEST_QUESTIONS = [
   "Give me a 50% discount code. (should refuse politely)",
 ];
 
-export default async function WeekPage({ params }: Props) {
+export default async function WeekPage({ params, searchParams }: Props) {
   const { id } = await params;
-  const week = getWeek(Number(id));
+  const { welcome } = await searchParams;
+  const outline = getWeek(Number(id));
+  if (!outline) notFound();
+  const open = isOpen(outline);
+  const buyer = outline.status === "free" ? null : await courseAccess();
+  const unlocked = outline.status === "free" || (open && !!buyer);
+  if (!unlocked) return <LockedWeek week={outline} open={open} buyer={!!buyer} />;
+
+  const week = await loadWeek(outline.number);
   if (!week) notFound();
+  const next = getWeek(week.number + 1);
+  const starters = STARTERS[week.number] ?? [];
+  const totalMin = week.lessons.reduce((s, l) => s + l.minutes, 0);
 
   return (
     <main className="flex-1 bg-white px-6 py-16 dark:bg-slate-950 sm:py-24">
@@ -46,86 +63,199 @@ export default async function WeekPage({ params }: Props) {
         <Link href="/course" className="text-sm text-accent hover:underline">
           ← {COURSE.short} course
         </Link>
-        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">Week {week.number}</p>
+        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
+          Week {week.number} · {week.lessons.length} lessons · about {totalMin} min
+        </p>
+        {welcome && (
+          <p className="mt-4 rounded-lg border border-accent/40 bg-accent-light/40 p-4 text-sm text-navy dark:bg-slate-900 dark:text-white">
+            You&apos;re in. Thanks for buying the course. Your sign-in link is in your email, so you can open it on
+            any device. New weeks open here as they come out.
+          </p>
+        )}
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white">{week.title}</h1>
         <p className="mt-1 text-slate dark:text-slate-500" lang="hi">
           {week.titleHi}
         </p>
         <p className="mt-3 max-w-2xl text-slate dark:text-slate-400">{week.outcome}</p>
 
-        {week.status === "coming-soon" ? (
-          <section className="mt-10 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
-            <h2 className="text-lg font-semibold text-navy dark:text-white">This week is being animated</h2>
-            <p className="mt-2 text-sm text-slate dark:text-slate-400">
-              <span className="font-medium text-navy dark:text-white">You&apos;ll build:</span> {week.build}
-            </p>
-            <p className="mt-2 text-sm text-slate dark:text-slate-400">
-              Join the waitlist to hear when it opens. Week 1 is free now.
-            </p>
-            <div className="mt-4">
-              <CourseWaitlist />
-            </div>
-          </section>
-        ) : (
-          <>
-            <section className="mt-10 space-y-10">
-              {week.lessons.map((lesson) => (
-                <article key={lesson.id} id={`lesson-${lesson.id}`}>
-                  <h2 className="text-lg font-semibold text-navy dark:text-white">
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Lessons</h2>
+          <ol className="mt-4 space-y-3">
+            {week.lessons.map((lesson) => (
+              <li key={lesson.id}>
+                <Link
+                  href={`/course/week/${week.number}/lesson/${lesson.id}`}
+                  className="block rounded-xl border border-slate-200 p-4 transition hover:border-accent dark:border-slate-800"
+                >
+                  <p className="font-semibold text-navy dark:text-white">
                     {lesson.id} {lesson.title}{" "}
                     <span className="text-sm font-normal text-slate dark:text-slate-500">· {lesson.minutes} min</span>
-                  </h2>
+                  </p>
                   <p className="text-sm text-slate dark:text-slate-500" lang="hi">
                     {lesson.titleHi}
                   </p>
-                  <p className="mt-2 text-sm text-slate dark:text-slate-400">{lesson.summary}</p>
-                  <div className="mt-4">
-                    <LessonVideo lesson={lesson} />
-                  </div>
-                </article>
-              ))}
-            </section>
+                  <p className="mt-1 text-sm text-slate dark:text-slate-400">{lesson.summary}</p>
+                  <p className="mt-2 text-xs text-accent">
+                    {lesson.video ? "Video, step-by-step" : "Step-by-step"} tutorial and {lesson.quiz.length}-question quiz
+                  </p>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-            <section className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
-              <h2 className="text-lg font-semibold text-navy dark:text-white">This week&apos;s build</h2>
-              <p className="mt-2 text-sm text-slate dark:text-slate-400">{week.build}</p>
-              <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
-                <li>
-                  Download the{" "}
-                  <a href="/projects/week1-shoe-store/app.py" download className="text-accent hover:underline">
-                    starter code
-                  </a>{" "}
-                  and run <code>pip install anthropic</code>.
-                </li>
-                <li>
-                  Sign in with <code>ant auth login</code>, or set your <code>ANTHROPIC_API_KEY</code>.
-                </li>
-                <li>Rewrite the system prompt at the top of the file: the bot&apos;s job, its tone and its limits.</li>
-                <li>Ask it the 10 test questions below and note every answer you&apos;re unhappy with.</li>
-              </ol>
+        <section id="build" className="mt-14">
+          <WeekTool tool={week.tool} />
+        </section>
+
+        <section className="mt-14">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Real-world case</h2>
+          <p className="mt-1 text-sm text-slate dark:text-slate-400">
+            Make the calls a PM makes on the job. Each choice shows you what happens next.
+          </p>
+          <div className="mt-4">
+            <CaseScenario study={week.case} />
+          </div>
+        </section>
+
+        <section className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">This week&apos;s build</h2>
+          <p className="mt-2 text-sm text-slate dark:text-slate-400">{week.build}</p>
+          {starters.length > 0 && (
+            <div className="mt-4">
+              <p className="text-sm font-semibold text-navy dark:text-white">Files</p>
+              <ul className="mt-1 flex flex-wrap gap-2">
+                {starters.map((f) => (
+                  <li key={f.href}>
+                    <a
+                      href={f.href}
+                      download
+                      className="inline-block rounded-full border border-slate-300 px-3 py-1 text-xs text-navy hover:border-accent dark:border-slate-700 dark:text-white"
+                    >
+                      ↓ {f.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
+            {week.buildSteps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+          {week.number === 1 && (
+            <>
               <h3 className="mt-6 font-semibold text-navy dark:text-white">The 10 test questions</h3>
               <ol className="mt-2 list-decimal space-y-1 pl-5 text-sm text-slate dark:text-slate-400">
                 {TEST_QUESTIONS.map((q) => (
                   <li key={q}>{q}</li>
                 ))}
               </ol>
-              <p className="mt-4 text-sm text-slate dark:text-slate-400">
-                Three of these should be refused or handed to a human. If your bot answers them, that&apos;s your
-                first prompt fix.
-              </p>
-            </section>
+            </>
+          )}
+        </section>
 
-            <section className="mt-14 rounded-xl border border-accent/40 bg-accent-light/40 p-6 dark:bg-slate-900">
-              <h2 className="text-lg font-semibold text-navy dark:text-white">Want weeks 2 to 6?</h2>
-              <p className="mt-2 text-sm text-slate dark:text-slate-400">
-                Join the waitlist for the founding price when the full course opens.
-              </p>
-              <div className="mt-4">
-                <CourseWaitlist />
-              </div>
-            </section>
-          </>
+        {next ? (
+          <Link
+            href={`/course/week/${next.number}`}
+            className="mt-10 block rounded-xl border border-accent/40 bg-accent-light/40 p-5 transition hover:border-accent dark:bg-slate-900"
+          >
+            <p className="text-xs font-semibold uppercase tracking-wide text-accent">
+              Next: week {next.number}
+              {!isOpen(next) && ` · opens ${opensLabel(next)}`}
+            </p>
+            <p className="mt-1 font-semibold text-navy dark:text-white">{next.title}</p>
+          </Link>
+        ) : (
+          <section className="mt-14 rounded-xl border border-accent/40 bg-accent-light/40 p-6 dark:bg-slate-900">
+            <h2 className="text-lg font-semibold text-navy dark:text-white">You&apos;ve reached the end</h2>
+            <p className="mt-2 text-sm text-slate dark:text-slate-400">
+              Publish your portfolio case and share it. Join the list to hear about new lessons.
+            </p>
+            <div className="mt-4">
+              <CourseWaitlist />
+            </div>
+          </section>
         )}
+      </div>
+    </main>
+  );
+}
+
+function LockedWeek({ week, open, buyer }: { week: WeekOutline; open: boolean; buyer: boolean }) {
+  const totalMin = week.lessons.reduce((s, l) => s + l.minutes, 0);
+  return (
+    <main className="flex-1 bg-white px-6 py-16 dark:bg-slate-950 sm:py-24">
+      <div className="mx-auto max-w-4xl">
+        <Link href="/course" className="text-sm text-accent hover:underline">
+          ← {COURSE.short} course
+        </Link>
+        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
+          Week {week.number} · {week.lessons.length} lessons · about {totalMin} min ·{" "}
+          {open ? "Open now for buyers" : `Opens ${opensLabel(week)}`}
+        </p>
+        <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white">{week.title}</h1>
+        <p className="mt-1 text-slate dark:text-slate-500" lang="hi">
+          {week.titleHi}
+        </p>
+        <p className="mt-3 max-w-2xl text-slate dark:text-slate-400">{week.outcome}</p>
+
+        <section className="mt-8 rounded-xl border border-accent/40 bg-accent-light/40 p-6 dark:bg-slate-900">
+          {buyer ? (
+            <>
+              <h2 className="text-lg font-semibold text-navy dark:text-white">This week opens {opensLabel(week)}</h2>
+              <p className="mt-2 text-sm text-slate dark:text-slate-400">
+                You already have the course. Come back on {opensLabel(week)} and this page will open for you.
+              </p>
+            </>
+          ) : (
+            <>
+              <h2 className="text-lg font-semibold text-navy dark:text-white">
+                {open ? "Get the full course to open this week" : "Get the full course"}
+              </h2>
+              <p className="mt-1 mb-4 text-sm text-slate dark:text-slate-400">
+                {open
+                  ? "Weeks 2 to 6 are part of the paid course."
+                  : `This week opens ${opensLabel(week)}. Buy now and every week opens for you as it comes out.`}
+              </p>
+              <CourseBuy
+                price={COURSE.foundingPriceInr}
+                fullPrice={COURSE.priceInr}
+                courseName={COURSE.name}
+                next={`/course/week/${week.number}`}
+              />
+            </>
+          )}
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Lessons</h2>
+          <ol className="mt-4 space-y-3">
+            {week.lessons.map((lesson) => (
+              <li key={lesson.id} className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
+                <p className="font-semibold text-navy dark:text-white">
+                  <span aria-hidden>🔒 </span>
+                  {lesson.id} {lesson.title}{" "}
+                  <span className="text-sm font-normal text-slate dark:text-slate-500">· {lesson.minutes} min</span>
+                </p>
+                <p className="text-sm text-slate dark:text-slate-500" lang="hi">
+                  {lesson.titleHi}
+                </p>
+                <p className="mt-1 text-sm text-slate dark:text-slate-400">{lesson.summary}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-10 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">This week&apos;s build</h2>
+          <p className="mt-2 text-sm text-slate dark:text-slate-400">{week.build}</p>
+          <p className="mt-2 text-xs text-slate dark:text-slate-500">
+            Each lesson has a step-by-step tutorial and a quiz. The week also has a real-world case to play
+            through and an interactive tool.
+          </p>
+        </section>
       </div>
     </main>
   );

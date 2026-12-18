@@ -67,6 +67,7 @@ src/
 | Route | Purpose |
 |---|---|
 | `create-order`, `verify-payment` | Razorpay order creation + payment verification (handbook checkout) |
+| `course/{order,verify,webhook,login,access-link,feedback}` | AI for PMs course: Razorpay order, checkout verify, Razorpay `payment.captured`/`order.paid` webhook (grants access if the tab closed; needs `RAZORPAY_WEBHOOK_SECRET`), emailed sign-in links, build feedback and testimonials (`course_feedback` table) |
 | `passport-photo/{process,order,download}` | AI passport photo: Gemini edit + preview, Razorpay order, paid file render |
 | `handbook/download`, `handbook/email` | deliver the paid PDF handbook, email it via Resend |
 | `gift-tags/{order,download}` | printable Christmas gift tag pack sold at `/gift-tags` (file in `gift-tag-assets/`) |

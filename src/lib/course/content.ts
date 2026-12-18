@@ -57,6 +57,8 @@ export type Week = {
   lessons: Lesson[];
   case: CaseStudy;
   buildSteps: string[];
+  // Copy-ready templates for the week's build (prompts, sheets, PRD sections).
+  templates?: { title: string; body: string }[];
 };
 
 export type LessonOutline = Pick<Lesson, "id" | "title" | "titleHi" | "minutes" | "summary" | "summaryHi">;

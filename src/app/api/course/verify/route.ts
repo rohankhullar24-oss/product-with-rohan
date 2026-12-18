@@ -1,11 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { accessCookie } from "@/lib/course/access";
 import { COURSE, COURSE_PRODUCT } from "@/lib/course/content";
-import { notifySale, sendWelcome } from "@/lib/course/mail";
+import { grantAccess } from "@/lib/course/grant";
 import { isRateLimited } from "@/lib/rate-limit";
 import { getRazorpay, verifyRazorpaySignature } from "@/lib/razorpay";
 import { HANDBOOK_FROM_EMAIL } from "@/lib/resend";
-import { createAdminClient } from "@/lib/supabase/admin";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -67,24 +66,15 @@ export async function POST(request: NextRequest) {
   }
   const email = result.email;
 
-  const { error: saveError } = await createAdminClient()
-    .from("course_purchases")
-    .upsert(
-      { email, order_id: orderId, payment_id: paymentId, amount_paise: result.amount },
-      { onConflict: "order_id", ignoreDuplicates: true },
-    );
-  if (saveError) {
+  try {
+    await grantAccess({ email, orderId, paymentId, amountPaise: result.amount ?? 0 });
+  } catch (saveError) {
     console.error("[course] purchase save failed:", saveError);
     return NextResponse.json(
       { error: `Your payment went through, but access didn't save. Email ${HANDBOOK_FROM_EMAIL} with payment ID ${paymentId}.` },
       { status: 500 },
     );
   }
-
-  await Promise.allSettled([
-    sendWelcome(email, paymentId).catch((e) => console.error("[course] welcome email failed:", e)),
-    notifySale(email, result.amount ?? 0, paymentId).catch((e) => console.error("[course] sale email failed:", e)),
-  ]);
 
   const res = NextResponse.json({ ok: true });
   res.cookies.set(accessCookie(email));

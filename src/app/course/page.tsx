@@ -102,6 +102,40 @@ export default async function CourseLanding({ searchParams }: Props) {
               pass bar, so you know it works before launch.
             </li>
           </ul>
+          <ul className="mt-3 grid gap-3 text-sm text-slate dark:text-slate-400 sm:grid-cols-3">
+            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <span className="font-semibold text-navy dark:text-white">Feedback on your builds.</span> Send each
+              week&apos;s build and I reply by email with what to fix next.
+            </li>
+            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <span className="font-semibold text-navy dark:text-white">Copy-ready templates.</span> Prompts, test
+              logs, a safety sheet, a readiness sheet and an AI PRD outline.
+            </li>
+            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <span className="font-semibold text-navy dark:text-white">A certificate of completion.</span> With
+              a certificate number, to add to LinkedIn once week 6 opens.
+            </li>
+          </ul>
+        </section>
+
+        <section className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Who teaches this</h2>
+          <p className="mt-3 text-sm leading-relaxed text-slate dark:text-slate-400">
+            I&apos;m Rohan Khullar, a product manager with about four years in fintech and now in automotive
+            marketplaces. I&apos;ve owned a B2B merchant onboarding and lifecycle platform used by more than 600,000
+            merchant and retail partners, and I build AI agents and automations myself, from prompts and evals to
+            working code. I hold an MBA in International Business from the Delhi School of Economics and the Google AI
+            Professional Certificate.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-slate dark:text-slate-400">
+            I made this course because most AI courses for PMs stop at theory. Here you build the thing, test it,
+            and write the PRD a real team would ask you for.
+          </p>
+          <p className="mt-3 text-sm">
+            <a href="https://www.linkedin.com/in/rohankhullar/" className="text-accent hover:underline">
+              Rohan on LinkedIn
+            </a>
+          </p>
         </section>
 
         <section id="curriculum" className="mt-14">
@@ -154,8 +188,9 @@ export default async function CourseLanding({ searchParams }: Props) {
           )}
           <p className="mt-2 mb-4 text-sm text-slate dark:text-slate-400">
             Week 2 is open now, and a new week opens every Friday until week 6. Buy once and each week opens for you
-            as it comes out. Every lesson has a written tutorial and a quiz, and every week has a real-world case
-            and an interactive tool. Videos are being added.
+            as it comes out. Every lesson has a written tutorial, a worked example and a quiz, and every week has a
+            real-world case, an interactive tool, templates and written feedback on your build. You get a certificate
+            when you finish. Videos are being added.
           </p>
           <CourseBuy price={COURSE.foundingPriceInr} fullPrice={COURSE.priceInr} courseName={COURSE.name} />
         </section>

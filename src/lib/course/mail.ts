@@ -61,3 +61,42 @@ export async function notifySale(email: string, amountPaise: number, paymentId: 
   });
   if (error) throw new Error(error.message);
 }
+
+export async function notifyFeedback(f: {
+  kind: "build" | "testimonial";
+  week: number | null;
+  email: string;
+  name?: string;
+  role?: string;
+  link?: string;
+  message: string;
+  consent?: boolean;
+}) {
+  const subject =
+    f.kind === "build"
+      ? `Build for feedback: week ${f.week ?? "?"} from ${f.email}`
+      : `Course testimonial${f.week ? ` (week ${f.week})` : ""} from ${f.name || f.email}`;
+  const lines = [
+    f.kind === "build" ? `A buyer sent their week ${f.week ?? "?"} build for feedback.` : `A learner sent a testimonial.`,
+    ``,
+    `From: ${f.name ? `${f.name} ` : ""}<${f.email}>`,
+    f.role ? `Role: ${f.role}` : ``,
+    f.link ? `Link: ${f.link}` : ``,
+    ``,
+    f.message,
+    ``,
+    f.kind === "testimonial"
+      ? f.consent
+        ? `They said it's OK to show their name and words on the site.`
+        : `They did NOT agree to show it on the site. Keep it private.`
+      : `Reply to this email to send them your feedback.`,
+  ].filter((l, i, a) => l !== `` || a[i - 1] !== ``);
+  const { error } = await getResend().emails.send({
+    from: FROM,
+    to: OWNER,
+    replyTo: f.email,
+    subject,
+    text: lines.join("\n"),
+  });
+  if (error) throw new Error(error.message);
+}

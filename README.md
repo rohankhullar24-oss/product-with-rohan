@@ -1,55 +1,28 @@
-# Real-Time AI Voice Agent (Nova)
+# Product With Rohan
 
-This project contains the complete implementation for building a fully production-ready, ultra-low latency AI Voice Agent from scratch using Python and LiveKit.
+The code behind [productwithrohan.online](https://productwithrohan.online), the personal site of Rohan Khullar, a product manager who builds with AI.
 
-## Architecture Component Blueprint
+## What's on the site
 
-1. **Transport & Orchestration Layer:** Powered by **LiveKit Agents SDK**. Handles WebRTC audio streaming, network resilience, and state management.
-2. **Voice Activity Detection (VAD):** Powered by **Silero VAD**. Operates locally on the audio chunks to immediately detect when the user is speaking or interrupting.
-3. **Speech-to-Text (STT):** Powered by **Deepgram Nova-2**. Selected for industry-leading transcription speeds and accuracy under background noise.
-4. **Brain (LLM):** Powered by **OpenAI GPT-4o-mini**. Optimizes cost, accuracy, and token-generation latency.
-5. **Text-to-Speech (TTS):** Powered by **OpenAI TTS (Alloy voice)**. Generates highly natural conversational inflections streamed as raw audio buffers.
+- **Portfolio:** about, experience, projects and skills
+- **Blogs and articles:** product teardowns and PM writing
+- **AI for PMs course:** a free first week, more weeks coming
+- **PM Handbook:** a downloadable guide for product managers
+- **AI automation services:** packages for small businesses
+- **Tools and demos:** resume builder, passport photo maker, Open Studio and other small projects
 
----
+## Apps
 
-## Step-by-Step Setup Guide
+The repo also holds Rohan's Android side projects (SMS Sorter, Reminders, Claude Limits). Their downloads are served from the site.
 
-### 1. Prerequisites & API Accounts
-Create accounts and secure API keys from the following providers:
-* **LiveKit Cloud:** [Sign up at LiveKit](https://livekit.io) to get a free development project sandbox.
-* **OpenAI Developer Platform:** [Sign up at OpenAI](https://platform.openai.com) for your LLM and TTS infrastructure.
-* **Deepgram Console:** [Sign up at Deepgram](https://console.deepgram.com) for real-time transcription.
+## Tech
 
-### 2. Environment Configuration
-Create a file named `.env` in your project root directory and paste your API tokens:
-```env
-LIVEKIT_URL=wss://your-project-domain.livekit.cloud
-LIVEKIT_API_KEY=your_livekit_api_key
-LIVEKIT_API_SECRET=your_livekit_api_secret
-OPENAI_API_KEY=sk-proj-yourOpenAiKey...
-DEEPGRAM_API_KEY=your_deepgram_api_key...
-```
+Next.js, TypeScript and Tailwind, deployed on Vercel, with Supabase for data. See `ARCHITECTURE.md` for how the code is laid out.
 
-### 3. Installation
-Install the necessary system and Python packages.
+## Other folders
 
-On macOS (requires Homebrew for audio utilities):
-```bash
-brew install python-tk
-```
+- `voice-agent/`: an older guide to a real-time AI voice agent built with LiveKit, kept for reference. It isn't part of the site.
 
-Install python dependencies:
-```bash
-pip install livekit-agents livekit-plugins-openai livekit-plugins-deepgram livekit-plugins-silero python-dotenv
-```
+## Contact
 
-### 4. Running the Agent
-Execute your agent code script to start the local worker instance:
-```bash
-python agent.py start
-```
-
-### 5. Test Your Voice Agent Live
-1. Open the [LiveKit Agent Playground](https://agents-playground.livekit.io/).
-2. Paste your `LIVEKIT_URL`, `LIVEKIT_API_KEY`, and `LIVEKIT_API_SECRET`.
-3. Click **Connect** and start talking to your custom agent!
+[LinkedIn](https://www.linkedin.com/in/rohankhullar/)

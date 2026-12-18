@@ -1,6 +1,8 @@
 ---
 title: "The PM Interview Loop Quietly Changed in 2026 — Here's What's Different"
+seoTitle: "How the PM Interview Loop Changed in 2026"
 description: "AI product sense is now its own round at frontier teams, analytical interviews test conflicting metrics instead of funnel diagnosis, and behavioral rounds go deeper. A structural map of how the PM interview process shifted this year."
+seoDescription: "AI product sense is now its own round, analytics rounds test conflicting metrics, and behavioral rounds go deeper. How PM interviews changed in 2026."
 date: "2026-07-25"
 ---
 

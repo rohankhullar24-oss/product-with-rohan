@@ -1,6 +1,8 @@
 ---
 title: "Telegram Shipped Scheduled Messages in 2019. WhatsApp Just Did. Here Is How to Decide When a Most-Requested Feature Is Ready."
+seoTitle: "WhatsApp Scheduled Messages: When to Ship a Top Request"
 description: "WhatsApp is rolling out scheduled messages to everyone, years after Telegram. The launch is a clean case study in feature-request triage, and this post gives you a five-question method for deciding whether the feature your users keep asking for is worth building now."
+seoDescription: "WhatsApp shipped scheduled messages years after Telegram. A five-question method for deciding when a most-requested feature is worth building now."
 date: "2026-11-29"
 ---
 

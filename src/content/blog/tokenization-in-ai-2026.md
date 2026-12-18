@@ -1,5 +1,6 @@
 ---
 title: "Tokenization in the AI Era: What It Is, Why It's Expensive, and What's Breaking in 2026"
+seoTitle: "Tokenization in AI: What It Is and Why It Costs (2026)"
 description: "Tokenization is the unglamorous foundation underneath every AI cost number, context window, and weird failure you've encountered. Token prices crashed, but bills are rising anyway — and there's a real 'tokenization tax' on non-English languages."
 date: "2026-06-17"
 ---

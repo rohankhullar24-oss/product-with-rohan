@@ -1,5 +1,6 @@
 ---
 title: "The AI Boom's Hidden Supply Chain: Why a $27B Chemicals Merger Matters More Than the Next Model Release"
+seoTitle: "The AI Boom's Hidden Supply Chain, for PMs (2026)"
 description: "AI's economic center of gravity is quietly shifting from model labs to the physical supply chain underneath them — chemicals, helium, copper, and power. What the Solstice-Element Solutions merger and 2026's 'cut and redirect' layoffs reveal about where the real bottlenecks are."
 date: "2026-07-08"
 ---

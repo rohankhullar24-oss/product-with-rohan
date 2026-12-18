@@ -1,6 +1,8 @@
 ---
 title: "Product Metrics Every PM Should Know (And How Each One Can Mislead You)"
+seoTitle: "Product Metrics Every PM Should Know, and Their Traps"
 description: "Most PMs can define retention, activation, and DAU/MAU. Far fewer can say how each one breaks. A practical guide to the metrics that matter and the specific way each one will lie to you if you let it."
+seoDescription: "Most PMs can define retention, activation and DAU/MAU. Few can say how each one breaks. A practical guide to key product metrics and their traps."
 date: "2026-08-08"
 ---
 

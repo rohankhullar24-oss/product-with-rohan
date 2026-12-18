@@ -1,6 +1,8 @@
 ---
 title: "WL20/WL15 Is Not an Answer: What Indian Train Apps Really Sell"
+seoTitle: "RAC and Waitlist on Indian Train Apps: A PM Teardown"
 description: "A PM teardown of the RAC and waiting list flow in Indian train booking: earlier charts, waitlist caps, ConfirmTkt's refund guarantee, and the five metrics I'd track."
+seoDescription: "A PM teardown of RAC and waitlist in Indian train booking: charting times, waitlist caps, refund guarantees and five metrics to track."
 date: "2026-12-16"
 image: "https://productwithrohan.online/blog/train-booking-apps-rac-waitlist-pm-teardown/cover.png"
 ---

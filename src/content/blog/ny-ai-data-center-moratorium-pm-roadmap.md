@@ -1,5 +1,6 @@
 ---
 title: "New York Just Banned New AI Data Centers — What It Means for Every Product Team's AI Roadmap"
+seoTitle: "New York's AI Data Center Ban and Your AI Roadmap"
 description: "New York's one-year moratorium on hyperscale data centers is the first hard political-economy constraint on the AI buildout. Here's why compute capacity, not model capability, is about to become a roadmap risk for PMs."
 date: "2026-07-15"
 ---

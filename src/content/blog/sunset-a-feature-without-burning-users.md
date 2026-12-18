@@ -1,5 +1,6 @@
 ---
 title: "How to Sunset a Feature Without Burning the Users Who Still Depend on It"
+seoTitle: "How to Sunset a Feature Without Losing Users"
 description: "Killing a feature is a launch in reverse. Here is a working process for deciding what to cut, who to tell first, and how to move users somewhere better."
 date: "2026-11-01"
 ---

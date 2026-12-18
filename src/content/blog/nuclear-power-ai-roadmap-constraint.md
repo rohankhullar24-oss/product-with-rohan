@@ -1,6 +1,8 @@
 ---
 title: "A Nuclear Startup Just Raised $1B to Power AI Data Centers. Here's Why That's a Roadmap Story, Not an Energy Story."
+seoTitle: "Nuclear Power for AI Data Centers Is a Roadmap Story"
 description: "Valar Atomics closed a $1 billion round to mass-produce small reactors for AI data centers. The real signal for product teams isn't about nuclear power: compute capacity has become a multi-year planning constraint, and most roadmaps still assume it isn't."
+seoDescription: "Valar Atomics raised $1B for small reactors to power AI data centers. The lesson for PMs: compute capacity is now a multi-year roadmap constraint."
 date: "2026-08-10"
 ---
 

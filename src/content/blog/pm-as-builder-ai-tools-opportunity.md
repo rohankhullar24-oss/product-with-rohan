@@ -1,6 +1,8 @@
 ---
 title: "The PMs Winning Right Now Aren't the Ones Worried About AI — They're the Ones Building With It"
+seoTitle: "The PM as Builder: Winning by Building With AI Tools"
 description: "While the industry narrative fixates on AI replacing PMs, a quieter shift is happening: PMs who picked up AI-assisted building tools are shipping faster, getting heard in rooms they used to wait outside, and having more fun doing the job. Here's the practical case for joining them."
+seoDescription: "PMs who build with AI tools ship faster and get heard in rooms they used to wait outside. The practical case for becoming a PM who builds."
 date: "2026-08-03"
 ---
 

@@ -1,6 +1,8 @@
 ---
 title: "Open-Weight AI Just Caught Up: What Kimi K3 and the Multi-Model Shift Mean for Product Roadmaps"
+seoTitle: "Open-Weight AI Models and Vendor Lock-In (2026)"
 description: "China's Moonshot AI shipped a 2.8-trillion-parameter open model this week, and it's part of a bigger pattern — open-weight models are now volume leaders on inference, not just cheap alternatives. Here's what the closing gap means for how PMs should architect AI dependency."
+seoDescription: "Open-weight models like Kimi K3 now lead on inference volume. What the closing gap means for how PMs plan AI vendor dependency and lock-in."
 date: "2026-07-17"
 ---
 

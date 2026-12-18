@@ -1,6 +1,8 @@
 ---
 title: "Everyone Outsourced Their Prototyping to AI. The PMs Who Didn't Outsource Their Judgment Are Winning."
+seoTitle: "PM Judgment Is the Scarce Skill in the AI Era"
 description: "AI made coding, writing, and prototyping cheap for every PM at once. That didn't make product management easier — it made the one skill AI can't do for you, deciding what should exist, the only thing that still separates a good PM from a replaceable one."
+seoDescription: "AI made coding, writing and prototyping cheap for every PM. The skill that still sets PMs apart is judgment: deciding what should exist."
 date: "2026-07-26"
 ---
 

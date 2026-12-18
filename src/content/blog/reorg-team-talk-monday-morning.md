@@ -1,6 +1,8 @@
 ---
 title: "Your Team Just Absorbed a Reorg. Here's What to Actually Say to Them Monday Morning."
+seoTitle: "After a Reorg: What to Tell Your Team on Monday"
 description: "Omnicom is cutting 15,000 jobs, Oracle just posted record cloud growth while quietly shedding staff, and this keeps happening: a reorg lands on your team and you're expected to say something coherent about it. Most PMs improvise. Here's a structure that holds up."
+seoDescription: "A reorg lands on your team and you have to say something on Monday. Most PMs improvise. Here is a simple structure for that team talk that holds up."
 date: "2026-09-20"
 ---
 

@@ -1,6 +1,8 @@
 ---
 title: "Signal Gave Up a Feature to Keep a Promise. Here Is How to Write Product Principles That Can Say No."
+seoTitle: "How to Write Product Principles: A Signal Lesson"
 description: "Signal is restricting screenshots in its mobile apps to protect a privacy guarantee. It is a clean case study in what a product principle is for, and a four-test method for writing ones that change real roadmap decisions."
+seoDescription: "Signal is restricting screenshots to keep a privacy promise. A case study in product principles, with a four-test method for writing ones that work."
 date: "2026-11-22"
 ---
 

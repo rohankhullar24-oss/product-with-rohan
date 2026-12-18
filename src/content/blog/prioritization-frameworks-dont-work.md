@@ -1,6 +1,8 @@
 ---
 title: "Your RICE Score Isn't the Decision — It's the Excuse. Here's What Actually Prioritizes a Roadmap"
+seoTitle: "Why RICE Scores Don't Prioritize Your Roadmap"
 description: "RICE, ICE, and MoSCoW all promise to make prioritization objective. In practice they're theater layered on top of a decision that was already made politically. A practical look at why the frameworks fail and what replaces them."
+seoDescription: "RICE, ICE and MoSCoW promise objective prioritization but often dress up a decision already made. Why the frameworks fail and what to use instead."
 date: "2026-08-01"
 ---
 

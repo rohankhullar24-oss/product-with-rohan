@@ -1,5 +1,6 @@
 ---
 title: "Meta's $1.4 Trillion Trial Isn't About Meta — It's About Whether 'Engaging' Design Is Legally Deceptive"
+seoTitle: "Meta's Addictive Design Trial: Lessons for Product Teams"
 description: "Four US states say Meta's feed design was addictive by intent and deceptively marketed as safe. The August trial could redefine what 'good engagement design' is allowed to mean for every PM building consumer products."
 date: "2026-07-09"
 ---

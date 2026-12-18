@@ -1,6 +1,8 @@
 ---
 title: "The Product Decision Memo: How to Make a Call People Can Actually Revisit"
+seoTitle: "How to Write a Product Decision Memo"
 description: "A practical template for product decision memos that makes assumptions, trade-offs, and follow-up work visible without turning every roadmap call into a meeting."
+seoDescription: "A practical template for product decision memos that shows assumptions, trade-offs and follow-up work without turning every call into a meeting."
 date: "2026-08-09"
 ---
 

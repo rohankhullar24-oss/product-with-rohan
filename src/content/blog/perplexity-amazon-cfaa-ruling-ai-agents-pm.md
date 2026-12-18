@@ -1,5 +1,6 @@
 ---
 title: "A Court Just Ruled Your Users' AI Agents Can Visit Your Product Without Asking You First"
+seoTitle: "Perplexity vs Amazon Ruling: AI Agents and Your Product"
 description: "The Ninth Circuit sided with Perplexity over Amazon, ruling that it's the user, not the AI agent, who legally 'accesses' a website. For any PM building a product other companies' agents might visit, that's not a footnote, it's a roadmap input."
 date: "2026-08-05"
 ---

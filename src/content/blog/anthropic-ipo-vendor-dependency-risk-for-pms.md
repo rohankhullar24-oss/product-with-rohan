@@ -1,6 +1,8 @@
 ---
 title: "When Your AI Vendor Goes Public: What Anthropic's IPO Push Means for Every Product Team Built on Claude"
+seoTitle: "Anthropic's IPO and AI Vendor Risk for Product Teams"
 description: "Anthropic is lining up bankers for a possible October IPO at a $965B+ valuation. For PMs who've built products on Claude or any frontier model, going public changes the vendor relationship in ways worth planning for now."
+seoDescription: "Anthropic may go public at a $965B+ valuation. If your product runs on Claude or any frontier model, here is how an IPO changes your vendor risk."
 date: "2026-07-16"
 ---
 

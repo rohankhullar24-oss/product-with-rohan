@@ -1,6 +1,8 @@
 ---
 title: "Your AI Roadmap Now Has a Government Dependency: What GPT-5.6's Regulatory Clearance Means for Product Teams"
+seoTitle: "GPT-5.6 Regulatory Clearance and Your AI Roadmap Risk"
 description: "OpenAI's GPT-5.6 sat behind a government review for weeks before its July 11 public release. For PMs building on frontier models, that's a new, non-engineering variable in the roadmap — and it's not going away."
+seoDescription: "GPT-5.6 waited weeks on a government review before release. For PMs building on frontier models, regulation is now a roadmap dependency."
 date: "2026-07-09"
 ---
 

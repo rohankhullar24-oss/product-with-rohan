@@ -1,6 +1,8 @@
 ---
 title: "ChatGPT Wallet Makes You Approve Every Purchase. Here Is How to Design the Approval Step for Your Own AI Agent"
+seoTitle: "How to Design the Approval Step in an AI Agent"
 description: "OpenAI launched an agent wallet that asks users to approve each purchase. A guide for PMs on when an AI agent should ask, when it should act, and the acceptance criteria to write first."
+seoDescription: "OpenAI's agent wallet asks users to approve each purchase. A PM guide to when an AI agent should ask, when it should act, and what to spec first."
 date: "2026-11-15"
 ---
 

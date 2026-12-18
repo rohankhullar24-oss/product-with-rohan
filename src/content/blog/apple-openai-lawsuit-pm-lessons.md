@@ -1,6 +1,8 @@
 ---
 title: "Apple vs. OpenAI: What a Trade-Secret Lawsuit Between Two AI Giants Means for Product Teams"
+seoTitle: "Apple vs OpenAI Lawsuit: Lessons for Product Teams"
 description: "Apple's lawsuit against OpenAI over its incoming AI hardware device isn't just courtroom drama — it's a preview of the competitive and organizational fault lines every product team building near a platform giant needs to plan around."
+seoDescription: "Apple's lawsuit against OpenAI over its AI device is a preview of the fault lines every product team building near a platform giant should plan for."
 date: "2026-07-12"
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: "The PM Skill Nobody Interviews For: Saying No Without Burning Trust"
+seoTitle: "How a PM Says No Without Burning Trust"
 description: "Every PM knows they should say no more. Almost none are taught how to do it without damaging the relationship they'll need again next quarter. A practical breakdown of what actually works."
 date: "2026-07-11"
 ---

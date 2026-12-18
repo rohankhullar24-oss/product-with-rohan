@@ -1,5 +1,6 @@
 ---
 title: "Why 'Scope,' Not Title, Is the Only Promotion Currency Left in 2026"
+seoTitle: "PM Promotions in 2026: Why Scope Beats Title"
 description: "PM management layers have been cut hardest in this downturn, which means the old title-ladder logic of promotion is broken. What's replacing it is scope — and most PMs are still optimizing for the wrong thing."
 date: "2026-07-13"
 ---

@@ -1,5 +1,6 @@
 ---
 title: "How AI Agents Are Transforming the Product Manager Role (2026)"
+seoTitle: "How AI Agents Are Changing the PM Role (2026)"
 description: "AI agents are compressing the execution half of the PM job — freeing up time for strategy, stakeholder alignment, and judgment. The PM role isn't disappearing, it's polarizing."
 date: "2026-06-17"
 ---

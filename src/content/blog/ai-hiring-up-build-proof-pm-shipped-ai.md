@@ -1,5 +1,6 @@
 ---
 title: "AI Hiring Is Up, but Few Postings Ask for Proof. Here Is How a PM Builds It Anyway."
+seoTitle: "How a PM Builds Proof of Shipping AI to Get Hired"
 description: "Tech hiring picked up in October and AI job postings keep climbing. Only a small share of AI postings ask for a shipped system. Here is a six-step way for a PM to build that proof."
 date: "2026-11-08"
 ---

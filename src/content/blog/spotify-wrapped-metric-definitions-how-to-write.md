@@ -1,6 +1,8 @@
 ---
 title: "Spotify Wrapped Publishes Its Counting Rules. Here Is How to Write a Metric Definition Your Team Cannot Misread"
+seoTitle: "How to Write a Metric Definition: A Spotify Wrapped Lesson"
 description: "Spotify Wrapped 2026 spells out its date window, thresholds, exclusions and ranking units. Use it as a template to write metric definitions that engineering, analytics and leadership read the same way."
+seoDescription: "Spotify Wrapped spells out its date window, thresholds and exclusions. Use it as a template for metric definitions your whole team reads the same way."
 date: "2026-12-06"
 ---
 

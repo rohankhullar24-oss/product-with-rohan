@@ -1,5 +1,6 @@
 ---
 title: "Claude in 2026: New Features, the Design Shake-Up, and What It Means for PMs"
+seoTitle: "Claude in 2026: New Features and What They Mean for PMs"
 description: "Claude Code, Cowork, and a dedicated Claude Design tool have shipped fast — and they're reshaping how design work gets done. Here's what's real, what's changing for designers, and what it means for PMs who now prototype themselves."
 date: "2026-06-23"
 ---

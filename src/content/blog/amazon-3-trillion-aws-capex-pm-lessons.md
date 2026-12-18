@@ -1,5 +1,6 @@
 ---
 title: "Amazon Just Hit $3 Trillion. The Real Story Is the $220 Billion Bet Behind It."
+seoTitle: "Amazon at $3 Trillion: The AWS Capex Bet for PMs"
 description: "Amazon's AWS numbers show enterprise AI spending is turning into real revenue, not just headlines. Here's what the capex bet means for product teams building on top of it."
 date: "2026-08-06"
 ---

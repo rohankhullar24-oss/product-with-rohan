@@ -32,7 +32,7 @@ export function GET() {
           </div>
         </div>
         <div style={{ fontSize: 28, color: "#94a3b8" }}>
-          Gurugram and Delhi NCR · Fixed prices from ₹29,999
+          Gurugram and Delhi NCR · Fixed prices from ₹14,999
         </div>
       </div>
     ),

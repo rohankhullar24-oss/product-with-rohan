@@ -3,7 +3,7 @@ import { Metadata } from "next";
 
 const pageTitle = "AI & WhatsApp Automation Services, Gurugram | Rohan Khullar";
 const pageDescription =
-  "WhatsApp automation, AI chatbots and lead follow-up for clinics, coaching institutes, real estate brokers and D2C brands in Gurugram and Delhi NCR. Fixed prices from ₹29,999.";
+  "WhatsApp automation, AI chatbots and lead follow-up for clinics, coaching institutes, real estate brokers and D2C brands in Gurugram and Delhi NCR. Fixed prices from ₹14,999.";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/services" },
@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     "WhatsApp automation for coaching institutes",
     "real estate lead follow-up automation",
     "lead management automation",
+    "WhatsApp payment reminder automation",
+    "WhatsApp appointment reminders",
     "n8n automation",
     "small business automation India",
     "Delhi NCR",
@@ -119,6 +121,57 @@ const packages = [
       "2 custom workflows of your choice",
       "30 days of fixes, then the first month of the Grow plan free",
     ],
+  },
+];
+
+const quickStarts = [
+  {
+    name: "WhatsApp Lead Reply Bot",
+    price: "₹14,999",
+    time: "Live in 5 working days",
+    bestFor: "Brokers, coaching institutes and clinics whose enquiries arrive on WhatsApp.",
+    items: [
+      "An instant reply to every new WhatsApp enquiry, from templates you approve",
+      "Quick-reply buttons for your 5 most common questions, like prices, timings and location",
+      "Each lead's name, need and number saved to one Google Sheet",
+      "One follow-up 24 hours later to leads who go quiet",
+      "An after-hours reply that says when your team will call back",
+      "14 days of fixes after launch",
+    ],
+    provide: "Your WhatsApp Business number, your 5 common questions and answers, and your business hours.",
+  },
+  {
+    name: "Appointment Reminder and Review Booster",
+    price: "₹17,999",
+    time: "Live in 7 working days",
+    bestFor: "Clinics, salons, gyms and coaching institutes that lose money to no-shows.",
+    items: [
+      "Bookings read from your Google Calendar or a Google Sheet",
+      "A WhatsApp reminder 24 hours before, with Confirm and Reschedule buttons",
+      "A second reminder 2 hours before, with your address and map link",
+      "Reschedule requests sent straight to your staff",
+      "A message to no-shows offering a new slot",
+      "A Google review request after each visit",
+      "A weekly summary of visits, no-shows and review requests",
+      "14 days of fixes after launch",
+    ],
+    provide: "Your WhatsApp Business number, where your bookings live today, and your Google review link.",
+  },
+  {
+    name: "Payment Reminder Flow",
+    price: "₹19,999",
+    time: "Live in 7 working days",
+    bestFor: "Coaching institutes, gyms, salons and service firms that chase dues every month.",
+    items: [
+      "A Google Sheet of who owes what and when, or an export from Tally, Vyapar or Zoho Books",
+      "WhatsApp reminders 3 days before the due date, on the day, and 3 and 7 days after",
+      "Each reminder carries the customer's name, the amount and your own UPI or Razorpay link",
+      "Reminders stop as soon as your staff mark a payment as received",
+      "A Monday summary of who is overdue and by how much",
+      "Up to 500 customers on the list",
+      "14 days of fixes after launch",
+    ],
+    provide: "Your WhatsApp Business number, your dues list, and your own payment link. Payments go straight to you.",
   },
 ];
 
@@ -231,6 +284,13 @@ const serviceSchema = {
         name: p.name,
         description: p.bestFor,
         price: priceNumber(p.price),
+        priceCurrency: "INR",
+      })),
+      ...quickStarts.map((q) => ({
+        "@type": "Offer",
+        name: q.name,
+        description: q.bestFor,
+        price: priceNumber(q.price),
         priceCurrency: "INR",
       })),
       ...carePlans.map((c) => ({
@@ -364,8 +424,43 @@ export default function ServicesPage() {
           </div>
           <p className="mt-6 rounded-xl bg-slate-50 dark:bg-slate-900 p-4 text-sm text-slate dark:text-slate-400">
             <b className="text-navy dark:text-white">Founding clients:</b> my first 3 clients get
-            40% off any package, in return for a written testimonial, permission to share results
-            and a 15-minute feedback call.
+            40% off Lead Catcher, AI Front Desk or Business Autopilot, in return for a written
+            testimonial, permission to share results and a 15-minute feedback call.
+          </p>
+        </section>
+
+        <section id="quick-start" className="mt-16 scroll-mt-24">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">
+            Quick Start automations: one job, done well
+          </h2>
+          <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-400">
+            Not ready for a full package? Start with one automation at a fixed price, with the same
+            terms: 50% to start and 50% when it goes live, on your own accounts. If you move up to
+            any package within 60 days of go-live, the full Quick Start price counts toward it.
+          </p>
+          <div className="mt-6 grid gap-6 lg:grid-cols-3">
+            {quickStarts.map((q) => (
+              <div
+                key={q.name}
+                className="flex flex-col rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6"
+              >
+                <h3 className="text-lg font-semibold text-navy dark:text-white">{q.name}</h3>
+                <p className="mt-2 text-2xl font-semibold text-navy dark:text-white">{q.price}</p>
+                <p className="text-xs text-slate-400 dark:text-slate-500">{q.time}</p>
+                <p className="mt-3 text-sm text-slate dark:text-slate-400">{q.bestFor}</p>
+                <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
+                  {q.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <p className="mt-4 text-xs text-slate-400 dark:text-slate-500">
+                  <b className="text-navy dark:text-white">You provide:</b> {q.provide}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-xs text-slate-400 dark:text-slate-500">
+            Live times count from when your WhatsApp number and message templates are approved.
           </p>
         </section>
 
@@ -373,7 +468,7 @@ export default function ServicesPage() {
           <h2 className="text-lg font-semibold text-navy dark:text-white">Monthly care plans</h2>
           <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-400">
             Keep things running and improving after launch. Care plans start after the free fixes
-            period, with a 3-month minimum.
+            period, with a 3-month minimum, and are optional on Quick Start automations.
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {carePlans.map((c) => (

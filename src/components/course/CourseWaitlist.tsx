@@ -29,7 +29,7 @@ export default function CourseWaitlist() {
   if (state === "done") {
     return (
       <p className="rounded-lg bg-accent-light px-4 py-3 text-sm text-navy">
-        You&apos;re on the list. You&apos;ll hear first when the full course opens, at the founding price.
+        You&apos;re on the list. I&apos;ll email you when new weeks and videos come out.
       </p>
     );
   }
@@ -59,7 +59,7 @@ export default function CourseWaitlist() {
         disabled={state === "sending"}
         className="rounded-lg bg-accent px-6 py-3 font-semibold text-white transition hover:opacity-90 disabled:opacity-60"
       >
-        {state === "sending" ? "Joining…" : "Join the waitlist"}
+        {state === "sending" ? "Joining…" : "Keep me posted"}
       </button>
       {state === "error" && <p className="text-sm text-red-600 sm:basis-full">{message}</p>}
     </form>

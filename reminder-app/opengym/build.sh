@@ -56,8 +56,8 @@ cp "$WORK/NOTICE.md" "$OUT/NOTICE.md"
 cat > "$OUT/SOURCE.txt" <<EOF
 openGym, Copyright (C) 2026 Duarte Santos, GNU AGPL v3.0 or later.
 Built from $OPENGYM_REPO at commit $OPENGYM_COMMIT
-with the changes in reminder-app/opengym/opengym.patch of
-https://github.com/rohankhullar24-oss/product-with-rohan (the complete corresponding source).
+with the changes in opengym.patch, published with build.sh and host-bridge.js at
+https://productwithrohan.online/source/opengym/index.html (the complete corresponding source).
 The exercise media are not included.
 EOF
 echo "buildOpenGym: bundle written to $OUT"

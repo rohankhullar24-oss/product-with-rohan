@@ -598,6 +598,17 @@ common library:
   Android UI and the default-SMS-app plumbing. CI:
   `.github/workflows/sms-sorter-app.yml` → release `sms-sorter-app-latest`.
 
+**App downloads (since Dec 2026):** this repo is private, so phones can't fetch
+GitHub release assets. On every `master` build, the SMS Sorter, Reminders and
+Claude Limits workflows also copy the APK into `public/downloads/` (SMS Sorter
+adds `sms-sorter-version.json` for its in-app update check) and commit it as
+github-actions[bot]; the site links there. `public/product-shots.apk` works the
+same way. The Reminders workflow also refreshes `public/source/opengym/`, the
+public copy of the openGym AGPL source (patch, build script, host bridge) that
+the bundle's SOURCE.txt points to. On Vercel Hobby a private repo only deploys
+commits authored by the account owner, so a bot commit goes live with the next
+commit by Rohan.
+
 The two root-build apps keep their original directory layout; only the Gradle build files
 were lifted to the repo root so they can share `usage-core` without a source
 move (see the comment in `settings.gradle.kts`).

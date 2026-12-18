@@ -69,6 +69,23 @@ jobs:
             || true
           gh release upload reminder-app-latest Reminders.apk --clobber
 
+      # The code repo is private, so phones can't download GitHub release
+      # assets. The website serves the stable download from public/downloads/
+      # instead; only master writes it.
+      - name: Update website download for Reminders
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          mkdir -p public/downloads public/source/opengym
+          cp reminder-app/app/build/outputs/apk/debug/*.apk public/downloads/Reminders.apk
+          cp reminder-app/opengym/opengym.patch reminder-app/opengym/host-bridge.js reminder-app/opengym/build.sh reminder-app/opengym/README.md public/source/opengym/
+          if [ -n "$(git status --porcelain -- public/downloads public/source)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/downloads public/source
+            git commit -m "Update website download for Reminders"
+            for i in 1 2 3; do git pull --rebase origin master && git push && break; sleep 5; done
+          fi
+
       # -preview is the throwaway tag for branch builds, so a work-in-progress
       # APK can be installed on a phone without touching the stable download.
       - name: Publish preview APK to release

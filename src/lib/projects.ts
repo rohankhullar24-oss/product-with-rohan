@@ -48,7 +48,7 @@ export const projects: Project[] = [
     fullDescription:
       "Microsoft is retiring SMS Organizer on 17 January 2027, and nothing else on Android does the same job for Indian inboxes, where most SMS come from banks, billers and brands, not people. SMS Sorter reads the TRAI suffix on every commercial sender ID (-P promotional, -S service, -T transactional, -G government) and files messages into Personal, Transactions and Promotions tabs. Older headers without a suffix are sorted by their text. Parsers pull bill due dates (mobile, credit card, utilities) and IRCTC journeys into a Reminders tab with Upcoming and History, and bank credits and debits into a monthly Finance view of money in and out, per account. OTPs get a one-tap copy button. Starred messages are protected: deleting a conversation keeps its starred messages unless you explicitly turn on 'Delete starred messages'. It works as a full default SMS app (receive, notify, reply, compose), with promotions on a silent notification channel. Everything runs on the phone and no message leaves the device. Built in Kotlin and Jetpack Compose, with the sorting and parsing logic in a plain Kotlin module covered by unit tests built from real Indian SMS formats. The download link always serves the newest build, and the app tells you when an update is out.",
     tags: ["Side Project", "Android App", "AI-Built"],
-    href: "https://github.com/rohankhullar24-oss/product-with-rohan/releases/download/sms-sorter-app-latest/SmsSorter.apk",
+    href: "https://productwithrohan.online/downloads/SmsSorter.apk",
     external: true,
     linkLabel: "Download the app →",
     featured: true,
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     fullDescription:
       "Most reminder apps fire one notification you swipe away and forget. Reminders is built around a single idea: it doesn't stop until you tap Done. Set a birthday, anniversary, bill, or habit, choose how many times a day it should reach you (four or five times on the day itself is the point), and it rings your alarm tone on loop with a full-screen Done/Snooze screen over the lock screen. Ignore it and it comes back every 30 minutes, at your choice of interval, indefinitely. Supports one-time, daily, weekly, monthly and yearly reminders, with exact alarms that survive reboots, time changes and timezone changes. Optional email sign-in syncs your reminders across devices so they're waiting on any phone you log into, plus automatic Google backup and manual export/import so nothing is lost if you reinstall. It also pairs with a Noise ColorFit Pulse 2 Max smartwatch over Bluetooth to push notifications to your wrist, read its battery and stream live heart rate — the watch speaks no standard Bluetooth services, so that runs on its private protocol, reverse-engineered from the official app. Built in Kotlin with AlarmManager exact alarms and a Supabase backend; APK built and published automatically on every commit.",
     tags: ["Side Project", "Android App", "AI-Built"],
-    href: "https://github.com/rohankhullar24-oss/product-with-rohan/releases/download/reminder-app-latest/Reminders.apk",
+    href: "https://productwithrohan.online/downloads/Reminders.apk",
     external: true,
     linkLabel: "Download the app →",
     featured: true,
@@ -378,7 +378,7 @@ export const projects: Project[] = [
     fullDescription:
       "Anthropic publishes no API for subscription usage limits, so Claude Limits reads the same data claude.ai's own usage page does: you sign in to claude.ai inside the app once, and it replays the usage request with that session. The widget shows the 5-hour session window and the weekly cap as two bars, each with a percentage, a countdown and the reset time, and refreshes every 15 minutes in the background. At each rollover it plays the alarm ringtone on loop with a full-screen Dismiss screen over the lock screen, the same alarm stack as the Reminders app. It survives reboots and time-zone changes, keeps showing the last good reading if a refresh fails, and silently re-solves Cloudflare challenges when you switch networks. Built in Kotlin with WorkManager, exact alarms and Keystore-backed session storage; the APK is built and published automatically on every commit.",
     tags: ["Side Project", "Android App", "AI-Built"],
-    href: "https://github.com/rohankhullar24-oss/product-with-rohan/releases/download/claude-limits-app-latest/ClaudeLimits.apk",
+    href: "https://productwithrohan.online/downloads/ClaudeLimits.apk",
     external: true,
     linkLabel: "Download the app →",
     slug: "claude-limits",

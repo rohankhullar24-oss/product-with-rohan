@@ -64,6 +64,22 @@ jobs:
             || true
           gh release upload claude-limits-app-latest ClaudeLimits.apk --clobber
 
+      # The code repo is private, so phones can't download GitHub release
+      # assets. The website serves the stable download from public/downloads/
+      # instead; only master writes it.
+      - name: Update website download for Claude Limits
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          mkdir -p public/downloads
+          cp claude-limits-app/app/build/outputs/apk/debug/*.apk public/downloads/ClaudeLimits.apk
+          if [ -n "$(git status --porcelain -- public/downloads public/source)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/downloads public/source
+            git commit -m "Update website download for Claude Limits"
+            for i in 1 2 3; do git pull --rebase origin master && git push && break; sleep 5; done
+          fi
+
       # -preview is the throwaway tag for branch builds, so a work-in-progress
       # APK can be installed on a phone without touching the stable download.
       - name: Publish preview APK to release

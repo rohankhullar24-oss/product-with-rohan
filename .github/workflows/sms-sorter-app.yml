@@ -88,6 +88,24 @@ jobs:
             || true
           gh release upload sms-sorter-app-latest SmsSorter.apk version.json --clobber
 
+      # The code repo is private, so phones can't download GitHub release
+      # assets. The website serves the stable download from public/downloads/
+      # instead; only master writes it.
+      - name: Update website download for SMS Sorter
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        run: |
+          mkdir -p ../public/downloads
+          cp app/build/outputs/apk/debug/*.apk ../public/downloads/SmsSorter.apk
+          echo "{\"versionCode\": ${{ github.run_number }}}" > ../public/downloads/sms-sorter-version.json
+          cd ..
+          if [ -n "$(git status --porcelain -- public/downloads public/source)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add public/downloads public/source
+            git commit -m "Update website download for SMS Sorter"
+            for i in 1 2 3; do git pull --rebase origin master && git push && break; sleep 5; done
+          fi
+
       - name: Publish preview APK to release
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/heads/claude/')
         env:

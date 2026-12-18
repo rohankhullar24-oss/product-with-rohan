@@ -29,7 +29,7 @@ sms-sorter-app/
 
 ## Install
 
-Download **[SmsSorter.apk](https://github.com/rohankhullar24-oss/product-with-rohan/releases/download/sms-sorter-app-latest/SmsSorter.apk)** on your phone and open it. CI builds it on every push to `master` (`.github/workflows/sms-sorter-app.yml`); the app's `versionCode` is the CI run number.
+Download **[SmsSorter.apk](https://productwithrohan.online/downloads/SmsSorter.apk)** on your phone and open it. CI builds it on every push to `master` (`.github/workflows/sms-sorter-app.yml`); the app's `versionCode` is the CI run number.
 
 ### Always the latest version
 

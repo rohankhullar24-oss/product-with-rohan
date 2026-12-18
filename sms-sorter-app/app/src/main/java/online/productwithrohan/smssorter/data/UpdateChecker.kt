@@ -6,14 +6,16 @@ import java.net.HttpURLConnection
 import java.net.URL
 
 /**
- * Checks the rolling `sms-sorter-app-latest` release for a newer build. CI publishes a
- * `version.json` next to the APK containing its versionCode (the CI run number).
+ * Checks the website's download folder for a newer build. CI copies the APK and a
+ * `sms-sorter-version.json` holding its versionCode (the CI run number) into
+ * public/downloads/ on every master build. (The code repo is private, so GitHub release
+ * assets can't be downloaded by phones.)
  * Only that small file is downloaded; nothing about the phone or its messages is sent.
  */
 object UpdateChecker {
-    private const val RELEASE = "https://github.com/rohankhullar24-oss/product-with-rohan/releases/download/sms-sorter-app-latest"
-    const val APK_URL = "$RELEASE/SmsSorter.apk"
-    private const val VERSION_URL = "$RELEASE/version.json"
+    private const val DOWNLOADS = "https://productwithrohan.online/downloads"
+    const val APK_URL = "$DOWNLOADS/SmsSorter.apk"
+    private const val VERSION_URL = "$DOWNLOADS/sms-sorter-version.json"
 
     fun installedVersion(context: Context): Long =
         context.packageManager.getPackageInfo(context.packageName, 0).longVersionCode

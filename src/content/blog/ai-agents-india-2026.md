@@ -1,6 +1,7 @@
 ---
 title: "The State of AI Agents in India (2026)"
 description: "India is moving fast on AI agents — but on two very different tracks: IT services and GCCs rebuilding around agentic AI, and a sharper debate on jobs, sovereignty, and language."
+seoDescription: "India is moving fast on AI agents on two tracks: IT services and GCCs rebuilding around agentic AI, and a sharper debate on jobs, sovereignty and language."
 date: "2026-06-17"
 ---
 

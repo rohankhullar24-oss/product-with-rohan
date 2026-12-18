@@ -1,6 +1,8 @@
 ---
 title: "How to Answer Guesstimate Questions in a PM Interview (Without Freezing Up)"
+seoTitle: "How to Answer Guesstimate Questions in PM Interviews"
 description: "A practical framework for market-sizing and estimation questions: how to structure the answer, which assumptions to state out loud, and how to sanity-check a number before you say it."
+seoDescription: "A practical framework for PM interview guesstimates: how to structure the answer, which assumptions to say out loud, and how to sanity-check the number."
 date: "2026-08-04"
 ---
 

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { getAllPosts, getPostBySlug } from "@/lib/posts";
+import { getAllPosts, getPostBySlug, postSeo } from "@/lib/posts";
 import { ReadNext, articleMarkdownExtras, readingMinutes, socialImages } from "@/components/ArticleExtras";
 
 // Unknown slugs 404 instead of throwing a 500 from readFileSync.
@@ -30,10 +30,12 @@ export async function generateMetadata({
   const post = loadPost(slug);
   const url = `https://productwithrohan.online/articles/${slug}`;
 
+  const seo = postSeo(post);
+
   return socialImages(post, {
-    title: `${post.title} | Rohan Khullar`,
-    description: post.description,
-    keywords: ["articles", "product management", "AI", "technology"],
+    title: { absolute: seo.title },
+    description: seo.description,
+    keywords: ["product management", "product manager", "AI for product managers", "PM career"],
     authors: [{ name: "Rohan Khullar" }],
     // Same post as /blogs/[slug]; point search engines at one URL.
     alternates: { canonical: `/blogs/${slug}` },
@@ -41,12 +43,12 @@ export async function generateMetadata({
       type: "article",
       url: url,
       title: post.title,
-      description: post.description,
+      description: seo.description,
       siteName: "Product with Rohan",
     },
     twitter: {
       title: post.title,
-      description: post.description,
+      description: seo.description,
     },
   });
 }

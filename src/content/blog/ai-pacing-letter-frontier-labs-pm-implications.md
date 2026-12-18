@@ -1,6 +1,8 @@
 ---
 title: "1,178 AI Workers Just Asked for the Off Switch. Here's Why That Should Change How You Build."
+seoTitle: "The AI Workers' Pacing Letter: What It Means for PMs"
 description: "The 'Pacing the Frontier' letter, signed by staff at OpenAI, Anthropic, Google DeepMind, and Meta, isn't asking to stop AI today — it's asking to build the machinery to stop it later. For PMs building on frontier models, that machinery is a roadmap risk hiding in plain sight."
+seoDescription: "Staff at frontier AI labs signed a letter asking for a way to stop AI later. For PMs building on frontier models, that is a roadmap risk."
 date: "2026-07-30"
 ---
 

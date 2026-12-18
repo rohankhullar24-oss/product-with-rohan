@@ -1,6 +1,8 @@
 ---
 title: "How to Run a Product Postmortem That Actually Changes What You Ship Next"
+seoTitle: "How to Run a Product Postmortem That Changes What Ships"
 description: "Most postmortems produce a document nobody rereads and an action item nobody owns. A practical structure for running one that changes the next roadmap, not just the last one."
+seoDescription: "Most postmortems produce a document nobody rereads. A practical structure for a product postmortem that changes the next roadmap, not just the last one."
 date: "2026-08-26"
 ---
 

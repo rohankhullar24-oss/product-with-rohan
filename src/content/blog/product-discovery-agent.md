@@ -1,5 +1,6 @@
 ---
 title: "The Product Discovery Agent: What Happens When AI Does the Thing We Used to Do Manually"
+seoTitle: "The Product Discovery Agent: AI for Product Discovery"
 description: "How AI agents are changing product discovery — from manual signal-hunting to continuous pattern recognition, and what that means for PMs."
 date: "2026-06-28"
 ---

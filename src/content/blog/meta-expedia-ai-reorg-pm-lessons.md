@@ -1,5 +1,6 @@
 ---
 title: "Meta Tried to Shrink Teams 60% and Build AI Pods. It Failed. Here's What Expedia Is Doing Differently."
+seoTitle: "Meta vs Expedia AI Reorgs: Lessons for Product Teams"
 description: "Meta scrapped its plan to replace teams with small AI-assisted pods after the productivity gains didn't show up. Expedia just started a version of the same bet. A framework for judging which one you're standing inside."
 date: "2026-08-30"
 ---

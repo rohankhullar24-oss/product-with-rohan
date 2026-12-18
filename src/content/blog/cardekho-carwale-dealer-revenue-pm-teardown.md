@@ -1,6 +1,8 @@
 ---
 title: "The Dealer Is Not the Main Customer: How CarDekho and CarWale Really Make Money"
+seoTitle: "How CarDekho and CarWale Make Money: A PM Teardown"
 description: "A PM teardown of how India's two biggest car research sites earn from dealers and carmakers: leads, subscriptions, ads, auctions and loans, and the five metrics I'd track."
+seoDescription: "How India's two biggest car research sites earn from dealers and carmakers: leads, subscriptions, ads, auctions and loans, plus five metrics to track."
 date: "2026-12-18"
 image: "https://productwithrohan.online/blog/cardekho-carwale-dealer-revenue-pm-teardown/cover.png"
 ---

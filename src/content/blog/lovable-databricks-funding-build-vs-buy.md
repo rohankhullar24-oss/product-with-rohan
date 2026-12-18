@@ -1,6 +1,8 @@
 ---
 title: "Two Funding Rounds, One Week Apart, Tell You Where the Build Layer Is Headed"
+seoTitle: "Lovable and Databricks Funding: Build vs Buy for PMs"
 description: "Databricks raised $5 billion and Lovable raised $400 million in the same week, at valuations that treat AI tooling as core infrastructure rather than a nice-to-have. Here's what that capital signal means for how PMs should think about build versus buy in 2026."
+seoDescription: "Databricks raised $5B and Lovable $400M in the same week. What that signal means for how PMs should think about build versus buy in 2026."
 date: "2026-08-15"
 ---
 

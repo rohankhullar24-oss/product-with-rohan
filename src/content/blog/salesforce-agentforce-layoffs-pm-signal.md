@@ -1,5 +1,6 @@
 ---
 title: "Salesforce Cut Nearly 1,000 Roles Building the AI That's Cutting Roles Like Theirs — What the Trade Actually Says About PM Jobs"
+seoTitle: "Salesforce Agentforce Layoffs: What They Mean for PM Jobs"
 description: "Salesforce laid off close to 1,000 people including product managers while Agentforce grew ARR 169% and closed 29,000 deals. That's not a contradiction — it's the clearest data point yet on which PM work AI agents actually replace, and which they don't."
 date: "2026-07-29"
 ---

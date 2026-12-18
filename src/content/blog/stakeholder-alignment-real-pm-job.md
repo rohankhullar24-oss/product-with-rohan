@@ -1,6 +1,8 @@
 ---
 title: "The Alignment Tax: Why Stakeholder Conflict Is the Real Job of Product Management"
+seoTitle: "Stakeholder Alignment Is the Real Job of a PM"
 description: "Roadmap fights aren't usually about data — they're about whose priorities win. A practical look at why stakeholder conflict is structural, not personal, and the playbook top PMs use to turn alignment into leverage."
+seoDescription: "Roadmap fights are rarely about data. Why stakeholder conflict is structural, not personal, and the playbook top PMs use to turn alignment into leverage."
 date: "2026-07-14"
 ---
 

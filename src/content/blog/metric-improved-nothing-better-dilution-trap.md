@@ -1,5 +1,6 @@
 ---
 title: "Your Metric Improved and Nothing Got Better: The Product Dilution Trap"
+seoTitle: "Metric Up, Nothing Better: The Product Dilution Trap"
 description: "A conversion rate, an activation number, or a retention curve can improve in aggregate while the underlying product gets no better for anyone. Here's how to catch the dilution effect before it goes in the board deck."
 date: "2026-09-19"
 ---

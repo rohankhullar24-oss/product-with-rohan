@@ -1,5 +1,6 @@
 ---
 title: "A New AI Model Ships Every Week. Here's How a PM Decides Which One Your Product Should Use."
+seoTitle: "How a PM Picks an AI Model With an Eval Test Set"
 description: "Recursive's Flint and Canva's Craft landed within a day of each other this week. Neither tells you which model to pick. A short eval you write yourself does."
 date: "2026-10-25"
 ---

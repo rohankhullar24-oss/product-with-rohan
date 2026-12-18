@@ -1,6 +1,8 @@
 ---
 title: "Your Dashboard Isn't Lying. It's Just Late. Here's Why That's the More Dangerous Problem."
+seoTitle: "Dashboard Lag: Why Late Data Misleads Product Teams"
 description: "Most 'real-time' dashboards are really showing you last week's reality dressed up as today's. A practical framework for finding and fixing the visibility lag hiding in your product's data."
+seoDescription: "Most real-time dashboards show last week's reality. A practical framework for finding and fixing the visibility lag in your product's data."
 date: "2026-10-24"
 ---
 

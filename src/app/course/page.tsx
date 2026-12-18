@@ -17,6 +17,33 @@ export default async function CourseLanding({ searchParams }: Props) {
   const { link } = await searchParams;
   return (
     <main className="flex-1 bg-white px-6 py-16 dark:bg-slate-950 sm:py-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Course",
+            name: COURSE.name,
+            description: COURSE.tagline,
+            url: "https://productwithrohan.online/course",
+            inLanguage: ["en", "hi"],
+            provider: { "@type": "Person", name: "Rohan Khullar", url: "https://productwithrohan.online" },
+            offers: {
+              "@type": "Offer",
+              category: "Paid",
+              price: COURSE.foundingPriceInr,
+              priceCurrency: "INR",
+              url: "https://productwithrohan.online/course",
+              availability: "https://schema.org/InStock",
+            },
+            hasCourseInstance: {
+              "@type": "CourseInstance",
+              courseMode: "Online",
+              inLanguage: ["en", "hi"],
+            },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="mx-auto max-w-4xl">
         <Link href="/" className="text-sm text-accent hover:underline">
           ← Back to home

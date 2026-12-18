@@ -9,9 +9,9 @@ import type { RazorpayFailureResponse, RazorpayPaymentResponse } from "@/types/r
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type Props = { price: number; fullPrice: number; courseName: string; next?: string };
+type Props = { price: number; fullPrice: number; courseName: string; next?: string; founding?: boolean };
 
-export default function CourseBuy({ price, fullPrice, courseName, next = "/course/week/2" }: Props) {
+export default function CourseBuy({ price, fullPrice, courseName, next = "/course/week/2", founding = false }: Props) {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -96,10 +96,13 @@ export default function CourseBuy({ price, fullPrice, courseName, next = "/cours
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
       <p className="text-3xl font-semibold text-navy dark:text-white">
         {inr(price)}{" "}
-        <span className="text-base font-normal text-slate line-through dark:text-slate-500">{inr(fullPrice)}</span>
+        {founding && price < fullPrice && (
+          <span className="text-base font-normal text-slate line-through dark:text-slate-500">{inr(fullPrice)}</span>
+        )}
       </p>
       <p className="mt-1 text-sm text-slate dark:text-slate-400">
-        Founding price, one-time payment. All six weeks, English and हिंदी. Card and UPI.
+        {founding ? "Founding price until January 15, then " + inr(fullPrice) + ". " : ""}One-time payment. All six
+        weeks, English and हिंदी, plus the bonuses. Card and UPI.
       </p>
       <form onSubmit={buy} className="mt-4 flex flex-col gap-3 sm:flex-row">
         <input

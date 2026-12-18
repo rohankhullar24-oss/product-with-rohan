@@ -5,6 +5,8 @@ import { COURSE, STARTERS, getWeek, isOpen, opensLabel, type WeekOutline } from 
 import { courseAccess } from "@/lib/course/access";
 import { loadWeek } from "@/lib/course/paid";
 import CaseScenario from "@/components/course/CaseScenario";
+import CopyBlock from "@/components/course/CopyBlock";
+import { BuildFeedback, TestimonialForm } from "@/components/course/CourseFeedback";
 import CourseBuy from "@/components/course/CourseBuy";
 import CourseWaitlist from "@/components/course/CourseWaitlist";
 import WeekTool from "@/components/course/tools";
@@ -47,7 +49,7 @@ export default async function WeekPage({ params, searchParams }: Props) {
   const outline = getWeek(Number(id));
   if (!outline) notFound();
   const open = isOpen(outline);
-  const buyer = outline.status === "free" ? null : await courseAccess();
+  const buyer = await courseAccess();
   const unlocked = outline.status === "free" || (open && !!buyer);
   if (!unlocked) return <LockedWeek week={outline} open={open} buyer={!!buyer} />;
 
@@ -156,6 +158,48 @@ export default async function WeekPage({ params, searchParams }: Props) {
           )}
         </section>
 
+        {week.templates && week.templates.length > 0 && (
+          <section className="mt-14">
+            <h2 className="text-lg font-semibold text-navy dark:text-white">Templates to copy</h2>
+            <p className="mt-1 text-sm text-slate dark:text-slate-400">
+              Copy these into your notes.md and fill them in for your own feature.
+            </p>
+            <div className="mt-4 space-y-4">
+              {week.templates.map((t) => (
+                <CopyBlock key={t.title} title={t.title} body={t.body} />
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Get feedback on your build</h2>
+          {buyer ? (
+            <>
+              <p className="mt-1 mb-4 text-sm text-slate dark:text-slate-400">
+                Send me this week&apos;s build. I&apos;ll reply by email with what works and what to fix next.
+              </p>
+              <BuildFeedback week={week.number} />
+            </>
+          ) : (
+            <p className="mt-1 text-sm text-slate dark:text-slate-400">
+              With the full course, you can send each week&apos;s build to me and get written feedback by email.{" "}
+              <Link href="/course#buy" className="text-accent hover:underline">
+                See the full course
+              </Link>
+              .
+            </p>
+          )}
+        </section>
+
+        <section className="mt-10">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">How was week {week.number}?</h2>
+          <p className="mt-1 mb-4 text-sm text-slate dark:text-slate-400">
+            Tell me what helped and what didn&apos;t. I read every note.
+          </p>
+          <TestimonialForm week={week.number} />
+        </section>
+
         {next ? (
           <Link
             href={`/course/week/${next.number}`}
@@ -171,7 +215,11 @@ export default async function WeekPage({ params, searchParams }: Props) {
           <section className="mt-14 rounded-xl border border-accent/40 bg-accent-light/40 p-6 dark:bg-slate-900">
             <h2 className="text-lg font-semibold text-navy dark:text-white">You&apos;ve reached the end</h2>
             <p className="mt-2 text-sm text-slate dark:text-slate-400">
-              Publish your portfolio case and share it. Join the list to hear about new lessons.
+              Publish your portfolio case and share it, then{" "}
+              <Link href="/course/certificate" className="text-accent hover:underline">
+                get your certificate of completion
+              </Link>
+              . Join the list to hear about new lessons.
             </p>
             <div className="mt-4">
               <CourseWaitlist />

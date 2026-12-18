@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Script from "next/script";
 import { useState } from "react";
 import { track } from "@vercel/analytics";
@@ -120,6 +121,17 @@ export default function CourseBuy({ price, fullPrice, courseName, next = "/cours
       </form>
       <p className="mt-2 text-xs text-slate dark:text-slate-500">
         Your access link goes to this email, so you can open the course on any device.
+      </p>
+      <p className="mt-2 text-xs text-slate dark:text-slate-500">
+        All sales are final: no refunds once you&apos;ve paid, so try{" "}
+        <Link href="/course/week/1" className="text-accent hover:underline">
+          week 1 free
+        </Link>{" "}
+        first. See the{" "}
+        <Link href="/refund-policy" className="text-accent hover:underline">
+          refund policy
+        </Link>
+        .
       </p>
       {error && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
 

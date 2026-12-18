@@ -4,7 +4,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   alternates: { canonical: "/refund-policy" },
   title: "Refund & Cancellation Policy | Rohan Khullar",
-  description: "Refund and cancellation policy for The Product Manager Handbook.",
+  description: "Refund and cancellation policy for The Product Manager Handbook and the AI for PMs course.",
   robots: { index: true, follow: true },
 };
 
@@ -20,7 +20,8 @@ export default function RefundPolicyPage() {
           Refund &amp; Cancellation Policy
         </h1>
         <p className="mt-2 text-sm text-slate-400 dark:text-slate-500">
-          Effective July 8, 2026 — applies to purchases of The Product Manager Handbook
+          Effective July 8, 2026 for The Product Manager Handbook, and December 19, 2026 for the course
+          From PRD to Prototype: AI for Product Managers
         </p>
 
         <div className="mt-10 space-y-8 text-sm leading-relaxed text-slate dark:text-slate-400">
@@ -38,6 +39,22 @@ export default function RefundPolicyPage() {
           </section>
 
           <section>
+            <h2 className="text-lg font-semibold text-navy dark:text-white">
+              The AI for PMs course — no refunds
+            </h2>
+            <p className="mt-2">
+              The course is a digital product. Access to every week that has opened starts as soon as your payment
+              is confirmed, and later weeks open for you as they come out. Because of that, course purchases are
+              final and non-refundable, including for change of mind, not finishing the course, or not having read
+              this policy before buying.
+            </p>
+            <p className="mt-2">
+              Week 1 is free and open to everyone, so you can try the format, the tutorials and the build before
+              you pay. The price is shown before checkout.
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-lg font-semibold text-navy dark:text-white">Fixed pricing</h2>
             <p className="mt-2">
               The handbook is sold at a fixed price of ₹499, clearly shown before checkout. Refund
@@ -51,13 +68,13 @@ export default function RefundPolicyPage() {
               The one exception: genuine payment or delivery failures
             </h2>
             <p className="mt-2">
-              If your payment was successfully charged but you did not receive a working download
-              due to a technical error on my end, or you were charged more than once for the same
-              order, contact me within 7 days at{" "}
+              If your payment was successfully charged but you did not receive a working download or
+              course access due to a technical error on my end, or you were charged more than once for
+              the same order, contact me within 7 days at{" "}
               <a href="mailto:rohankhullar24@gmail.com" className="text-accent hover:underline">
                 rohankhullar24@gmail.com
               </a>{" "}
-              with your payment ID. I&apos;ll review it and either re-send the file or issue a
+              with your payment ID. I&apos;ll review it and either fix your access, re-send the file, or issue a
               refund via Razorpay, at my discretion.
             </p>
           </section>

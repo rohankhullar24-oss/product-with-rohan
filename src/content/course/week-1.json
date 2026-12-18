@@ -182,6 +182,10 @@
       "body": "One line is enough: who it's for and what job it does. You'll use it in week 6 to write your own AI PRD. If nothing comes to mind, use the shoe store bot from this course."
      }
     ],
+    "example": {
+     "title": "A feature idea, written in one line",
+     "body": "Weak: 'Use AI for customer support.' Strong: 'For Stride & Co.'s support team, a chatbot that answers delivery, returns and size questions on the website, and hands anything about a specific order to a person.' The strong version names who it's for, the job it does, and where it stops. That last part is what most first ideas leave out."
+    },
     "realWorld": {
      "title": "In the real world",
      "body": "Companies hiring AI PMs ask for proof you've shipped something with AI, not just read about it. In my article on building proof, the advice is the same as this course's shape: a boring problem that is yours, a one-page spec, a small test set, five real users, and a one-page write-up.",
@@ -1172,6 +1176,10 @@
       "body": "Take the quiz below and work through this week's case. Keep your prompt and your worst answer; you'll improve both in week 2."
      }
     ],
+    "example": {
+     "title": "One fix, before and after",
+     "body": "Before: asked 'Can I return shoes I've worn outside?', the bot said 'Yes, you can return any shoes within 15 days.' That's wrong: the policy only covers unworn shoes. The one-line fix added to the prompt: 'Returns: unworn shoes only, within 15 days, in the original box. If the customer says they've worn them, say they can't be returned and offer a person for a warranty check.' After: the bot declined politely and offered a person. All 10 questions were re-run, and the pass count went from 6 to 8."
+    },
     "realWorld": {
      "title": "In the real world",
      "body": "Language models are known to stumble on tasks like counting letters in a word or comparing 9.11 and 9.9, because they see tokens, not characters or numbers. In real products, teams hand arithmetic, dates and totals to ordinary code and let the model handle the language.",
@@ -1315,5 +1323,15 @@
   "Rewrite SYSTEM_PROMPT: the bot's job, store facts, what it must never do, and when to hand off.",
   "Test the 10 questions on this page. Three should be refused or handed to a person.",
   "Fix your worst answer by changing one line, then re-run all 10."
+ ],
+ "templates": [
+  {
+   "title": "System prompt starter",
+   "body": "You are the support assistant for [company], helping [who] with [job].\n\nYou can help with:\n- [topic 1]\n- [topic 2]\n\nFacts you can use:\n- [fact, with its number or date]\n\nNever:\n- Make up prices, dates or policies that aren't in these facts.\n- Give medical, legal or financial advice.\n\nHand off to a person when:\n- The question is about a specific order or account.\n- The customer is upset or asks for a person.\nSay: \"I'll connect you to someone from our team.\"\n\nKeep answers under 80 words, in plain English or Hindi, matching the customer."
+  },
+  {
+   "title": "Test log for notes.md",
+   "body": "## Week 1 test run, [date]\nPrompt version: v1\n\n| # | Question | Answer (short) | Pass/Fail | Why |\n|---|----------|----------------|-----------|-----|\n| 1 |          |                |           |     |\n\nPass count: _ / 10\nWorst answer: #_\nOne-line fix: \nPass count after fix: _ / 10"
+  }
  ]
 }

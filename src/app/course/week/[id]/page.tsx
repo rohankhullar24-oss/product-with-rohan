@@ -1,7 +1,16 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { COURSE, STARTERS, getWeek, isOpen, opensLabel, type WeekOutline } from "@/lib/course/content";
+import {
+  COURSE,
+  STARTERS,
+  currentPriceInr,
+  getWeek,
+  isFoundingPrice,
+  isOpen,
+  opensLabel,
+  type WeekOutline,
+} from "@/lib/course/content";
 import { courseAccess } from "@/lib/course/access";
 import { loadWeek } from "@/lib/course/paid";
 import CaseScenario from "@/components/course/CaseScenario";
@@ -71,7 +80,18 @@ export default async function WeekPage({ params, searchParams }: Props) {
         {welcome && (
           <p className="mt-4 rounded-lg border border-accent/40 bg-accent-light/40 p-4 text-sm text-navy dark:bg-slate-900 dark:text-white">
             You&apos;re in. Thanks for buying the course. Your sign-in link is in your email, so you can open it on
-            any device. New weeks open here as they come out.
+            any device. New weeks open here as they come out. Your bonuses are on the{" "}
+            <Link href="/course/bonuses" className="text-accent hover:underline">
+              bonuses page
+            </Link>
+            .
+          </p>
+        )}
+        {buyer && !welcome && (
+          <p className="mt-3 text-sm">
+            <Link href="/course/bonuses" className="text-accent hover:underline">
+              Your bonuses: the Handbook, the Prompt Pack, the PRD and Eval Kit, and your capstone review →
+            </Link>
           </p>
         )}
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white">{week.title}</h1>
@@ -268,8 +288,9 @@ function LockedWeek({ week, open, buyer }: { week: WeekOutline; open: boolean; b
                   : `This week opens ${opensLabel(week)}. Buy now and every week opens for you as it comes out.`}
               </p>
               <CourseBuy
-                price={COURSE.foundingPriceInr}
+                price={currentPriceInr()}
                 fullPrice={COURSE.priceInr}
+                founding={isFoundingPrice()}
                 courseName={COURSE.name}
                 next={`/course/week/${week.number}`}
               />

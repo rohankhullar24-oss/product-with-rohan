@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import EnquiryLossCalculator from "@/components/EnquiryLossCalculator";
 
 const pageTitle = "AI & WhatsApp Automation Services, Gurugram | Rohan Khullar";
 const pageDescription =
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
 };
 
 const enquiryHref =
-  "mailto:rohankhullar24@gmail.com?subject=" + encodeURIComponent("AI automation enquiry");
+  "mailto:rohankhullar24@gmail.com?subject=" + encodeURIComponent("Free Missed-Enquiry Check");
 
 const whatsappHref =
   "https://wa.me/918982305748?text=" +
@@ -84,6 +85,7 @@ const packages = [
   {
     name: "Lead Catcher",
     price: "₹29,999",
+    founding: "₹17,999",
     time: "Live in 7 to 10 days",
     bestFor: "Your first automation, for one lead source.",
     items: [
@@ -97,6 +99,7 @@ const packages = [
   {
     name: "AI Front Desk",
     price: "₹74,999",
+    founding: "₹44,999",
     time: "Live in 3 weeks",
     bestFor: "Businesses with daily enquiries and bookings.",
     featured: true,
@@ -108,11 +111,13 @@ const packages = [
       "A Google review request after each visit",
       "A weekly report on leads, replies and bookings",
       "30 days of fixes after launch",
+      "First month of the Care plan free (₹7,999)",
     ],
   },
   {
     name: "Business Autopilot",
     price: "₹1,49,999",
+    founding: "₹89,999",
     time: "Live in 5 weeks",
     bestFor: "Owners who want leads, bookings and reporting handled.",
     items: [
@@ -203,12 +208,12 @@ const carePlans = [
 
 const steps = [
   {
-    title: "A 20-minute call",
-    body: "You show me where enquiries come from and where they get stuck. I suggest the smallest setup that fixes it.",
+    title: "A free Missed-Enquiry Check",
+    body: "On a 20-minute call we look at your last 30 days of WhatsApp chats together and count the enquiries that waited more than an hour or got no reply. Then I suggest the smallest setup that fixes it.",
   },
   {
     title: "A fixed quote",
-    body: "You get one price and one scope in writing. You pay 50% to start and 50% when it goes live.",
+    body: "You get one price, one scope and one go-live date in writing. You pay 50% to start and the other 50% only after you've seen it work.",
   },
   {
     title: "Build and test",
@@ -343,19 +348,19 @@ export default function ServicesPage() {
           AI and WhatsApp automation services · Gurugram and Delhi NCR
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
-          Answer, follow up and book every enquiry, automatically
+          Never miss an enquiry again
         </h1>
         <p className="mt-3 max-w-2xl text-slate dark:text-slate-400">
-          Most customers book with whoever replies first. I set up AI assistants on your WhatsApp
-          that reply in seconds, answer common questions, follow up with leads who go quiet and
-          book the slot into your calendar. Fixed prices, built on your own accounts.
+          Your AI front desk on WhatsApp answers every enquiry in under a minute, books visits
+          into your calendar and follows up, day and night. Live in 3 weeks. Fixed price. You own
+          it.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
             href={enquiryHref}
             className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
-            Book a free 20-minute call
+            Book a free Missed-Enquiry Check
           </a>
           <a
             href={whatsappHref}
@@ -372,6 +377,82 @@ export default function ServicesPage() {
             See packages
           </a>
         </div>
+
+        <section id="offer" className="mt-16 scroll-mt-24 rounded-xl border border-accent bg-white p-6 dark:bg-slate-900 sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-wide text-accent">The main offer</p>
+          <h2 className="mt-1 text-2xl font-semibold text-navy dark:text-white">AI Front Desk</h2>
+          <p className="mt-2 text-navy dark:text-white">
+            <span className="text-2xl font-semibold">₹44,999</span>{" "}
+            <span className="text-slate line-through dark:text-slate-500">₹74,999</span>{" "}
+            <span className="text-sm text-slate dark:text-slate-400">
+              founding price for the first 3 businesses · live in 3 weeks
+            </span>
+          </p>
+          <div className="mt-6 grid gap-8 md:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-navy dark:text-white">
+                Everything you get
+              </h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
+                <li>An AI assistant that knows your prices, timings and FAQs, and hands over to your staff when it&apos;s unsure</li>
+                <li>Up to 3 enquiry sources in one place</li>
+                <li>Bookings straight into your Google Calendar, with reminders</li>
+                <li>A Google review request after every visit</li>
+                <li>A weekly report of every enquiry</li>
+                <li>30 days of free fixes</li>
+                <li>You own it: your accounts, your logins and a written handover</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="text-sm font-semibold uppercase tracking-wide text-navy dark:text-white">Bonuses</h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
+                <li>A free Missed-Enquiry Check on our first call</li>
+                <li>30 ready replies written for your business, for you to approve</li>
+                <li>A Google review QR poster for your counter</li>
+                <li>A staff training video on taking over a chat</li>
+                <li>First month of the Care plan free (₹7,999)</li>
+              </ul>
+              <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-navy dark:text-white">
+                My promise
+              </h3>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
+                <li>You pay half to start, and the second half only after you&apos;ve watched it answer enquiries on your own number.</li>
+                <li>
+                  If it isn&apos;t live by the date in your quote because of a delay on my side, your next month of
+                  Care is free. Delays from late information or Meta&apos;s approval don&apos;t count.
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p className="mt-6 text-sm text-slate dark:text-slate-400">
+            <b className="text-navy dark:text-white">Why only 3:</b> the founding price is for my first 3
+            clients, and I take on only 2 new builds a month.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href={enquiryHref}
+              className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              Book a free Missed-Enquiry Check
+            </a>
+            <a
+              href="#quick-start"
+              className="rounded-lg border border-slate-200 dark:border-slate-700 px-5 py-3 text-sm font-semibold text-navy dark:text-white transition-colors hover:border-accent"
+            >
+              Just starting? See the ₹14,999 Lead Reply Bot
+            </a>
+          </div>
+          <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
+            The Lead Reply Bot&apos;s full price counts toward AI Front Desk if you move up within 60 days.
+          </p>
+        </section>
+
+        <section className="mt-10">
+          <EnquiryLossCalculator />
+          <p className="mt-2 text-xs text-slate-400 dark:text-slate-500">
+            If the yearly number is bigger than the one-time price, the setup pays for itself.
+          </p>
+        </section>
 
         <section className="mt-16">
           <h2 className="text-lg font-semibold text-navy dark:text-white">
@@ -405,7 +486,8 @@ export default function ServicesPage() {
             AI automation packages and pricing
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-400">
-            One-time, fixed prices in INR. You pay 50% to start and 50% when it goes live.
+            One-time, fixed prices in INR. You pay 50% to start and 50% only after you&apos;ve seen it
+            work on your own number.
           </p>
           <div className="mt-6 grid gap-6 lg:grid-cols-3">
             {packages.map((p) => (
@@ -424,6 +506,9 @@ export default function ServicesPage() {
                 )}
                 <h3 className="mt-1 text-lg font-semibold text-navy dark:text-white">{p.name}</h3>
                 <p className="mt-2 text-2xl font-semibold text-navy dark:text-white">{p.price}</p>
+                <p className="text-xs text-accent">
+                  Founding price {p.founding} for the first 3 clients
+                </p>
                 <p className="text-xs text-slate-400 dark:text-slate-500">{p.time}</p>
                 <p className="mt-3 text-sm text-slate dark:text-slate-400">{p.bestFor}</p>
                 <ul className="mt-4 list-disc space-y-2 pl-5 text-sm text-slate dark:text-slate-400">

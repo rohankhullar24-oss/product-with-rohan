@@ -1,0 +1,54 @@
+import { createReadStream } from "fs";
+import { stat } from "fs/promises";
+import { Readable } from "stream";
+import path from "path";
+import { NextRequest, NextResponse } from "next/server";
+import { courseAccess } from "@/lib/course/access";
+import { EVAL_SHEET_PATH, loadBonusFile } from "@/lib/course/bonus";
+
+// Buyer-only downloads for the course bonuses.
+const HANDBOOK = {
+  "handbook-pdf": { filename: "The-Product-Manager-Handbook.pdf", type: "application/pdf" },
+  "handbook-pdf-small": { filename: "The-Product-Manager-Handbook-compressed.pdf", type: "application/pdf" },
+  "handbook-docx": {
+    filename: "The-Product-Manager-Handbook.docx",
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  },
+} as const;
+
+export async function GET(request: NextRequest) {
+  const buyer = await courseAccess();
+  if (!buyer) {
+    return NextResponse.json({ error: "Sign in to the course to download your bonuses." }, { status: 401 });
+  }
+  const file = new URL(request.url).searchParams.get("file") ?? "";
+
+  if (file === "eval-sheet") {
+    const csv = await loadBonusFile(EVAL_SHEET_PATH).catch(() => null);
+    if (!csv) return NextResponse.json({ error: "File not found." }, { status: 404 });
+    return new NextResponse(csv, {
+      headers: {
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": 'attachment; filename="AI-eval-sheet-Stride-and-Co.csv"',
+        "Cache-Control": "private, no-store",
+      },
+    });
+  }
+
+  if (file in HANDBOOK) {
+    const h = HANDBOOK[file as keyof typeof HANDBOOK];
+    const filePath = path.join(process.cwd(), "handbook-assets", h.filename);
+    const { size } = await stat(filePath);
+    const stream = Readable.toWeb(createReadStream(filePath)) as ReadableStream;
+    return new NextResponse(stream, {
+      headers: {
+        "Content-Type": h.type,
+        "Content-Disposition": `attachment; filename="${h.filename}"`,
+        "Content-Length": String(size),
+        "Cache-Control": "private, no-store",
+      },
+    });
+  }
+
+  return NextResponse.json({ error: "Unknown file." }, { status: 400 });
+}

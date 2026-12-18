@@ -1,5 +1,17 @@
 import Link from "next/link";
-import { COURSE, FREE_WEEK, WEEKS, isOpen, opensLabel } from "@/lib/course/content";
+import {
+  CAPSTONE_DEADLINE_LABEL,
+  CAPSTONE_REVIEW_LIMIT,
+  COURSE,
+  FOUNDING_ENDS_LABEL,
+  FREE_WEEK,
+  WEEKS,
+  currentPriceInr,
+  isFoundingPrice,
+  isOpen,
+  opensLabel,
+} from "@/lib/course/content";
+import { reviewSpotsLeft } from "@/lib/course/bonus";
 import LessonVideo from "@/components/course/LessonVideo";
 import CourseBuy from "@/components/course/CourseBuy";
 import CourseWaitlist from "@/components/course/CourseWaitlist";
@@ -15,6 +27,10 @@ type Props = { searchParams: Promise<{ link?: string }> };
 
 export default async function CourseLanding({ searchParams }: Props) {
   const { link } = await searchParams;
+  const price = currentPriceInr();
+  const founding = isFoundingPrice();
+  const spots = await reviewSpotsLeft();
+  const reviewsOpen = spots === null || spots > 0;
   return (
     <main className="flex-1 bg-white px-6 py-16 dark:bg-slate-950 sm:py-24">
       <script
@@ -31,7 +47,7 @@ export default async function CourseLanding({ searchParams }: Props) {
             offers: {
               "@type": "Offer",
               category: "Paid",
-              price: COURSE.foundingPriceInr,
+              price,
               priceCurrency: "INR",
               url: "https://productwithrohan.online/course",
               availability: "https://schema.org/InStock",
@@ -52,8 +68,14 @@ export default async function CourseLanding({ searchParams }: Props) {
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
           Self-paced · English and हिंदी · A new week every Friday
         </p>
-        <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">{COURSE.name}</h1>
-        <p className="mt-3 max-w-2xl text-slate dark:text-slate-400">{COURSE.tagline}</p>
+        <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
+          Your AI PM portfolio in 6 weeks
+        </h1>
+        <p className="mt-2 text-lg font-medium text-navy dark:text-slate-200">{COURSE.name}</p>
+        <p className="mt-3 max-w-2xl text-slate dark:text-slate-400">
+          Build a working AI prototype, write an AI PRD and plan the evals that prove it works. Leave with a
+          portfolio case you can show in any interview.
+        </p>
         <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-500" lang="hi">
           {COURSE.taglineHi}
         </p>
@@ -69,9 +91,13 @@ export default async function CourseLanding({ searchParams }: Props) {
             href="#buy"
             className="rounded-lg border border-slate-300 px-6 py-3 text-center font-semibold text-navy transition hover:border-accent dark:border-slate-700 dark:text-white"
           >
-            Get the full course for {inr(COURSE.foundingPriceInr)}
+            Get the full course for {inr(price)}
           </a>
         </div>
+        <p className="mt-3 text-sm text-slate dark:text-slate-400">
+          <span className="font-semibold text-navy dark:text-white">Try it free:</span> week 1 is free and complete,
+          with no card needed. Pay only if you want the rest.
+        </p>
 
         <section className="mt-14">
           <h2 className="text-lg font-semibold text-navy dark:text-white">
@@ -116,6 +142,52 @@ export default async function CourseLanding({ searchParams }: Props) {
               a certificate number, to add to LinkedIn once week 6 opens.
             </li>
           </ul>
+        </section>
+
+        <section id="bonuses" className="mt-14">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Bonuses with the full course</h2>
+          <ul className="mt-4 grid gap-3 text-sm text-slate dark:text-slate-400 sm:grid-cols-2">
+            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <span className="font-semibold text-navy dark:text-white">The Product Manager Handbook.</span> 337
+              pages in five volumes, including AI product management and company interview guides. Sold on its own
+              for {inr(499)}.
+            </li>
+            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <span className="font-semibold text-navy dark:text-white">The AI Prompt Pack for PMs.</span> 40
+              prompts for discovery, specs, metrics, launches, AI features and interviews.
+            </li>
+            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <span className="font-semibold text-navy dark:text-white">The AI PRD and Eval Kit.</span> An AI PRD
+              template, an eval plan template, a filled-in example and an eval sheet.
+            </li>
+            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+              <span className="font-semibold text-navy dark:text-white">My review of your capstone.</span> Written
+              feedback on your AI PRD and portfolio case, for the first {CAPSTONE_REVIEW_LIMIT} buyers only.
+              {spots !== null && (
+                <span className="mt-1 block font-medium text-accent">
+                  {spots > 0 ? `${spots} of ${CAPSTONE_REVIEW_LIMIT} places left.` : "All places are taken."}
+                </span>
+              )}
+            </li>
+          </ul>
+        </section>
+
+        <section className="mt-14 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-xl border border-slate-200 p-6 dark:border-slate-800">
+            <h2 className="text-lg font-semibold text-navy dark:text-white">Try before you pay</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate dark:text-slate-400">
+              Do all of week 1 free, with no card. Pay only if you want the rest. Because week 1 is free, all sales
+              are final.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 p-6 dark:border-slate-800">
+            <h2 className="text-lg font-semibold text-navy dark:text-white">Portfolio-ready promise</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate dark:text-slate-400">
+              {reviewsOpen
+                ? `Send your capstone by ${CAPSTONE_DEADLINE_LABEL}. If it isn't ready for a portfolio, fix it and I'll review it again, up to 2 more times. For the first ${CAPSTONE_REVIEW_LIMIT} buyers.`
+                : "Every week's build gets my written feedback, so you know what to fix before the capstone."}
+            </p>
+          </div>
         </section>
 
         <section className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
@@ -181,6 +253,18 @@ export default async function CourseLanding({ searchParams }: Props) {
 
         <section id="buy" className="mt-14 rounded-xl border border-accent/40 bg-accent-light/40 p-6 dark:bg-slate-900">
           <h2 className="text-lg font-semibold text-navy dark:text-white">Get the full course</h2>
+          <ul className="mt-3 space-y-1 text-sm text-slate dark:text-slate-400">
+            <li>Full course, six weeks: {inr(COURSE.priceInr)}</li>
+            <li>The Product Manager Handbook: {inr(499)}</li>
+            <li>The AI Prompt Pack for PMs</li>
+            <li>The AI PRD and Eval Kit</li>
+            {reviewsOpen && <li>My review of your capstone (first {CAPSTONE_REVIEW_LIMIT} buyers)</li>}
+            <li className="pt-1 font-semibold text-navy dark:text-white">
+              {founding
+                ? `You pay ${inr(price)}, the founding price, until ${FOUNDING_ENDS_LABEL}. Then it goes to ${inr(COURSE.priceInr)}.`
+                : `You pay ${inr(price)}.`}
+            </li>
+          </ul>
           {link === "expired" && (
             <p className="mt-2 text-sm text-red-600 dark:text-red-400">
               That sign-in link has expired. Use &quot;Already bought?&quot; below to get a new one.
@@ -192,7 +276,32 @@ export default async function CourseLanding({ searchParams }: Props) {
             real-world case, an interactive tool, templates and written feedback on your build. You get a certificate
             when you finish. Videos are being added.
           </p>
-          <CourseBuy price={COURSE.foundingPriceInr} fullPrice={COURSE.priceInr} courseName={COURSE.name} />
+          <CourseBuy price={price} fullPrice={COURSE.priceInr} founding={founding} courseName={COURSE.name} />
+        </section>
+
+        <section id="questions" className="mt-14">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Questions</h2>
+          <dl className="mt-4 space-y-4 text-sm">
+            <div>
+              <dt className="font-semibold text-navy dark:text-white">Is it video?</dt>
+              <dd className="mt-1 text-slate dark:text-slate-400">
+                It&apos;s reading-first, with step-by-step builds. Videos are being added, in English and Hindi.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-navy dark:text-white">How do I get access?</dt>
+              <dd className="mt-1 text-slate dark:text-slate-400">
+                A sign-in link comes to your email, and it works on any device. Your bonuses are on your bonuses page
+                once you&apos;re signed in.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-navy dark:text-white">Can I get a refund?</dt>
+              <dd className="mt-1 text-slate dark:text-slate-400">
+                No. Week 1 is free so you can decide before you pay.
+              </dd>
+            </div>
+          </dl>
         </section>
 
         <section id="waitlist" className="mt-10">

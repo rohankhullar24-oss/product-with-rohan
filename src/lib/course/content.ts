@@ -87,6 +87,25 @@ export const COURSE = {
   priceUsd: 79,
 };
 
+// The founding price holds to the end of January 15, 2027, India time.
+// From then on new orders are charged the full price.
+export const FOUNDING_ENDS_AT = "2027-01-16T00:00:00+05:30";
+export const FOUNDING_ENDS_LABEL = "January 15";
+
+export function isFoundingPrice(now = Date.now()): boolean {
+  return now < new Date(FOUNDING_ENDS_AT).getTime();
+}
+
+/** What a new buyer pays today. */
+export function currentPriceInr(now = Date.now()): number {
+  return isFoundingPrice(now) ? COURSE.foundingPriceInr : COURSE.priceInr;
+}
+
+// Bonus: Rohan's portfolio review of the capstone, for the first buyers only.
+export const CAPSTONE_REVIEW_LIMIT = 30;
+// Capstones for the portfolio review come in by this date (60 days after week 6 opens).
+export const CAPSTONE_DEADLINE_LABEL = "March 16, 2027";
+
 // Razorpay order note that marks a course purchase.
 export const COURSE_PRODUCT = "ai-pm-course";
 

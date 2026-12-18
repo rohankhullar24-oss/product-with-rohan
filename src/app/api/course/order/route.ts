@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { EMAIL_RE } from "@/lib/course/access";
-import { COURSE, COURSE_PRODUCT } from "@/lib/course/content";
+import { COURSE_PRODUCT, currentPriceInr } from "@/lib/course/content";
 import { isRateLimited } from "@/lib/rate-limit";
 import { getRazorpay } from "@/lib/razorpay";
 
@@ -18,7 +18,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const order = await getRazorpay().orders.create({
-      amount: COURSE.foundingPriceInr * 100,
+      amount: currentPriceInr() * 100,
       currency: "INR",
       // "crs_" keeps this receipt from unlocking the Handbook (see isOtherProductOrder).
       receipt: `crs_${randomUUID().slice(0, 30)}`,

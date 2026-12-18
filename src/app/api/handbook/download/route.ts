@@ -1,8 +1,5 @@
-import { createReadStream } from "fs";
-import { stat } from "fs/promises";
-import { Readable } from "stream";
-import path from "path";
 import { NextRequest, NextResponse } from "next/server";
+import { readHandbookFile } from "@/lib/handbook-files";
 import { isOtherProductOrder, verifyRazorpaySignature } from "@/lib/razorpay";
 
 const FILES = {
@@ -63,15 +60,19 @@ export async function GET(request: NextRequest) {
   }
 
   const file = FILES[type];
-  const filePath = path.join(process.cwd(), "handbook-assets", file.filename);
-  const { size } = await stat(filePath);
-  const stream = Readable.toWeb(createReadStream(filePath)) as ReadableStream;
+  let buffer: Buffer;
+  try {
+    buffer = await readHandbookFile(file.filename);
+  } catch (error) {
+    console.error("Handbook file read failed:", error);
+    return NextResponse.json({ error: "Couldn't load the file. Try again." }, { status: 502 });
+  }
 
-  return new NextResponse(stream, {
+  return new NextResponse(new Uint8Array(buffer), {
     headers: {
       "Content-Type": file.contentType,
       "Content-Disposition": `attachment; filename="${file.filename}"`,
-      "Content-Length": String(size),
+      "Content-Length": String(buffer.length),
     },
   });
 }

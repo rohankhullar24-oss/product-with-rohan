@@ -1,6 +1,5 @@
-import { readFile } from "fs/promises";
-import path from "path";
 import { NextRequest, NextResponse } from "next/server";
+import { readHandbookFile } from "@/lib/handbook-files";
 import { isRateLimited } from "@/lib/rate-limit";
 import { isOtherProductOrder, verifyRazorpaySignature } from "@/lib/razorpay";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
@@ -56,8 +55,7 @@ export async function POST(request: NextRequest) {
 
     const attachments = await Promise.all(
       FILES.map(async (file) => {
-        const filePath = path.join(process.cwd(), "handbook-assets", file.path);
-        const buffer = await readFile(filePath);
+        const buffer = await readHandbookFile(file.path);
         return { filename: file.filename, content: buffer };
       })
     );

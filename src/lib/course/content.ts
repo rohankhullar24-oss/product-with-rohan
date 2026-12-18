@@ -87,18 +87,14 @@ export const COURSE = {
   priceUsd: 79,
 };
 
-// The founding price holds to the end of January 15, 2027, India time.
-// From then on new orders are charged the full price.
-export const FOUNDING_ENDS_AT = "2027-01-16T00:00:00+05:30";
-export const FOUNDING_ENDS_LABEL = "January 15";
-
-export function isFoundingPrice(now = Date.now()): boolean {
-  return now < new Date(FOUNDING_ENDS_AT).getTime();
+// The founding price stays on with no end date (Rohan's choice, Dec 2026).
+export function isFoundingPrice(): boolean {
+  return true;
 }
 
 /** What a new buyer pays today. */
-export function currentPriceInr(now = Date.now()): number {
-  return isFoundingPrice(now) ? COURSE.foundingPriceInr : COURSE.priceInr;
+export function currentPriceInr(): number {
+  return COURSE.foundingPriceInr;
 }
 
 // Bonus: Rohan's portfolio review of the capstone, for the first buyers only.

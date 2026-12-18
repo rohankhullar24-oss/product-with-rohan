@@ -3,7 +3,6 @@ import {
   CAPSTONE_DEADLINE_LABEL,
   CAPSTONE_REVIEW_LIMIT,
   COURSE,
-  FOUNDING_ENDS_LABEL,
   FREE_WEEK,
   WEEKS,
   currentPriceInr,
@@ -261,7 +260,7 @@ export default async function CourseLanding({ searchParams }: Props) {
             {reviewsOpen && <li>My review of your capstone (first {CAPSTONE_REVIEW_LIMIT} buyers)</li>}
             <li className="pt-1 font-semibold text-navy dark:text-white">
               {founding
-                ? `You pay ${inr(price)}, the founding price, until ${FOUNDING_ENDS_LABEL}. Then it goes to ${inr(COURSE.priceInr)}.`
+                ? `You pay ${inr(price)}, the founding price.`
                 : `You pay ${inr(price)}.`}
             </li>
           </ul>

@@ -30,10 +30,17 @@ const PRD_KIT: NextStep = {
   blurb: "The PRD and test plan an AI feature needs before you build it, with a filled-in example.",
 };
 
+const INTERVIEW_PACK: NextStep = {
+  product: "ai-pm-interview-pack",
+  label: "The AI PM Interview Pack",
+  href: "/products/ai-pm-interview-pack",
+  blurb: "60 practice questions with what a strong answer covers, 4 worked answers and a 14-day plan.",
+};
+
 const BY_TYPE: Record<ShotType, NextStep> = {
   product_sense: HANDBOOK,
   product_critique: HANDBOOK,
-  behavioral: HANDBOOK,
+  behavioral: INTERVIEW_PACK,
   guesstimate: HANDBOOK,
   strategy_gtm: HANDBOOK,
   metrics_analytics: PROMPT_PACK,

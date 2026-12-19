@@ -33,8 +33,9 @@ export default function ShopPage() {
       href: kitPage(k),
       name: k.name,
       price: `₹${k.priceInr}`,
+      was: k.valueInr ? `₹${k.valueInr.toLocaleString("en-IN")}` : undefined,
       blurb: k.tagline,
-      tag: "Kit",
+      tag: k.valueInr ? "Bundle" : "Kit",
     })),
   ];
 

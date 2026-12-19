@@ -2,6 +2,7 @@ import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { projects } from "@/lib/projects";
 import { getTeardowns } from "@/content/teardowns";
+import { LISTED_KITS } from "@/lib/kits-catalog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://productwithrohan.online";
@@ -106,18 +107,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
-    {
-      url: `${baseUrl}/products/ai-prompt-pack`,
+    ...LISTED_KITS.map((k) => ({
+      url: `${baseUrl}/products/${k.slug}`,
       lastModified: new Date(),
-      changeFrequency: "monthly",
+      changeFrequency: "monthly" as const,
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/products/ai-prd-eval-kit`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
+    })),
     {
       url: `${baseUrl}/gift-tags`,
       lastModified: new Date(),

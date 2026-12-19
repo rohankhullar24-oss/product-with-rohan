@@ -42,8 +42,9 @@ export default function Hero() {
           className={`mt-3 max-w-xl text-base text-slate dark:text-slate-400 sm:text-lg ${fade}`}
           style={{ transitionDelay: mounted ? "200ms" : "0ms" }}
         >
-          I build monetization, growth and AI products, now at an automotive
-          marketplace and before that in fintech.
+          I lead platform, growth and automation products at scale,
+          delivering measurable business impact through improved conversion,
+          operational efficiency and AI-led automation.
         </p>
 
         <div

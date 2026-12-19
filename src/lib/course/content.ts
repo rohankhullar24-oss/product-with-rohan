@@ -115,10 +115,22 @@ const OPENS_AT: Record<number, string> = {
   6: "2027-01-15T00:00:00+05:30",
 };
 
-// Lessons with a rendered video. Add an id here once its two files are uploaded.
-const VIDEOS: Record<string, { en: string; hi: string }> = {
-  "1.2": { en: "/course/videos/lesson-1-2-en.mp4", hi: "/course/videos/lesson-1-2-hi.mp4" },
+// Lessons with a rendered video. Week 1 is free, so its videos ship in
+// public/. Paid weeks' videos live in the private Storage bucket below and
+// play through /api/course/video, which checks access first. Add a lesson id
+// to a list once its English and Hindi files are uploaded.
+export const VIDEO_BUCKET = "course-videos";
+const PUBLIC_READY = ["1.1", "1.2", "1.3", "1.4", "1.5"];
+const PRIVATE_READY: string[] = [];
+type VideoPair = { en: string; hi: string };
+const videoPair = (base: string, id: string): [string, VideoPair] => {
+  const f = `${base}/lesson-${id.replace(".", "-")}`;
+  return [id, { en: `${f}-en.mp4`, hi: `${f}-hi.mp4` }];
 };
+const VIDEOS: Record<string, VideoPair> = Object.fromEntries([
+  ...PUBLIC_READY.map((id) => videoPair("/course/videos", id)),
+  ...PRIVATE_READY.map((id) => videoPair("/api/course/video", id)),
+]);
 
 export function withVideos(raw: unknown, status: Week["status"]): Week {
   const w = raw as Omit<Week, "status">;

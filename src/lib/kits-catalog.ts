@@ -24,6 +24,8 @@ export type Kit = {
   files: KitFile[];
   /** The sales page, when it isn't /products/[slug]. */
   page?: string;
+  /** What the parts cost bought separately, for a bundle. */
+  valueInr?: number;
   /** False keeps it out of the /products/[slug] pages (it has its own page). */
   listed?: boolean;
 };
@@ -183,6 +185,7 @@ KITS.unshift({
   slug: "pm-career-bundle",
   name: "The PM Career Bundle",
   priceInr: 999,
+  valueInr: 1445,
   tagline: "The Handbook and all four PM kits in one download, for less than buying them separately.",
   description:
     "Everything you need to learn the job, do it well with AI and get hired: The Product Manager Handbook, the AI Prompt Pack, the AI PRD and Eval Kit, the AI PM Interview Pack and the PM Resume and Portfolio Kit. Bought separately they cost ₹1,445.",

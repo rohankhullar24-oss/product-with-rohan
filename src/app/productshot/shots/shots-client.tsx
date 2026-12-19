@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { SHOT_TYPE_LABELS, type ShotQuestion } from "@/types/database";
 import { ShotReveal } from "@/components/ShotReveal";
+import { nextStepFor } from "@/lib/shots/next-step";
 
 type Bookmark = {
   id: string;
@@ -140,7 +141,7 @@ export default function ShotsClient({ shots }: Props) {
             {shot.question}
           </h3>
 
-          <ShotReveal answerMarkdown={shot.answer_markdown} />
+          <ShotReveal answerMarkdown={shot.answer_markdown} next={nextStepFor(shot)} />
         </div>
       ))}
     </div>

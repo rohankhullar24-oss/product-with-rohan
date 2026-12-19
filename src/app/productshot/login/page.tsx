@@ -87,7 +87,7 @@ function LoginForm() {
           Sign in to Product Shots
         </h1>
         <p className="mt-2 text-sm text-slate">
-          One weekly article, the PM news that matters, and a daily product-sense
+          One weekly article, the PM news that matters, and a weekly product-sense
           question.
         </p>
         <p className="mt-2 text-[11px] text-slate-400 dark:text-slate-500">

@@ -4,10 +4,11 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { getArticles } from "@/lib/articles/fetch-posts";
 import type { NewsItem } from "@/types/database";
 import GuestBanner from "./guest-banner";
+import { ShotsEmailToggle } from "@/components/ShotsEmailToggle";
 
 export const metadata: Metadata = {
   title: { absolute: "PM News, Articles & Practice Shots | Product Shots" },
-  description: "Today's PM practice question, the latest product news and new articles, all in one place.",
+  description: "This week's PM practice question, the latest product news and new articles, all in one place.",
 };
 
 export const revalidate = 3600;
@@ -36,9 +37,10 @@ export default async function DashboardPage() {
             PM News, Articles &amp; Practice Shots — All in One
           </h1>
           <p className="mt-2 text-slate-600 dark:text-slate-400">
-            Daily practice questions + PM news for your growth
+            A weekly practice question + PM news for your growth
           </p>
           <GuestBanner />
+          <ShotsEmailToggle guestPrompt={false} />
         </div>
 
         {/* Quick Links */}

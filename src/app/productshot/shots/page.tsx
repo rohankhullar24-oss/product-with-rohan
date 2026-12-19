@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { createPublicClient } from "@/lib/supabase/public";
 import type { ShotQuestion } from "@/types/database";
 import ShotsClient from "./shots-client";
+import { ShotsEmailToggle } from "@/components/ShotsEmailToggle";
 
 export const metadata: Metadata = {
-  title: { absolute: "Daily PM Interview Practice Questions | Product Shots" },
-  description: "Daily product-sense practice questions (guesstimates, metrics, prioritisation, strategy and more) with full written answers.",
+  title: { absolute: "PM Interview Practice Questions | Product Shots" },
+  description: "Weekly product-sense practice questions (guesstimates, metrics, prioritisation, strategy and more) with full written answers.",
   alternates: { canonical: "/productshot/shots" },
 };
 
@@ -28,11 +29,12 @@ export default async function ShotsPage() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-slate-900 dark:text-white">
-            Daily Shots
+            Shots
           </h1>
           <p className="mt-2 text-slate-600 dark:text-slate-400">
-            Practice with all product management questions
+            A new product management question every week, with a full worked answer
           </p>
+          <ShotsEmailToggle />
         </div>
 
         {/* All Shots */}

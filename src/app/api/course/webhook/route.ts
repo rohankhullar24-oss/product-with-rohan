@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { grantAccess } from "@/lib/course/grant";
 import { capturedPayment, courseOrderEmail, verifyWebhookSignature } from "@/lib/course/webhook";
+import { paidKitOrder, recordKitPurchase } from "@/lib/kits";
 import { getRazorpay } from "@/lib/razorpay";
 
 // Razorpay calls this when a payment is captured, even if the buyer closed
@@ -9,6 +10,8 @@ import { getRazorpay } from "@/lib/razorpay";
 // Set it up in Razorpay: Account & Settings > Webhooks, URL
 // https://productwithrohan.online/api/course/webhook, events payment.captured
 // and order.paid, and put the same secret in RAZORPAY_WEBHOOK_SECRET.
+// It also delivers the small paid downloads (kits): it saves the purchase
+// and emails the buyer their download link.
 export async function POST(request: NextRequest) {
   const secret = process.env.RAZORPAY_WEBHOOK_SECRET;
   if (!secret) {
@@ -36,7 +39,12 @@ export async function POST(request: NextRequest) {
     // Read the order from Razorpay rather than trusting the event body.
     const order = await getRazorpay().orders.fetch(payment.orderId);
     const email = courseOrderEmail(order, payment.amountPaise);
-    if (!email) return NextResponse.json({ ok: true, ignored: true });
+    if (!email) {
+      const kitOrder = paidKitOrder(order, payment.amountPaise);
+      if (!kitOrder) return NextResponse.json({ ok: true, ignored: true });
+      const created = await recordKitPurchase({ ...kitOrder, ...payment });
+      return NextResponse.json({ ok: true, created });
+    }
 
     const created = await grantAccess({ email, ...payment });
     return NextResponse.json({ ok: true, created });

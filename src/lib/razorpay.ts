@@ -44,8 +44,8 @@ export function verifyRazorpaySignature(
 
 export const HANDBOOK_PRICE_INR = 499;
 
-// Receipts of other products (gift tags, passport photo, course) must not unlock the handbook.
+// Receipts of other products (gift tags, passport photo, course, kits) must not unlock the handbook.
 export async function isOtherProductOrder(orderId: string): Promise<boolean> {
   const order = await getRazorpay().orders.fetch(orderId);
-  return /^(gt|pp|crs)_/.test(order.receipt ?? "");
+  return /^(gt|pp|crs|kit)_/.test(order.receipt ?? "");
 }

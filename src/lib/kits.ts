@@ -2,7 +2,9 @@
 // small paid downloads in kits-catalog.ts. Never import from a Client Component.
 
 import crypto from "crypto";
-import { getKit, type Kit } from "@/lib/kits-catalog";
+import { readFile } from "fs/promises";
+import path from "path";
+import { getKit, type Kit, type KitFile } from "@/lib/kits-catalog";
 import { getRazorpay } from "@/lib/razorpay";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -100,9 +102,13 @@ export async function purchasesForEmail(email: string): Promise<{ kit: Kit; orde
   });
 }
 
-export async function loadKitFile(path: string): Promise<Buffer | null> {
-  const { data, error } = await createAdminClient().from("kit_files").select("data_b64").eq("path", path).maybeSingle();
-  if (error) throw new Error(`kit_files ${path}: ${error.message}`);
+export async function loadKitFile(file: KitFile): Promise<Buffer | null> {
+  if (file.onDisk) {
+    // The Handbook files ship with the site (see outputFileTracingIncludes).
+    return readFile(path.join(process.cwd(), "handbook-assets", path.basename(file.path))).catch(() => null);
+  }
+  const { data, error } = await createAdminClient().from("kit_files").select("data_b64").eq("path", file.path).maybeSingle();
+  if (error) throw new Error(`kit_files ${file.path}: ${error.message}`);
   return data?.data_b64 ? Buffer.from(data.data_b64, "base64") : null;
 }
 
@@ -142,7 +148,7 @@ async function notifyKitSale(p: KitPurchase) {
   const { error } = await getResend().emails.send({
     from: `Product With Rohan <${HANDBOOK_FROM_EMAIL}>`,
     to: OWNER,
-    subject: `Kit sale: ${p.kit.name}, ₹${p.amountPaise / 100}`,
+    subject: `Sale: ${p.kit.name}, ₹${p.amountPaise / 100}`,
     text: `New sale of ${p.kit.name}.\n\nBuyer: ${p.email}\nAmount: ₹${p.amountPaise / 100}\nPayment ID: ${p.paymentId}\nOrder ID: ${p.orderId}\n`,
   });
   if (error) throw new Error(error.message);

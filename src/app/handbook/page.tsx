@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import HandbookCheckout from "@/components/HandbookCheckout";
+import KitCheckout from "@/components/kits/KitCheckout";
+import { HANDBOOK_PRICE_INR } from "@/lib/kits-catalog";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/handbook" },
@@ -153,7 +154,7 @@ export default function HandbookPage() {
         </Link>
 
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
-          ₹499 · One-time payment
+          ₹{HANDBOOK_PRICE_INR} · One-time payment
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
           The Product Manager Handbook
@@ -164,7 +165,7 @@ export default function HandbookPage() {
           337 pages.
         </p>
 
-        <HandbookCheckout />
+        <KitCheckout slug="handbook" name="The Product Manager Handbook" priceInr={HANDBOOK_PRICE_INR} />
 
         <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
           Sold by Rohan Khullar, Gurugram, India. This handbook is AI-assisted content, curated

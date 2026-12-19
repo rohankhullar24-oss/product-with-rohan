@@ -20,6 +20,7 @@ const nextConfig: NextConfig = {
     "/api/handbook/download": ["./handbook-assets/**/*"],
     "/api/handbook/email": ["./handbook-assets/**/*"],
     "/api/course/bonus": ["./handbook-assets/**/*"],
+    "/api/kits/download": ["./handbook-assets/**/*"],
     "/api/gift-tags/download": ["./gift-tag-assets/**/*"],
   },
   headers: async () => [

@@ -1,21 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import HandbookDownloadButton from "@/components/HandbookDownloadButton";
 import KitCheckout from "@/components/kits/KitCheckout";
-import { getKit, KITS } from "@/lib/kits-catalog";
+import { getKit, kitPage, LISTED_KITS } from "@/lib/kits-catalog";
 import { checkToken, hasKitPurchase } from "@/lib/kits";
 
 type Params = Promise<{ slug: string }>;
 
 export function generateStaticParams() {
-  return KITS.map((k) => ({ slug: k.slug }));
+  return LISTED_KITS.map((k) => ({ slug: k.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const kit = getKit((await params).slug);
   if (!kit) return {};
+  if (kit.listed === false) return { title: `${kit.name} | Your download`, robots: { index: false } };
   return {
     alternates: { canonical: `/products/${kit.slug}` },
     title: `${kit.name} | Product With Rohan`,
@@ -49,7 +50,9 @@ export default async function KitPage({
       console.error("[kits] purchase check failed:", error);
     }
   }
-  const other = KITS.find((k) => k.slug !== kit.slug);
+  // Products with their own sales page only use this page to deliver files.
+  if (!paid && kit.listed === false) redirect(kitPage(kit));
+  const other = LISTED_KITS.find((k) => k.slug !== kit.slug);
 
   return (
     <main className="flex-1 bg-white px-6 py-16 dark:bg-slate-950 sm:py-24">

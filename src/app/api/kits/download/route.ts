@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
     if (!checkToken(kit.slug, orderId, token) || !(await hasKitPurchase(kit.slug, orderId))) {
       return NextResponse.json({ error: "This download link isn't valid." }, { status: 403 });
     }
-    const data = await loadKitFile(file.path);
+    const data = await loadKitFile(file);
     if (!data) return NextResponse.json({ error: "File not found." }, { status: 404 });
     return new NextResponse(new Uint8Array(data), {
       headers: {

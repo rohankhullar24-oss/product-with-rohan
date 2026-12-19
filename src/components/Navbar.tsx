@@ -5,6 +5,7 @@ import Link from "next/link";
 
 const anchorLinks = [
   { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
   { href: "#contact", label: "Contact" },
 ];

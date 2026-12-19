@@ -10,7 +10,7 @@ const HEADLINE_STATS = [
 ];
 
 const AUTOMATED_PRODUCTS = [
-  "Junior Suraksha",
+  "Kids' savings account",
   "AEPS Mini Statement",
   "Current A/c",
   "DBT",

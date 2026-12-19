@@ -97,11 +97,6 @@ export function currentPriceInr(): number {
   return COURSE.foundingPriceInr;
 }
 
-// Bonus: Rohan's portfolio review of the capstone, for the first buyers only.
-export const CAPSTONE_REVIEW_LIMIT = 30;
-// Capstones for the portfolio review come in by this date (60 days after week 6 opens).
-export const CAPSTONE_DEADLINE_LABEL = "March 16, 2027";
-
 // Razorpay order note that marks a course purchase.
 export const COURSE_PRODUCT = "ai-pm-course";
 

@@ -90,7 +90,7 @@ export default async function WeekPage({ params, searchParams }: Props) {
         {buyer && !welcome && (
           <p className="mt-3 text-sm">
             <Link href="/course/bonuses" className="text-accent hover:underline">
-              Your bonuses: the Handbook, the Prompt Pack, the PRD and Eval Kit, and your capstone review →
+              Your bonuses: the Handbook, the Prompt Pack, and the PRD and Eval Kit →
             </Link>
           </p>
         )}
@@ -197,7 +197,8 @@ export default async function WeekPage({ params, searchParams }: Props) {
           {buyer ? (
             <>
               <p className="mt-1 mb-4 text-sm text-slate dark:text-slate-400">
-                Send me this week&apos;s build. I&apos;ll reply by email with what works and what to fix next.
+                Paste this week&apos;s build to get instant automatic feedback: a score for each part of the rubric,
+                what works and what to fix next.
               </p>
               <BuildFeedback week={week.number} />
             </>

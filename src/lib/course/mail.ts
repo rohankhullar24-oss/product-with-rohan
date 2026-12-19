@@ -27,7 +27,7 @@ export async function sendWelcome(email: string, paymentId: string) {
       ``,
       `Weeks open one at a time. You get each new week as soon as it opens, at no extra cost.`,
       ``,
-      `Your bonuses (the Handbook, the AI Prompt Pack, the AI PRD and Eval Kit, and your capstone review) are here once you're signed in:`,
+      `Your bonuses (the Handbook, the AI Prompt Pack and the AI PRD and Eval Kit) are here once you're signed in:`,
       `${SITE_URL}/course/bonuses`,
       ``,
       `Payment ID: ${paymentId}`,
@@ -74,6 +74,7 @@ export async function notifyFeedback(f: {
   link?: string;
   message: string;
   consent?: boolean;
+  aiReview?: string | null;
 }) {
   const subject =
     f.kind === "build"
@@ -92,7 +93,9 @@ export async function notifyFeedback(f: {
       ? f.consent
         ? `They said it's OK to show their name and words on the site.`
         : `They did NOT agree to show it on the site. Keep it private.`
-      : `Reply to this email to send them your feedback.`,
+      : f.aiReview
+        ? `They got this automatic rubric feedback by email. No reply needed.\n\n${f.aiReview}`
+        : `The automatic feedback didn't run for this one. Reply to this email if you want to send feedback yourself.`,
   ].filter((l, i, a) => l !== `` || a[i - 1] !== ``);
   const { error } = await getResend().emails.send({
     from: FROM,
@@ -100,6 +103,18 @@ export async function notifyFeedback(f: {
     replyTo: f.email,
     subject,
     text: lines.join("\n"),
+  });
+  if (error) throw new Error(error.message);
+}
+
+/** Sends a buyer the automatic feedback on their build. */
+export async function sendBuildReview(email: string, week: number, text: string) {
+  const { error } = await getResend().emails.send({
+    from: FROM,
+    to: email,
+    replyTo: HANDBOOK_FROM_EMAIL,
+    subject: `Your week ${week} feedback: ${COURSE.short}`,
+    text: `${text}\n\nOpen the course: ${SITE_URL}/course/week/${week}\n`,
   });
   if (error) throw new Error(error.message);
 }

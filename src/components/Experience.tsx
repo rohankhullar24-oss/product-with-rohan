@@ -13,15 +13,27 @@ type Role = {
 const roles: Role[] = [
   {
     title: "Product Manager",
-    company: "Fintech Organization",
-    dates: "Jul 2022 – Present",
+    company: "Automotive marketplace",
+    dates: "Sep 2026 – Present",
     bullets: [
-      "Led product strategy, roadmap prioritization and execution for a high-scale B2B platform serving 600K+ users and ₹7 Cr monthly GMV, driving growth, platform scalability, automation and user experience improvements.",
-      "Delivered platform modernization initiatives across multiple digital touchpoints, introducing automation and self-service capabilities that improved onboarding conversion from 50% to 73%, increased lead conversion from 17% to 40%, and enhanced operational efficiency through workflow automation.",
-      "Re-engineered onboarding workflows and user journeys, increasing completion rates from 5% to 50%, reducing turnaround time from 33 minutes to 15 minutes, and significantly improving process efficiency through journey optimization.",
-      "Built and deployed AI-powered document verification and image intelligence capabilities, reducing onboarding turnaround from 3 days to 15 minutes, lowering manual effort by ~60%, and scaling verification coverage through automated workflows.",
-      "Improved user engagement and platform adoption through targeted lifecycle interventions, reducing inactive users by ~15% and enabling proactive identification and reactivation of high-value user segments.",
-      "Implemented platform controls, risk-management capabilities and automation frameworks that strengthened platform reliability, improved onboarding quality and reduced operational overhead at scale.",
+      "Own monetization for the company's car and bike research platform, which serves buyers (B2C) and carmakers, dealers and advertisers (B2B).",
+      "Drive the roadmap that turns buying intent into qualified leads for brands and dealers, improving lead capture, lead quality and the buyer experience.",
+      "Shipped behavioural leads, an upgraded lead form, an Ask AI assistant, click-to-call with IVR and a bot that helps buyers convert.",
+      "Grow advertising and earn more from existing traffic; launched ad slots across the platform.",
+      "Started on the vehicle inspection team, where I shipped the PDI (pre-delivery inspection) report and AI-powered inspection automation.",
+      "Work with design, engineering, SEO, editorial and sales from discovery to launch.",
+    ],
+  },
+  {
+    title: "Product Manager",
+    company: "Payments bank",
+    dates: "Jul 2022 – Sep 2026",
+    bullets: [
+      "Owned strategy, roadmap and execution for a B2B merchant onboarding and lifecycle platform serving 600K+ merchant and retailer partners and ₹7 Cr monthly GMV.",
+      "Built AI-powered document verification and image checks, cutting onboarding turnaround from 3 days to 15 minutes and manual effort by ~60%.",
+      "Rebuilt onboarding journeys and automation, lifting onboarding conversion from 50% to 73% and lead conversion from 17% to 40%; raised re-KYC completion from 5% to 50% under RBI KYC rules.",
+      "Launched lifecycle interventions that cut inactive partners by ~15% and helped re-activate high-value segments.",
+      "Automated commission payouts across nine products and cut the time to launch a new payout use case from 30+ days to 10.",
     ],
     awards: [
       "Highflyer Award: Recognized for driving high-impact platform transformation initiatives",
@@ -30,20 +42,20 @@ const roles: Role[] = [
   },
   {
     title: "Assistant Product Manager",
-    company: "Fintech Organization",
+    company: "Payments bank",
     dates: "Part of tenure",
     bullets: [
-      "Built and launched an end-to-end inventory and ordering platform supporting catalog management, order tracking, fulfillment workflows and third-party integrations, improving operational efficiency and user experience.",
-      "Improved self-onboarding conversion from 50% to 85% through authentication enhancements, journey optimization and error reduction initiatives.",
-      "Built a lead-management platform processing 25K+ leads per month and leveraged user research and market insights to support product launches and roadmap prioritization.",
+      "Built and launched an end-to-end device ordering platform with catalog, order tracking, fulfillment and third-party integrations, now carrying ~₹7 Cr in monthly GMV.",
+      "Improved self-onboarding conversion from 50% to 85% through authentication enhancements, journey optimization and error reduction.",
+      "Built a lead-management platform processing 25K+ leads per month, using user research and market insights to shape launches and roadmap priorities.",
     ],
   },
   {
-    title: "Performance Marketing Executive",
-    company: "Upscalio",
+    title: "Performance Marketing Executive (Internship)",
+    company: "Performance marketing agency",
     dates: "Aug 2021 – Feb 2022",
     bullets: [
-      "Ran paid-media campaigns for D2C brands (Green-Soul, Auto-Furnish) across marketplaces; built media plans and ROAS models, and benchmarked competitors to lift engagement.",
+      "Ran paid-media campaigns for D2C brands across marketplaces; built media plans and ROAS models, and benchmarked competitors to lift engagement.",
     ],
   },
 ];

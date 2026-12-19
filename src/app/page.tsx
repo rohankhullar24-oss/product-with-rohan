@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Projects from "@/components/Projects";
+import Experience from "@/components/Experience";
 import Skills from "@/components/Skills";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   title: "Rohan Khullar | Product Manager | AI & Growth Strategy",
   description:
-    "Product Manager with 4+ years in B2B platforms, payments and AI automation. 600K+ users, ₹7Cr GMV, 73% conversion. PM articles, teardowns and an AI course.",
+    "Product Manager with 4+ years in monetization, B2B platforms, payments and AI automation. 600K+ users, ₹7Cr GMV, 73% conversion. PM articles, teardowns and an AI course.",
   openGraph: {
     images: ["/og"],
     type: "website",
@@ -60,6 +61,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Projects />
+        <Experience />
         <Skills />
         <Contact />
       </main>

@@ -4,7 +4,6 @@
 // service-role key can read them. Never import this from a Client Component.
 
 import { createAdminClient } from "@/lib/supabase/admin";
-import { CAPSTONE_REVIEW_LIMIT } from "./content";
 
 export type BonusDoc = { slug: string; title: string; blurb: string; path: string };
 
@@ -37,36 +36,4 @@ export async function loadBonusFile(path: string): Promise<string | null> {
     .maybeSingle();
   if (error) throw new Error(`course_files ${path}: ${error.message}`);
   return data?.content ?? null;
-}
-
-async function countPurchases(before?: string): Promise<number> {
-  let q = createAdminClient().from("course_purchases").select("id", { count: "exact", head: true }).eq("revoked", false);
-  if (before) q = q.lte("created_at", before);
-  const { count, error } = await q;
-  if (error) throw new Error(`course_purchases count: ${error.message}`);
-  return count ?? 0;
-}
-
-/** Capstone review places still open. Shown on the course page. */
-export async function reviewSpotsLeft(): Promise<number | null> {
-  try {
-    return Math.max(0, CAPSTONE_REVIEW_LIMIT - (await countPurchases()));
-  } catch (err) {
-    console.error("[course] review spots:", err);
-    return null;
-  }
-}
-
-/** Whether this buyer is among the first buyers who get the capstone review. */
-export async function hasCapstoneReview(email: string): Promise<boolean> {
-  const { data, error } = await createAdminClient()
-    .from("course_purchases")
-    .select("created_at")
-    .ilike("email", email.replace(/[\\%_]/g, (c) => `\\${c}`))
-    .eq("revoked", false)
-    .order("created_at", { ascending: true })
-    .limit(1)
-    .maybeSingle();
-  if (error || !data) return false;
-  return (await countPurchases(data.created_at)) <= CAPSTONE_REVIEW_LIMIT;
 }

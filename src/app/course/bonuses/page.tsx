@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import { CAPSTONE_DEADLINE_LABEL, CAPSTONE_REVIEW_LIMIT, COURSE } from "@/lib/course/content";
+import { COURSE } from "@/lib/course/content";
 import { courseAccess } from "@/lib/course/access";
-import { BONUS_DOCS, hasCapstoneReview } from "@/lib/course/bonus";
+import { BONUS_DOCS } from "@/lib/course/bonus";
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +17,6 @@ const btn =
 
 export default async function BonusesPage() {
   const buyer = await courseAccess();
-  const review = buyer ? await hasCapstoneReview(buyer).catch(() => false) : false;
 
   return (
     <main className="flex-1 bg-white px-6 py-16 dark:bg-slate-950 sm:py-24">
@@ -74,23 +73,15 @@ export default async function BonusesPage() {
             ))}
 
             <section className={card}>
-              <h2 className="font-semibold text-navy dark:text-white">Your capstone portfolio review</h2>
-              {review ? (
-                <p className="mt-1 text-sm text-slate dark:text-slate-400">
-                  You&apos;re one of the first {CAPSTONE_REVIEW_LIMIT} buyers, so you get my written review of your
-                  capstone: your AI PRD and your one-page portfolio case. Send it with the feedback form on{" "}
-                  <Link href="/course/week/6" className="text-accent hover:underline">
-                    week 6
-                  </Link>{" "}
-                  by {CAPSTONE_DEADLINE_LABEL}. If it isn&apos;t ready for a portfolio yet, fix it and send it again,
-                  and I&apos;ll review it up to 2 more times.
-                </p>
-              ) : (
-                <p className="mt-1 text-sm text-slate dark:text-slate-400">
-                  The portfolio review was for the first {CAPSTONE_REVIEW_LIMIT} buyers, and those places are taken.
-                  You still get written feedback on every week&apos;s build through each week&apos;s feedback form.
-                </p>
-              )}
+              <h2 className="font-semibold text-navy dark:text-white">Feedback on your capstone</h2>
+              <p className="mt-1 text-sm text-slate dark:text-slate-400">
+                Paste your AI PRD and one-page portfolio case on{" "}
+                <Link href="/course/week/6" className="text-accent hover:underline">
+                  week 6
+                </Link>{" "}
+                to get a score for each part and what to fix, in about a minute. If it isn&apos;t portfolio-ready yet,
+                fix it and send it again. You get 3 reviews for every week.
+              </p>
             </section>
 
             <section className={card}>

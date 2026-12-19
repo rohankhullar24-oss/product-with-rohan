@@ -1,7 +1,5 @@
 import Link from "next/link";
 import {
-  CAPSTONE_DEADLINE_LABEL,
-  CAPSTONE_REVIEW_LIMIT,
   COURSE,
   FREE_WEEK,
   WEEKS,
@@ -10,7 +8,6 @@ import {
   isOpen,
   opensLabel,
 } from "@/lib/course/content";
-import { reviewSpotsLeft } from "@/lib/course/bonus";
 import LessonVideo from "@/components/course/LessonVideo";
 import CourseBuy from "@/components/course/CourseBuy";
 import CourseWaitlist from "@/components/course/CourseWaitlist";
@@ -28,8 +25,6 @@ export default async function CourseLanding({ searchParams }: Props) {
   const { link } = await searchParams;
   const price = currentPriceInr();
   const founding = isFoundingPrice();
-  const spots = await reviewSpotsLeft();
-  const reviewsOpen = spots === null || spots > 0;
   return (
     <main className="flex-1 bg-white px-6 py-16 dark:bg-slate-950 sm:py-24">
       <script
@@ -129,8 +124,8 @@ export default async function CourseLanding({ searchParams }: Props) {
           </ul>
           <ul className="mt-3 grid gap-3 text-sm text-slate dark:text-slate-400 sm:grid-cols-3">
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">Feedback on your builds.</span> Send each
-              week&apos;s build and I reply by email with what to fix next.
+              <span className="font-semibold text-navy dark:text-white">Feedback on your builds.</span> Paste each
+              week&apos;s build and get scored feedback on what to fix next, in about a minute.
             </li>
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
               <span className="font-semibold text-navy dark:text-white">Copy-ready templates.</span> Prompts, test
@@ -160,13 +155,9 @@ export default async function CourseLanding({ searchParams }: Props) {
               template, an eval plan template, a filled-in example and an eval sheet.
             </li>
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">My review of your capstone.</span> Written
-              feedback on your AI PRD and portfolio case, for the first {CAPSTONE_REVIEW_LIMIT} buyers only.
-              {spots !== null && (
-                <span className="mt-1 block font-medium text-accent">
-                  {spots > 0 ? `${spots} of ${CAPSTONE_REVIEW_LIMIT} places left.` : "All places are taken."}
-                </span>
-              )}
+              <span className="font-semibold text-navy dark:text-white">Instant feedback on every build.</span> Paste
+              each week&apos;s build, capstone included, and get a score for each part and what to fix next in about a
+              minute. It&apos;s written by AI against the course rubric.
             </li>
           </ul>
         </section>
@@ -182,9 +173,8 @@ export default async function CourseLanding({ searchParams }: Props) {
           <div className="rounded-xl border border-slate-200 p-6 dark:border-slate-800">
             <h2 className="text-lg font-semibold text-navy dark:text-white">Portfolio-ready promise</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate dark:text-slate-400">
-              {reviewsOpen
-                ? `Send your capstone by ${CAPSTONE_DEADLINE_LABEL}. If it isn't ready for a portfolio, fix it and I'll review it again, up to 2 more times. For the first ${CAPSTONE_REVIEW_LIMIT} buyers.`
-                : "Every week's build gets my written feedback, so you know what to fix before the capstone."}
+              Paste your capstone AI PRD and portfolio case after week 6 opens. If the feedback says it isn&apos;t
+              portfolio-ready yet, fix it and send it again. You get 3 reviews for every week.
             </p>
           </div>
         </section>
@@ -257,7 +247,7 @@ export default async function CourseLanding({ searchParams }: Props) {
             <li>The Product Manager Handbook: {inr(499)}</li>
             <li>The AI Prompt Pack for PMs</li>
             <li>The AI PRD and Eval Kit</li>
-            {reviewsOpen && <li>My review of your capstone (first {CAPSTONE_REVIEW_LIMIT} buyers)</li>}
+            <li>Instant AI feedback on every build, capstone included</li>
             <li className="pt-1 font-semibold text-navy dark:text-white">
               {founding
                 ? `You pay ${inr(price)}, the founding price.`
@@ -272,7 +262,7 @@ export default async function CourseLanding({ searchParams }: Props) {
           <p className="mt-2 mb-4 text-sm text-slate dark:text-slate-400">
             Week 2 is open now, and a new week opens every Friday until week 6. Buy once and each week opens for you
             as it comes out. Every lesson has a written tutorial, a worked example and a quiz, and every week has a
-            real-world case, an interactive tool, templates and written feedback on your build. You get a certificate
+            real-world case, an interactive tool, templates and instant AI feedback on your build. You get a certificate
             when you finish. Videos are being added.
           </p>
           <CourseBuy price={price} fullPrice={COURSE.priceInr} founding={founding} courseName={COURSE.name} />

@@ -55,6 +55,17 @@ export default function RefundPolicyPage() {
           </section>
 
           <section>
+            <h2 className="text-lg font-semibold text-navy dark:text-white">
+              The AI Prompt Pack and the AI PRD and Eval Kit
+            </h2>
+            <p className="mt-2">
+              These are digital downloads delivered instantly once your payment is confirmed, on the download page and
+              by email. Like the handbook, they are final and non-refundable once the files have been delivered. The
+              price, a sample page and a full list of what&apos;s inside are shown before checkout.
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-lg font-semibold text-navy dark:text-white">Fixed pricing</h2>
             <p className="mt-2">
               The handbook is sold at a fixed price of ₹499, clearly shown before checkout. Refund

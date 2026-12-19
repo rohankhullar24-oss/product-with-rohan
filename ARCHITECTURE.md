@@ -71,6 +71,7 @@ src/
 | `passport-photo/{process,order,download}` | AI passport photo: Gemini edit + preview, Razorpay order, paid file render |
 | `handbook/download`, `handbook/email` | deliver the paid PDF handbook, email it via Resend |
 | `gift-tags/{order,download}` | printable Christmas gift tag pack sold at `/gift-tags` (file in `gift-tag-assets/`) |
+| `kits/{order,verify,download,links}` | small paid downloads (AI Prompt Pack, AI PRD and Eval Kit) sold at `/products/[slug]`; catalog and prices in `src/lib/kits-catalog.ts`, files in the private Supabase table `kit_files`, buyers in `kit_purchases`; the course webhook also delivers kit orders |
 | `date-invite` | backs the novelty date-invite page |
 | `posts`, `posts/[slug]` | serve markdown blog/article content |
 | `productshot/latest` | productshot's latest-content feed |

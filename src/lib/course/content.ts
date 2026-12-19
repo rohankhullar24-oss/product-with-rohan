@@ -121,7 +121,7 @@ const OPENS_AT: Record<number, string> = {
 // to a list once its English and Hindi files are uploaded.
 export const VIDEO_BUCKET = "course-videos";
 const PUBLIC_READY = ["1.1", "1.2", "1.3", "1.4", "1.5"];
-const PRIVATE_READY: string[] = [];
+const PRIVATE_READY: string[] = ["2.1", "2.2", "2.3", "2.4", "2.5"];
 type VideoPair = { en: string; hi: string };
 const videoPair = (base: string, id: string): [string, VideoPair] => {
   const f = `${base}/lesson-${id.replace(".", "-")}`;

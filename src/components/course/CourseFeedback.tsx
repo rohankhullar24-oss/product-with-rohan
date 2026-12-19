@@ -69,7 +69,7 @@ export function BuildFeedback({ week }: { week: number }) {
     if (!review) {
       return (
         <p className="rounded-lg bg-accent-light px-4 py-3 text-sm text-navy">
-          Got it, your build is saved. The automatic review couldn&apos;t run just now, so try again in a few
+          Got it, your build is saved. The automatic feedback couldn&apos;t run just now, so try again in a few
           minutes.
         </p>
       );
@@ -112,7 +112,7 @@ export function BuildFeedback({ week }: { week: number }) {
           </div>
         )}
         <p className="text-xs text-slate dark:text-slate-400">
-          Written by AI against the course rubric. A copy is in your email. Fix what it says and send it again.
+          This is automatic feedback from a checker that scores your work against the course rubric. It looks for what each part should cover, not how good your ideas are. A copy is in your email.
         </p>
         <button type="button" onClick={() => setState("idle")} className="text-sm font-semibold text-accent hover:underline">
           Send a new version
@@ -145,10 +145,10 @@ export function BuildFeedback({ week }: { week: number }) {
         className={input}
       />
       <button type="submit" disabled={state === "sending"} className={button}>
-        {state === "sending" ? "Reviewing, about a minute…" : "Get feedback"}
+        {state === "sending" ? "Checking…" : "Get feedback"}
       </button>
       <p className="text-xs text-slate dark:text-slate-500">
-        Feedback is written by AI against the course rubric, usually within a minute. You can get 3 reviews per week.
+        Feedback is instant and automatic: a checker scores your work against the course rubric. You can get 3 reviews per week.
       </p>
       {state === "error" && <p className="text-sm text-red-600">{message}</p>}
     </form>

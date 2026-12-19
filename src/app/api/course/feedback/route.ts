@@ -1,17 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { EMAIL_RE, courseAccess } from "@/lib/course/access";
 import { notifyFeedback, sendBuildReview } from "@/lib/course/mail";
-import { REVIEWS_PER_WEEK, reviewBuild, reviewConfigured, reviewText, type BuildReview } from "@/lib/course/review";
+import { REVIEWS_PER_WEEK, reviewBuild, reviewText, type BuildReview } from "@/lib/course/review";
 import { isRateLimited } from "@/lib/rate-limit";
 import { createAdminClient } from "@/lib/supabase/admin";
 
 const clip = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
-// The AI review of a build can take up to about a minute.
-export const maxDuration = 90;
-
 // Takes a buyer's build for feedback, or anyone's testimonial. Each one is
-// saved first so it's never lost. A build gets an automatic AI review, shown
+// saved first so it's never lost. A build gets automatic rubric feedback, shown
 // on the page and emailed to the buyer; Rohan gets a copy for his records.
 export async function POST(request: NextRequest) {
   if (isRateLimited(request, "course-feedback", 5, 10 * 60_000)) {
@@ -67,11 +64,11 @@ export async function POST(request: NextRequest) {
   const row = { kind, week, email, name: name || null, role: role || null, link: link || null, message, consent };
 
   let review: BuildReview | null = null;
-  if (kind === "build" && week !== null && reviewConfigured()) {
+  if (kind === "build" && week !== null) {
     try {
-      review = await reviewBuild({ week, text: message, link });
+      review = reviewBuild({ week, text: message, link });
     } catch (err) {
-      console.error("[course] AI review failed:", err);
+      console.error("[course] automatic review failed:", err);
     }
   }
   const aiReview = review && week !== null ? reviewText(week, review) : null;

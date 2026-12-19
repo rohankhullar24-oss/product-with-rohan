@@ -94,8 +94,8 @@ export async function notifyFeedback(f: {
         ? `They said it's OK to show their name and words on the site.`
         : `They did NOT agree to show it on the site. Keep it private.`
       : f.aiReview
-        ? `They got this automatic AI review by email. No reply needed.\n\n${f.aiReview}`
-        : `The AI review didn't run for this one. Reply to this email if you want to send feedback yourself.`,
+        ? `They got this automatic rubric feedback by email. No reply needed.\n\n${f.aiReview}`
+        : `The automatic feedback didn't run for this one. Reply to this email if you want to send feedback yourself.`,
   ].filter((l, i, a) => l !== `` || a[i - 1] !== ``);
   const { error } = await getResend().emails.send({
     from: FROM,

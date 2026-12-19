@@ -197,7 +197,7 @@ export default async function WeekPage({ params, searchParams }: Props) {
           {buyer ? (
             <>
               <p className="mt-1 mb-4 text-sm text-slate dark:text-slate-400">
-                Paste this week&apos;s build to get written feedback in about a minute: a score for each part,
+                Paste this week&apos;s build to get instant automatic feedback: a score for each part of the rubric,
                 what works and what to fix next.
               </p>
               <BuildFeedback week={week.number} />

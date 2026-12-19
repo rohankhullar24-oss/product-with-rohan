@@ -125,7 +125,7 @@ export default async function CourseLanding({ searchParams }: Props) {
           <ul className="mt-3 grid gap-3 text-sm text-slate dark:text-slate-400 sm:grid-cols-3">
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
               <span className="font-semibold text-navy dark:text-white">Feedback on your builds.</span> Paste each
-              week&apos;s build and get scored feedback on what to fix next, in about a minute.
+              week&apos;s build and get scored feedback on what to fix next, straight away.
             </li>
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
               <span className="font-semibold text-navy dark:text-white">Copy-ready templates.</span> Prompts, test
@@ -156,8 +156,8 @@ export default async function CourseLanding({ searchParams }: Props) {
             </li>
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
               <span className="font-semibold text-navy dark:text-white">Instant feedback on every build.</span> Paste
-              each week&apos;s build, capstone included, and get a score for each part and what to fix next in about a
-              minute. It&apos;s written by AI against the course rubric.
+              each week&apos;s build, capstone included, and get a score for each part and what to fix next, straight
+              away. An automatic checker scores it against the course rubric.
             </li>
           </ul>
         </section>
@@ -247,7 +247,7 @@ export default async function CourseLanding({ searchParams }: Props) {
             <li>The Product Manager Handbook: {inr(499)}</li>
             <li>The AI Prompt Pack for PMs</li>
             <li>The AI PRD and Eval Kit</li>
-            <li>Instant AI feedback on every build, capstone included</li>
+            <li>Instant automatic feedback on every build, capstone included</li>
             <li className="pt-1 font-semibold text-navy dark:text-white">
               {founding
                 ? `You pay ${inr(price)}, the founding price.`
@@ -262,7 +262,7 @@ export default async function CourseLanding({ searchParams }: Props) {
           <p className="mt-2 mb-4 text-sm text-slate dark:text-slate-400">
             Week 2 is open now, and a new week opens every Friday until week 6. Buy once and each week opens for you
             as it comes out. Every lesson has a written tutorial, a worked example and a quiz, and every week has a
-            real-world case, an interactive tool, templates and instant AI feedback on your build. You get a certificate
+            real-world case, an interactive tool, templates and instant automatic feedback on your build. You get a certificate
             when you finish. Videos are being added.
           </p>
           <CourseBuy price={price} fullPrice={COURSE.priceInr} founding={founding} courseName={COURSE.name} />

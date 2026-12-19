@@ -79,7 +79,7 @@ export default async function BonusesPage() {
                 <Link href="/course/week/6" className="text-accent hover:underline">
                   week 6
                 </Link>{" "}
-                to get a score for each part and what to fix, in about a minute. If it isn&apos;t portfolio-ready yet,
+                to get a score for each part and what to fix, straight away, from an automatic checker that uses the course rubric. If it isn&apos;t portfolio-ready yet,
                 fix it and send it again. You get 3 reviews for every week.
               </p>
             </section>

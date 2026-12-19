@@ -41,7 +41,7 @@ export default function KitCheckout({ slug, name, priceInr }: { slug: string; na
         return;
       }
       const failMsg = (id: string) =>
-        `We couldn't confirm that payment yet. Your download link will also come by email. If it doesn't arrive, email hello@productwithrohan.online with payment ID ${id}.`;
+        `We couldn't confirm that payment yet. Your download link will also come by email. If it doesn't arrive, email rohankhullar24@gmail.com with payment ID ${id}.`;
       const rzp = new window.Razorpay({
         key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID ?? "",
         amount: order.amount,

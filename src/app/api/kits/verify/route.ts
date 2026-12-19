@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     console.error("[kits] verify failed:", error);
     return NextResponse.json(
-      { error: `We couldn't confirm that payment yet. If you were charged, email hello@productwithrohan.online with payment ID ${paymentId}.` },
+      { error: `We couldn't confirm that payment yet. If you were charged, email rohankhullar24@gmail.com with payment ID ${paymentId}.` },
       { status: 502 },
     );
   }

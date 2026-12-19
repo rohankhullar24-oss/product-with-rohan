@@ -2,7 +2,15 @@
 // no secrets and no file contents here. Change a price here and it
 // changes on the page, in the checkout and in the order check.
 
-export type KitFile = { key: string; label: string; filename: string; contentType: string; path: string };
+export type KitFile = {
+  key: string;
+  label: string;
+  filename: string;
+  contentType: string;
+  /** Row in kit_files, or a file in the repo when `onDisk` is true. */
+  path: string;
+  onDisk?: boolean;
+};
 
 export type Kit = {
   slug: string;
@@ -14,11 +22,17 @@ export type Kit = {
   forWho: string[];
   previews: { src: string; alt: string }[];
   files: KitFile[];
+  /** The sales page, when it isn't /products/[slug]. */
+  page?: string;
+  /** False keeps it out of the /products/[slug] pages (it has its own page). */
+  listed?: boolean;
 };
 
 const PDF = "application/pdf";
 const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+
+export const HANDBOOK_PRICE_INR = 499;
 
 export const KITS: Kit[] = [
   {
@@ -76,8 +90,35 @@ export const KITS: Kit[] = [
       { key: "xlsx", label: "Download the eval sheet (Excel)", filename: "AI-Eval-Sheet-Stride-and-Co.xlsx", contentType: XLSX, path: "ai-prd-eval-kit/xlsx" },
     ],
   },
+  {
+    // Sold on /handbook. Delivered the same way as the kits: email before
+    // payment, saved purchase, webhook backup, bookmarkable link by email.
+    slug: "handbook",
+    name: "The Product Manager Handbook",
+    priceInr: HANDBOOK_PRICE_INR,
+    tagline: "Five volumes and 93 chapters on product management, from foundations to interviews.",
+    description:
+      "PM foundations, product sense, execution, AI product management and company interview guides, with frameworks, templates and prompts in the appendices.",
+    includes: ["PDF (compressed and original) and Word file", "Five volumes, 93 chapters, glossary and index"],
+    forWho: ["Aspiring and working PMs who want one reference to come back to"],
+    previews: [],
+    page: "/handbook",
+    listed: false,
+    files: [
+      { key: "pdf-compressed", label: "Download PDF (1.5MB, faster)", filename: "The-Product-Manager-Handbook-compressed.pdf", contentType: PDF, path: "The-Product-Manager-Handbook-compressed.pdf", onDisk: true },
+      { key: "docx", label: "Download Word (.docx)", filename: "The-Product-Manager-Handbook.docx", contentType: DOCX, path: "The-Product-Manager-Handbook.docx", onDisk: true },
+      { key: "pdf", label: "Download PDF (4.6MB, original)", filename: "The-Product-Manager-Handbook.pdf", contentType: PDF, path: "The-Product-Manager-Handbook.pdf", onDisk: true },
+    ],
+  },
 ];
 
 export function getKit(slug: string): Kit | undefined {
   return KITS.find((k) => k.slug === slug);
+}
+
+/** Kits with their own /products/[slug] page. */
+export const LISTED_KITS = KITS.filter((k) => k.listed !== false);
+
+export function kitPage(kit: Kit): string {
+  return kit.page ?? `/products/${kit.slug}`;
 }

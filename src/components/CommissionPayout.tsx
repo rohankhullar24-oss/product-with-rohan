@@ -54,7 +54,7 @@ function TatComparison() {
       </div>
       <div>
         <div className="flex items-baseline justify-between text-xs text-slate dark:text-slate-400">
-          <span>With the KAALIX setup flow</span>
+          <span>With the new self-serve setup flow</span>
           <span className="font-semibold text-accent">10 days</span>
         </div>
         <div className="mt-1 h-2.5 w-1/3 rounded-full bg-accent" />
@@ -73,7 +73,7 @@ const THREADS: Thread[] = [
       <>
         <p>
           Automated payouts for six products first, taking ₹117L+ a month off
-          manual processing. The new KAALIX setup flow cut onboarding for a new
+          manual processing. A new self-serve setup flow cut onboarding for a new
           use case from 30+ days to 10.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -121,8 +121,8 @@ const THREADS: Thread[] = [
     executed: (
       <>
         <p>
-          Shipped API-based invoice upload on the Turbo Portal, plus invoice
-          status and reference-number visibility on Tez.
+          Shipped API-based invoice upload on the partner portal, plus invoice
+          status and reference-number visibility in the partner app.
         </p>
         <div className="mt-3 grid grid-cols-2 gap-3">
           <div className="rounded-lg border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
@@ -145,7 +145,7 @@ const THREADS: Thread[] = [
     executed: (
       <p>
         Commission now shows in real time, at the moment of transaction, with
-        Prime earnings surfaced, so users see projected, normal and extra
+        bonus earnings surfaced, so users see projected, normal and extra
         commission <em>before</em> payout instead of after.
       </p>
     ),

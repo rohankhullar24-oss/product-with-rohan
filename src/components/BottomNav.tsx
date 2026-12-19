@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-type Tab = "shots" | "articles" | "news" | "bookmarks";
+type Tab = "shots" | "articles" | "news" | "bookmarks" | "shop";
 
 const tabs: { id: Tab; label: string; href: string; icon: React.ReactNode }[] =
   [
@@ -67,6 +67,16 @@ const tabs: { id: Tab; label: string; href: string; icon: React.ReactNode }[] =
         </svg>
       ),
     },
+    {
+      id: "shop",
+      label: "Shop",
+      href: "/products",
+      icon: (
+        <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3 3h2l.4 2M7 13h10l3-8H5.4M7 13L5.4 5M7 13l-1.5 3H17M9 20a1 1 0 11-2 0 1 1 0 012 0zm9 0a1 1 0 11-2 0 1 1 0 012 0z" />
+        </svg>
+      ),
+    },
   ];
 
 export function BottomNav() {
@@ -90,7 +100,7 @@ export function BottomNav() {
           <Link
             key={tab.id}
             href={tab.href}
-            className={`flex flex-col items-center justify-center gap-1 px-4 py-2 text-xs font-medium transition-colors ${
+            className={`flex flex-col items-center justify-center gap-1 px-2 py-2 text-xs font-medium transition-colors ${
               activeTab === tab.id
                 ? "text-accent"
                 : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"

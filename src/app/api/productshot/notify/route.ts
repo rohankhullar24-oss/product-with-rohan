@@ -14,6 +14,15 @@ const SITE = "https://productwithrohan.online";
 // Shot as sent, so a second call sends nothing. Only Shots from the last
 // three days are sent, so a late run never emails an old one.
 export async function GET(request: NextRequest) {
+  try {
+    return await notify(request);
+  } catch (err) {
+    console.error("[shots] notify failed:", err);
+    return NextResponse.json({ error: err instanceof Error ? err.message : "failed" }, { status: 500 });
+  }
+}
+
+async function notify(request: NextRequest) {
   const secret = process.env.CRON_SECRET;
   if (secret && request.headers.get("authorization") !== `Bearer ${secret}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });

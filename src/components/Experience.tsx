@@ -18,8 +18,10 @@ const roles: Role[] = [
     bullets: [
       "Own monetization for the company's car and bike research platform, which serves buyers (B2C) and carmakers, dealers and advertisers (B2B).",
       "Drive the roadmap that turns buying intent into qualified leads for brands and dealers, improving lead capture, lead quality and the buyer experience.",
-      "Grow advertising and earn more from existing traffic through new ad formats, lead products and smarter placements.",
-      "Work with design, engineering, SEO, editorial and sales from discovery to launch. Started on the vehicle inspection team.",
+      "Shipped behavioural leads, an upgraded lead form, an Ask AI assistant, click-to-call with IVR and a bot that helps buyers convert.",
+      "Grow advertising and earn more from existing traffic; launched ad slots across the platform.",
+      "Started on the vehicle inspection team, where I shipped the PDI (pre-delivery inspection) report and AI-powered inspection automation.",
+      "Work with design, engineering, SEO, editorial and sales from discovery to launch.",
     ],
   },
   {

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BreadcrumbsJsonLd from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
@@ -76,13 +77,22 @@ export default async function BlogPostPage({
               headline: post.title,
               description: post.description,
               datePublished: post.date,
+              dateModified: post.date,
+              inLanguage: "en",
               url: `https://productwithrohan.online/blogs/${slug}`,
               mainEntityOfPage: `https://productwithrohan.online/blogs/${slug}`,
               ...(post.image && { image: new URL(post.image, "https://productwithrohan.online").toString() }),
-              author: { "@type": "Person", name: "Rohan Khullar", url: "https://productwithrohan.online" },
-              publisher: { "@type": "Person", name: "Rohan Khullar", url: "https://productwithrohan.online" },
+              author: { "@id": "https://productwithrohan.online/#person" },
+              publisher: { "@id": "https://productwithrohan.online/#person" },
             }).replace(/</g, "\\u003c"),
           }}
+        />
+        <BreadcrumbsJsonLd
+          items={[
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blogs" },
+            { name: post.title, path: `/blogs/${slug}` },
+          ]}
         />
         <Link href="/blogs" className="text-sm text-accent hover:underline">
           ← Back to blogs

@@ -1,0 +1,62 @@
+import { NextRequest, NextResponse } from "next/server";
+import { createAdminClient } from "@/lib/supabase/admin";
+import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
+import { WELCOME_EMAILS, WELCOME_GAP_DAYS, unsubscribeUrlFor } from "@/lib/email/welcome";
+
+export const dynamic = "force-dynamic";
+export const maxDuration = 60;
+
+// Run once a day by Vercel Cron (vercel.json). Sends welcome emails 2 and 3
+// to subscribers whose next one is due, skipping anyone who unsubscribed.
+export async function GET(request: NextRequest) {
+  const secret = process.env.CRON_SECRET;
+  if (secret && request.headers.get("authorization") !== `Bearer ${secret}`) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const db = createAdminClient();
+  const now = new Date();
+  const { data: due, error } = await db
+    .from("email_subscribers")
+    .select("id, email, welcome_step")
+    .not("next_send_at", "is", null)
+    .lte("next_send_at", now.toISOString())
+    .lt("welcome_step", WELCOME_EMAILS.length)
+    .limit(200);
+  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+  if (!due?.length) return NextResponse.json({ ok: true, sent: 0 });
+
+  const { data: unsubs } = await db.from("mailing_unsubscribes").select("email");
+  const blocked = new Set((unsubs ?? []).map((u) => String(u.email).toLowerCase()));
+
+  let sent = 0;
+  for (const row of due) {
+    const step = row.welcome_step as number;
+    const nextStep = step + 1;
+    const nextSendAt =
+      nextStep < WELCOME_EMAILS.length
+        ? new Date(now.getTime() + WELCOME_GAP_DAYS[nextStep] * 24 * 3600_000).toISOString()
+        : null;
+
+    // Claim the row first, so an overlapping run can't send the same email twice.
+    const { data: claimed } = await db
+      .from("email_subscribers")
+      .update({ welcome_step: nextStep, next_send_at: nextSendAt })
+      .eq("id", row.id)
+      .eq("welcome_step", step)
+      .select("id");
+    if (!claimed?.length) continue;
+    if (blocked.has(String(row.email).toLowerCase())) continue;
+
+    const mail = WELCOME_EMAILS[step];
+    const { error: sendError } = await getResend().emails.send({
+      from: `Rohan from Product Shots <${HANDBOOK_FROM_EMAIL}>`,
+      to: row.email,
+      subject: mail.subject,
+      text: mail.body(unsubscribeUrlFor(row.email)),
+    });
+    if (sendError) console.error("[subscribe] drip send failed:", sendError.message);
+    else sent++;
+  }
+  return NextResponse.json({ ok: true, due: due.length, sent });
+}

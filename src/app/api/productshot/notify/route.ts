@@ -48,6 +48,17 @@ async function notify(request: NextRequest) {
     const email = data.user?.email?.toLowerCase();
     if (email && !blocked.has(email)) emails.push(email);
   }
+  // Readers who joined the list without an account (EmailSignup).
+  const optinSet = new Set(emails);
+  const listOnly = new Set<string>();
+  const { data: subs } = await db.from("email_subscribers").select("email");
+  for (const s of subs ?? []) {
+    const email = String(s.email).toLowerCase();
+    if (!blocked.has(email) && !optinSet.has(email) && !listOnly.has(email)) {
+      listOnly.add(email);
+      emails.push(email);
+    }
+  }
 
   let sent = 0;
   for (const shot of shots as Pick<ShotQuestion, "id" | "type" | "domain" | "question" | "created_at">[]) {
@@ -75,7 +86,9 @@ async function notify(request: NextRequest) {
           `Go deeper: ${next.label}. ${next.blurb}`,
           `${SITE}${next.href}`,
           ``,
-          `You get this because you ticked "Email me when a new Shot is posted" on Product Shots. Turn it off there, or unsubscribe from all emails: ${SITE}/unsubscribe?email=${encodeURIComponent(to)}`,
+          listOnly.has(to)
+            ? `You get this because you joined the Product Shots list on productwithrohan.online. Unsubscribe from all emails: ${SITE}/unsubscribe?email=${encodeURIComponent(to)}`
+            : `You get this because you ticked "Email me when a new Shot is posted" on Product Shots. Turn it off there, or unsubscribe from all emails: ${SITE}/unsubscribe?email=${encodeURIComponent(to)}`,
         ].join("\n"),
       });
       if (sendError) console.error("[shots] notify send failed:", sendError.message);

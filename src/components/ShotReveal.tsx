@@ -5,6 +5,7 @@ import { useState } from "react";
 import { track } from "@vercel/analytics";
 import { Markdown } from "@/components/Markdown";
 import type { NextStep } from "@/lib/shots/next-step";
+import { EmailSignup } from "@/components/EmailSignup";
 
 export function ShotReveal({ answerMarkdown, next }: { answerMarkdown: string; next?: NextStep }) {
   const [revealed, setRevealed] = useState(false);
@@ -39,6 +40,7 @@ export function ShotReveal({ answerMarkdown, next }: { answerMarkdown: string; n
           <p className="mt-1 text-sm text-slate dark:text-slate-400">{next.blurb}</p>
         </div>
       )}
+      <EmailSignup source="shot-answer" />
     </>
   );
 }

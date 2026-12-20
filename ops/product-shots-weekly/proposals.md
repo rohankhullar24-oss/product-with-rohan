@@ -25,10 +25,10 @@ Maximum 5 `open` proposals at once; the advisor must not add a sixth.
 
 ## Open
 
-### P15 — The 60-day news delete has now been blocked ten times; decide who runs it
+### P15 — The 60-day news delete has now been blocked eleven times; decide who runs it
 `status: open`
 
-Raised 2026-12-13 (P12 asked the same and expired unread). `run-history.jsonl` shows the health stage short of `ok` in most recent runs for this one reason. This run the DELETE on `news_items` was cancelled at the confirmation prompt before anything ran. 14 rows are older than 60 days, oldest 2026-08-25.
+Raised 2026-12-13 (P12 asked the same and expired unread). `run-history.jsonl` shows the health stage short of `ok` in most recent runs for this one reason. The DELETE on `news_items` was cancelled at the confirmation prompt again on 2026-12-13 and 2026-12-20, before anything ran. 17 rows are now older than 60 days, oldest 2026-08-25. `git push` to this repo also returned 403 on 2026-12-20 (P14, expired), so every commit goes through Composio one file at a time.
 
 Proposed: pick one. (a) Allow `execute_sql` for this task in the Supabase connector settings, knowing that covers more than this one DELETE; (b) add a scheduled job inside Supabase that deletes rows older than 60 days, and drop Stage 6 step 3; or (c) run the DELETE by hand now and then. (b) keeps the run unattended without widening its permissions. Not self-applied: it is a permission and data-deletion decision.
 

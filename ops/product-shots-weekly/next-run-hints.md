@@ -22,13 +22,15 @@ Rules the advisor must follow when writing this file:
 
 ## Open hints
 
-- **[2026-12-13] Question type: product_critique is next.** product_sense was added 2026-12-13. product_critique, prioritization and behavioral sit at 6 rows, and product_critique has the oldest newest row (2026-10-25); confirm with `select type, count(*), max(created_at) from public.shots_questions group by type order by 2, 3`.
+- **[2026-12-20] Question type: prioritization is next, behavioral after.** product_critique was added 2026-12-20 and sits at 7 with five other types. prioritization and behavioral are at 6; prioritization has the older newest row (2026-11-01 against 2026-11-08). Confirm with `select type, count(*), max(created_at) from public.shots_questions group by type order by 2, 3`.
 
-- **[2026-12-13] Blog lane: evergreen craft, running a stakeholder review.** Discovery interviews was covered on 2026-12-13, so take the other non-metrics workflow suggested on 12-06. Avoid reorg, layoff and buyout subjects.
+- **[2026-12-20] Blog lane: evergreen craft, running a pre-mortem before a launch.** The stakeholder review post covered 2026-12-20. Pick another non-metrics team workflow and check existing slugs first so it does not repeat a decision memo or saying-no post. Avoid reorg, layoff and buyout subjects.
 
-- **[2026-12-13] Teardown lane: a listed company outside marketplaces, with a results release and call transcript.** IndiaMART worked because the filing showed revenue up while paying suppliers fell, and the call transcript gave management's own reason. Look for two filed numbers that move in opposite directions.
+- **[2026-12-20] Teardown lane: a listed company in hardware, media or consumer services, with a results release and call transcript.** Adobe worked because the headline grew 12% while management guided its biggest business to flat, and the transcript gave the reason in its own words. Look for a filed result set against a forward guide, or two filed numbers moving in opposite directions.
 
 ## Recently retired
+
+- Question-type, evergreen craft blog and listed-company teardown hints (2026-12-13): acted on 2026-12-20 (product_critique question added, stakeholder review post, Adobe teardown from the FY26 8-K and transcript).
 
 - Question-type, evergreen craft blog and India filing teardown hints (2026-12-06): acted on 2026-12-13 (product_sense question added, customer discovery interviews post, IndiaMART teardown from the BSE results release and call transcripts).
 

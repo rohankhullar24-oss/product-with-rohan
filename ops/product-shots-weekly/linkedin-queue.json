@@ -7,5 +7,29 @@
     "image_url": "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/linkedin/2026-12-18-shots.png",
     "status": "posted",
     "urn": "urn:li:share:7539636653339115520"
+  },
+  {
+    "date": "2026-12-23",
+    "type": "article",
+    "post": "Picture a one-hour stakeholder review. At minute 40, someone asks a question nobody can answer. At minute 58, the VP says, \"Let's circle back next week.\"\n\nThe meeting was doing three jobs at once: sharing information, arguing the options and making the call. In one hour, the clock ends up making the decision.\n\nWhat helps:\n\n1. Name one decider before you send the invite.\n2. Send a one-page pre-read and read it together for the first 10 minutes.\n3. Save the last 25 minutes for the decision and the recap, then send the decision, owners and dates within a day.\n\nThink of your last review that ended in \"let's circle back\". What broke first?\n\nA. Nobody knew who decides\nB. Nobody had read the material\nC. Nothing was written down afterward\n\nWhich one was it?\n\n#ProductManagement #Leadership #Stakeholders",
+    "comment": "The full piece, with the one-page template: https://productwithrohan.online/blogs/run-a-stakeholder-review-that-ends-in-a-decision",
+    "image_url": "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/linkedin/2026-12-23-article.png",
+    "status": "queued"
+  },
+  {
+    "date": "2026-12-24",
+    "type": "teardown",
+    "post": "Adobe's revenue grew 12% to $26.64B in fiscal 2026. For next year, it guides its biggest business, Creativity, to roughly flat.\n\nThe gap shows in ARR. Ending ARR grew 9.5%, short of a 10.2% target, and the FY27 guide is about 3%.\n\nMeanwhile, free creative users passed 140 million, up over 70%. The CFO said individual customer acquisition was hurt by weaker conversion. Adobe is not assuming a broad price rise.\n\nYou run growth for Creative Cloud. Where does your first bet go?\n\nA. Free-to-paid conversion for individuals\nB. AI-first products, guided to over $850M next year\nC. Enterprise expansion, where software spend is under scrutiny\n\nWhich one, and why?\n\n#ProductManagement #ProductStrategy #Adobe",
+    "comment": "The full teardown: https://productwithrohan.online/productshot/teardowns/adobe-teardown-pm-lens",
+    "image_url": "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/linkedin/2026-12-24-teardown.png",
+    "status": "queued"
+  },
+  {
+    "date": "2026-12-25",
+    "type": "shots",
+    "post": "A product critique question you can answer in one line.\n\nA job seeker applies to many roles on LinkedIn Easy Apply in one week. Critique the experience.\n\nYou get one sprint to fix it. Where do you spend it?\n\nA. Before applying: finding the right roles\nB. At apply time: the form and the resume step\nC. After applying: what the seeker hears back\n\nWhich one, and why that one?\n\n#ProductManagement #PMInterview #ProductCritique",
+    "comment": "Try the full question: https://productwithrohan.online/productshot/dashboard",
+    "image_url": "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/linkedin/2026-12-25-shots.png",
+    "status": "queued"
   }
 ]

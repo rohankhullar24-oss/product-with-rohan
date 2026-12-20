@@ -12,4 +12,26 @@ Disallow: /productshot/files
 Disallow: /handbook/success
 Disallow: /unsubscribe
 
+# AI assistants and AI search: allowed on purpose, so the site can be cited.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+Disallow: /journey
+Disallow: /course/dashboard
+Disallow: /productshot/dashboard
+Disallow: /productshot/login
+Disallow: /productshot/bookmarks
+Disallow: /productshot/files
+Disallow: /handbook/success
+Disallow: /unsubscribe
+
 Sitemap: https://productwithrohan.online/sitemap.xml

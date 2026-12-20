@@ -163,6 +163,16 @@ export const teardowns: Teardown[] = [
       "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/teardowns/indiamart-teardown-pm-lens.png",
     publishedDate: "2026-12-13",
   },
+  {
+    slug: "adobe-teardown-pm-lens",
+    company: "Adobe",
+    eyebrow: "Product Teardown - Creative Software - December 2026",
+    headline: "Adobe grew 12% this year. It now guides its biggest business, Creativity, to flat.",
+    dek: "Revenue reached $26.64B in fiscal 2026, but ending ARR grew 9.5% against a 10.2% target, and next year's guide is about 3%. Management points to weaker conversion of individual customers, while free creative users passed 140 million.",
+    image:
+      "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/teardowns/adobe-teardown-pm-lens.png",
+    publishedDate: "2026-12-20",
+  },
 ];
 
 export function getTeardowns(): Teardown[] {

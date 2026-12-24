@@ -1,5 +1,6 @@
 # LinkedIn CTA phrasing log
 
+- 2026-12-24 — Teardown: Adobe's revenue grew 12% to $26.64B in fiscal 2026. For next year, it guides its biggest business, Creativity, to roughly flat. Posted urn:li:share:7541811004545056768.
 - 2026-12-23 — Article: Picture a one-hour stakeholder review. At minute 40, someone asks a question nobody can answer. At minute 58, the VP says, "Let's circle back next week." Posted urn:li:share:7541448577143812096.
 - 2026-12-18 — Shots: A product sense question you can answer in one line. Posted urn:li:share:7539636653339115520.
 - 2026-12-15 — Teardown (IndiaMART): engagement format, image card, A/B/C question, link in first comment. Posted urn:li:share:7538549509233061888.

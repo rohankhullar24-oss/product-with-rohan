@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientOnly from "@/components/studio/ClientOnly";
+import ToolGuide from "@/components/studio/ToolGuide";
 import SlidesApp from "@/components/studio/SlidesApp";
 
 export const metadata: Metadata = {
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
 
 export default function SlidesPage() {
   return (
-    <ClientOnly>
-      <SlidesApp />
-    </ClientOnly>
+    <>
+      <ClientOnly>
+        <SlidesApp />
+      </ClientOnly>
+      <ToolGuide slug="slides" />
+    </>
   );
 }

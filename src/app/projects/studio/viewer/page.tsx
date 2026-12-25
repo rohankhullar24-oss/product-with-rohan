@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientOnly from "@/components/studio/ClientOnly";
+import ToolGuide from "@/components/studio/ToolGuide";
 import ViewerApp from "@/components/studio/ViewerApp";
 
 export const metadata: Metadata = {
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
 
 export default function ViewerPage() {
   return (
-    <ClientOnly>
-      <ViewerApp />
-    </ClientOnly>
+    <>
+      <ClientOnly>
+        <ViewerApp />
+      </ClientOnly>
+      <ToolGuide slug="viewer" />
+    </>
   );
 }

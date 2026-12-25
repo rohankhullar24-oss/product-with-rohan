@@ -6,6 +6,7 @@ import { courseAccess } from "@/lib/course/access";
 import { loadWeek } from "@/lib/course/paid";
 import LessonVideo from "@/components/course/LessonVideo";
 import Quiz from "@/components/course/Quiz";
+import FreeWeekNext from "@/components/course/FreeWeekNext";
 
 type Props = { params: Promise<{ id: string; lessonId: string }> };
 
@@ -33,7 +34,8 @@ export default async function LessonPage({ params }: Props) {
   const { id, lessonId } = await params;
   const found = outlineLesson(id, lessonId);
   if (!found) notFound();
-  if (found.week.status !== "free" && !(isOpen(found.week) && (await courseAccess()))) {
+  const buyer = await courseAccess();
+  if (found.week.status !== "free" && !(isOpen(found.week) && buyer)) {
     redirect(`/course/week/${id}`);
   }
   const week = await loadWeek(found.week.number);
@@ -123,6 +125,8 @@ export default async function LessonPage({ params }: Props) {
             <Quiz questions={lesson.quiz} />
           </div>
         </section>
+
+        {found.week.status === "free" && !buyer && <FreeWeekNext />}
 
         <nav className="mt-14 flex flex-col gap-3 sm:flex-row sm:justify-between">
           {prev ? (

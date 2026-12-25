@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import toast from "react-hot-toast";
+import type { TailoredResume } from "@/lib/resume/tailor";
 
 const ROLE_OPTIONS = [
   "Associate Product Manager",
@@ -12,6 +12,23 @@ const ROLE_OPTIONS = [
   "Director of Product",
   "VP of Product",
 ];
+
+type Status = { kind: "working" | "success" | "error"; text: string };
+
+type Result = { resume: TailoredResume; pdf: string; fileName: string };
+
+function downloadPdf({ pdf, fileName }: Result) {
+  const bytes = Uint8Array.from(atob(pdf), (c) => c.charCodeAt(0));
+  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = fileName;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  // Phones can start the download late, so don't revoke the address at once.
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
+}
 
 export default function ResumeBuilderPage() {
   const [name, setName] = useState("");
@@ -23,20 +40,26 @@ export default function ResumeBuilderPage() {
   const [jobDescription, setJobDescription] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [consent, setConsent] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState<Status | null>(null);
+  const [result, setResult] = useState<Result | null>(null);
+  const loading = status?.kind === "working";
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!file) {
-      toast.error("Please upload your resume (PDF or DOCX).");
+      setStatus({ kind: "error", text: "Please upload your resume (PDF or DOCX)." });
       return;
     }
     if (!consent) {
-      toast.error("Please confirm you understand how your resume will be processed.");
+      setStatus({
+        kind: "error",
+        text: "Please confirm you understand how your resume will be processed.",
+      });
       return;
     }
 
-    setLoading(true);
+    setResult(null);
+    setStatus({ kind: "working", text: "Tailoring your resume. This can take up to a minute." });
     const formData = new FormData();
     formData.append("name", name);
     formData.append("phone", phone);
@@ -59,20 +82,19 @@ export default function ResumeBuilderPage() {
         throw new Error(data.error || "Something went wrong.");
       }
 
-      const blob = await res.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${name.replace(/\s+/g, "_") || "resume"}_Resume.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      toast.success("Your tailored resume is ready!");
+      const data: { resume: TailoredResume; pdf: string } = await res.json();
+      const next = { ...data, fileName: `${name.trim().replace(/\s+/g, "_") || "Tailored"}_Resume.pdf` };
+      setResult(next);
+      downloadPdf(next);
+      setStatus({
+        kind: "success",
+        text: "Your tailored resume is ready. Read it below before you send it to anyone.",
+      });
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "Something went wrong.");
-    } finally {
-      setLoading(false);
+      setStatus({
+        kind: "error",
+        text: err instanceof Error ? err.message : "Something went wrong. Please try again.",
+      });
     }
   }
 
@@ -207,8 +229,118 @@ export default function ResumeBuilderPage() {
           >
             {loading ? "Tailoring your resume..." : "Generate tailored resume"}
           </button>
+
+          <div role="status" aria-live="polite">
+            {status && (
+              <p
+                className={`rounded-lg border px-4 py-3 text-sm ${
+                  status.kind === "error"
+                    ? "border-red-300 bg-red-50 text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"
+                    : status.kind === "success"
+                      ? "border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-200"
+                      : "border-slate-300 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                }`}
+              >
+                {status.text}
+              </p>
+            )}
+          </div>
         </form>
+
+        {result && <ResumeResult result={result} />}
       </div>
     </main>
+  );
+}
+
+function ResumeResult({ result }: { result: Result }) {
+  const { resume } = result;
+  return (
+    <section className="mt-8 rounded-lg border border-slate-300 p-5 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-white">Your tailored resume</h2>
+        <button
+          type="button"
+          onClick={() => downloadPdf(result)}
+          className="rounded-full bg-accent px-5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90"
+        >
+          Download PDF
+        </button>
+      </div>
+      <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+        AI wrote this version. Check every line against your own resume before you use it.
+      </p>
+
+      <p className="mt-4 font-semibold text-slate-900 dark:text-white">{resume.name}</p>
+      <p>{[resume.phone, resume.email, resume.location].filter(Boolean).join(" | ")}</p>
+      {!!resume.links?.length && <p className="break-words">{resume.links.join(" | ")}</p>}
+
+      <ResultHeading>Summary</ResultHeading>
+      <p>{resume.summary}</p>
+
+      {!!resume.skills?.length && (
+        <>
+          <ResultHeading>Skills</ResultHeading>
+          <p>{resume.skills.join(", ")}</p>
+        </>
+      )}
+
+      <ResultHeading>Experience</ResultHeading>
+      {resume.experience.map((exp, i) => (
+        <ResultEntry key={i} title={`${exp.role}, ${exp.company}`} dates={exp.dates} bullets={exp.bullets} />
+      ))}
+
+      {!!resume.projects?.length && (
+        <>
+          <ResultHeading>Projects</ResultHeading>
+          {resume.projects.map((project, i) => (
+            <ResultEntry key={i} title={project.name} dates={project.dates} bullets={project.bullets} />
+          ))}
+        </>
+      )}
+
+      {!!resume.education?.length && (
+        <>
+          <ResultHeading>Education</ResultHeading>
+          {resume.education.map((edu, i) => (
+            <p key={i}>{[edu.degree, edu.school, edu.grade, edu.dates].filter(Boolean).join(", ")}</p>
+          ))}
+        </>
+      )}
+
+      {!!resume.certifications?.length && (
+        <>
+          <ResultHeading>Certifications</ResultHeading>
+          <p>{resume.certifications.join(", ")}</p>
+        </>
+      )}
+
+      {!!resume.awards?.length && (
+        <>
+          <ResultHeading>Awards</ResultHeading>
+          <p>{resume.awards.join(", ")}</p>
+        </>
+      )}
+    </section>
+  );
+}
+
+function ResultHeading({ children }: { children: string }) {
+  return <h3 className="mb-1 mt-4 font-semibold text-slate-900 dark:text-white">{children}</h3>;
+}
+
+function ResultEntry({ title, dates, bullets }: { title: string; dates?: string; bullets: string[] }) {
+  return (
+    <div className="mb-3">
+      <p className="font-medium text-slate-900 dark:text-white">
+        {title}
+        {dates ? ` (${dates})` : ""}
+      </p>
+      <ul className="list-disc pl-5">
+        {bullets.map((bullet, i) => (
+          <li key={i}>{bullet}</li>
+        ))}
+      </ul>
+    </div>
   );
 }

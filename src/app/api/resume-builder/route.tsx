@@ -99,13 +99,12 @@ export async function POST(request: NextRequest) {
 
     const pdfBuffer = await renderToBuffer(<ResumePdf resume={tailored} />);
 
-    return new NextResponse(new Uint8Array(pdfBuffer), {
-      status: 200,
-      headers: {
-        "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="${name.replace(/\s+/g, "_")}_Resume.pdf"`,
-      },
-    });
+    // The page shows the text next to the download, so people can read every
+    // line before they use it. Nothing is stored.
+    return NextResponse.json(
+      { resume: tailored, pdf: pdfBuffer.toString("base64") },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (error) {
     console.error("resume-builder error:", error);
     return NextResponse.json(

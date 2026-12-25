@@ -114,15 +114,24 @@ async function dataUrlBytes(url: string) {
 }
 
 /** Re-encodes any image as PNG or JPEG, the two formats PDF can embed. */
-async function toEmbeddable(src: string): Promise<{ bytes: ArrayBuffer; png: boolean }> {
-  if (src.startsWith("data:image/png")) return { bytes: await dataUrlBytes(src), png: true };
+// With `jpeg`, any image is re-encoded as a JPEG on white, so compression (which only
+// shrinks JPEGs) can work on photos that were PNG, WebP and so on.
+async function toEmbeddable(src: string, jpeg = false): Promise<{ bytes: ArrayBuffer; png: boolean }> {
   if (src.startsWith("data:image/jpeg")) return { bytes: await dataUrlBytes(src), png: false };
+  if (src.startsWith("data:image/png") && !jpeg) return { bytes: await dataUrlBytes(src), png: true };
   const img = await loadImage(src);
   const c = document.createElement("canvas");
   c.width = img.naturalWidth;
   c.height = img.naturalHeight;
-  c.getContext("2d")!.drawImage(img, 0, 0);
-  return { bytes: await dataUrlBytes(c.toDataURL("image/png")), png: true };
+  const ctx = c.getContext("2d")!;
+  if (jpeg) {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, c.width, c.height);
+  }
+  ctx.drawImage(img, 0, 0);
+  return jpeg
+    ? { bytes: await dataUrlBytes(c.toDataURL("image/jpeg", 0.92)), png: false }
+    : { bytes: await dataUrlBytes(c.toDataURL("image/png")), png: true };
 }
 
 function SignaturePad({ onUse, onClose }: { onUse: (src: string) => void; onClose: () => void }) {
@@ -215,7 +224,15 @@ function PasswordPrompt({ ask }: { ask: PasswordAsk }) {
   );
 }
 
-export default function PdfApp() {
+type PdfAppProps = {
+  /** Page heading; task pages such as "Compress PDF to 200 KB" set their own. */
+  title?: string;
+  blurb?: string;
+  /** Pre-fills the "compress to" size box, in KB. */
+  initialTargetKb?: number;
+};
+
+export default function PdfApp({ title = "PDF", blurb, initialTargetKb }: PdfAppProps = {}) {
   const [sources, setSources] = useState<Record<string, Source>>({});
   const hist = useHistory<DocState>(() => ({
     pages: [],
@@ -234,7 +251,7 @@ export default function PdfApp() {
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   // Optional upload limit in KB for "compress to size"; empty means a single standard pass.
-  const [targetKb, setTargetKb] = useState("");
+  const [targetKb, setTargetKb] = useState(initialTargetKb ? String(initialTargetKb) : "");
   const [ask, setAsk] = useState<PasswordAsk | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
@@ -426,7 +443,7 @@ export default function PdfApp() {
 
   // ---------- export ----------
 
-  async function buildPdf(pages: PageRef[], withExtras = true): Promise<Uint8Array> {
+  async function buildPdf(pages: PageRef[], withExtras = true, jpegPhotos = false): Promise<Uint8Array> {
     const { PDFDocument, StandardFonts, rgb, degrees } = await import("pdf-lib");
     const out = await PDFDocument.create();
     const loaded = new Map<string, Awaited<ReturnType<typeof PDFDocument.load>>>();
@@ -458,7 +475,7 @@ export default function PdfApp() {
       } else {
         page = out.addPage([ref.w, ref.h]);
         if (ref.kind === "image" && ref.imageSrc) {
-          const { bytes, png } = await toEmbeddable(ref.imageSrc);
+          const { bytes, png } = await toEmbeddable(ref.imageSrc, jpegPhotos);
           const img = png ? await out.embedPng(bytes) : await out.embedJpg(bytes);
           page.drawImage(img, { x: 0, y: 0, width: ref.w, height: ref.h });
         }
@@ -533,7 +550,7 @@ export default function PdfApp() {
     setBusy("Compressing…");
     setNotice(null);
     try {
-      const built = await buildPdf(st.pages);
+      const built = await buildPdf(st.pages, true, true);
       const kb = Number(targetKb);
       if (targetKb.trim() && Number.isFinite(kb) && kb > 0) {
         const target = Math.floor(kb * 1024);
@@ -762,7 +779,7 @@ export default function PdfApp() {
         />
       )}
       <div className="mx-auto max-w-[1500px]">
-        <AppHeader name="PDF" replaces="Acrobat" blurb="Merge, reorder, rotate, split, compress, unlock and protect PDFs; add text, highlights and signatures; convert to Word. Files stay on your device.">
+        <AppHeader name={title} replaces="Acrobat" blurb={blurb ?? "Merge, reorder, rotate, split, compress, unlock and protect PDFs; add text, highlights and signatures; convert to Word. Files stay on your device."}>
           <button className={btn} onClick={() => openRef.current?.click()}>
             <FolderOpen size={14} /> {st.pages.length ? "Add PDFs" : "Open PDF"}
           </button>

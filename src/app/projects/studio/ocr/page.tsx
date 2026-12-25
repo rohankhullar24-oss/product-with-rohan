@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ClientOnly from "@/components/studio/ClientOnly";
 import ToolGuide from "@/components/studio/ToolGuide";
+import { TOOL_GUIDES } from "@/components/studio/guides";
 import OcrApp from "@/components/studio/OcrApp";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function OcrPage() {
   return (
     <>
-      <ClientOnly>
+      <ClientOnly title={TOOL_GUIDES["ocr"]?.heading}>
         <OcrApp />
       </ClientOnly>
       <ToolGuide slug="ocr" />

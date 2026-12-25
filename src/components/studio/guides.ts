@@ -59,7 +59,8 @@ export const TOOL_GUIDES: Record<string, ToolGuide> = {
     faq: [
       { q: "Is this image to text converter free?", a: "Yes. It is free, with no sign-up and no limit on how many images you convert." },
       { q: "Is my image uploaded?", a: "No. The image stays on your device and the text is recognised in your browser. The first time you use a language, the browser downloads that language's recognition data." },
-      { q: "Does it work with Hindi?", a: "Yes. Hindi is one of the 12 supported languages, alongside English and 10 others." },
+      { q: "Does it work with Hindi?", a: "Yes. Choose Hindi as the language and it reads Devanagari text from a photo, screenshot or scan, so you can copy it or save it as a Word file. Hindi is one of 12 supported languages." },
+      { q: "Can I convert a Hindi PDF to Word or text?", a: "Not directly: the tool reads images, not PDFs. Take a screenshot of each PDF page, or save the page as an image, then open it here, choose Hindi and save the text as Word or .txt." },
       { q: "How accurate is it?", a: "Clear, well-lit, straight photos of printed text work best. Handwriting and blurry or angled photos give weaker results." },
     ],
   },
@@ -83,6 +84,8 @@ export const TOOL_GUIDES: Record<string, ToolGuide> = {
       { q: "How do I open a zip file without software?", a: "Open it here. The zip is read in your browser, so you can preview and extract files on any computer or phone without installing anything." },
       { q: "Can I open a password-protected zip?", a: "Yes, if you know the password. Enter it when asked and the files open as normal." },
       { q: "Are my files uploaded?", a: PRIVATE },
+      { q: "How do I open a zip file on iPhone or Android?", a: "Open this page in your phone's browser, tap to open a zip and choose it from Files (iPhone) or Downloads (Android). You can then preview the files and save the ones you need. Nothing to install." },
+      { q: "How do I open a zip file I got on WhatsApp?", a: "Save the zip to your phone first: open it in WhatsApp and use Share or Save to put it in Files or Downloads. Then open it here." },
       { q: "Does it open RAR or 7z files?", a: "No. It works with .zip files only." },
     ],
   },
@@ -126,6 +129,7 @@ export const TOOL_GUIDES: Record<string, ToolGuide> = {
     ],
     faq: [
       { q: "Is this video editor free with no watermark?", a: "Yes. It is free and nothing is stamped on your video." },
+      { q: "Do I need to sign up?", a: "No. There is no account or sign-up. Open the editor and start." },
       { q: "What format does it export?", a: "WebM. Most browsers, YouTube and many apps accept WebM. If you need MP4, convert the WebM file afterwards." },
       { q: "Are my videos uploaded?", a: PRIVATE },
     ],

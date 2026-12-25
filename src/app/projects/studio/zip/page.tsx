@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import ClientOnly from "@/components/studio/ClientOnly";
 import ToolGuide from "@/components/studio/ToolGuide";
+import { TOOL_GUIDES } from "@/components/studio/guides";
 import ZipApp from "@/components/studio/ZipApp";
 
 export const metadata: Metadata = {
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function ZipPage() {
   return (
     <>
-      <ClientOnly>
+      <ClientOnly title={TOOL_GUIDES["zip"]?.heading}>
         <ZipApp />
       </ClientOnly>
       <ToolGuide slug="zip" />

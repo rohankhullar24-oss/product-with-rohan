@@ -113,4 +113,4 @@ Signal's version fits in one line: it promises to be able to guarantee privacy o
 
 ## Go deeper
 
-If you want more frameworks like this one for working PMs, the Product with Rohan Handbook has 337 pages across five volumes. Take a look at [productwithrohan.online/handbook](https://productwithrohan.online/handbook).
+If you want more frameworks like this one for working PMs, the Product with Rohan Handbook has 278 pages across five volumes. Take a look at [productwithrohan.online/handbook](https://productwithrohan.online/handbook).

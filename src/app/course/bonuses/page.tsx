@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { COURSE } from "@/lib/course/content";
 import { courseAccess } from "@/lib/course/access";
-import { BONUS_DOCS } from "@/lib/course/bonus";
+import { BONUS_DOCS, BONUS_KIT_FILES } from "@/lib/course/bonus";
 
 export const dynamic = "force-dynamic";
 
@@ -40,17 +40,17 @@ export default async function BonusesPage() {
             <section className={card}>
               <h2 className="font-semibold text-navy dark:text-white">The Product Manager Handbook</h2>
               <p className="mt-1 text-sm text-slate dark:text-slate-400">
-                337 pages in five volumes, including AI product management and company interview guides.
+                278 pages in five volumes, including AI product management and company interview guides.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <a href="/api/course/bonus?file=handbook-pdf" className={btn}>
                   Download PDF
                 </a>
-                <a href="/api/course/bonus?file=handbook-pdf-small" className={btn}>
-                  Smaller PDF
-                </a>
                 <a href="/api/course/bonus?file=handbook-docx" className={btn}>
                   Word file
+                </a>
+                <a href="/api/course/bonus?file=handbook-templates" className={btn}>
+                  Fill-in templates
                 </a>
               </div>
             </section>
@@ -63,11 +63,13 @@ export default async function BonusesPage() {
                   <Link href={`/course/bonuses/${d.slug}`} className={btn}>
                     Open it
                   </Link>
-                  {d.slug === "prd-and-eval-kit" && (
-                    <a href="/api/course/bonus?file=eval-sheet" className={btn}>
-                      Download the eval sheet
-                    </a>
-                  )}
+                  {Object.entries(BONUS_KIT_FILES)
+                    .filter(([, f]) => f.doc === d.slug)
+                    .map(([key, f]) => (
+                      <a key={key} href={`/api/course/bonus?file=${key}`} className={btn}>
+                        {f.label}
+                      </a>
+                    ))}
                 </div>
               </section>
             ))}

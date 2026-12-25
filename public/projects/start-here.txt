@@ -1,0 +1,34 @@
+FROM PRD TO PROTOTYPE: AI FOR PRODUCT MANAGERS
+Starter files for the weekly builds
+
+What the builds use
+  week1-shoe-store   app.py, a small support bot. You rewrite its instructions.
+  week3-policy-bot   app.py and four policy files. The bot answers from them.
+  week4-order-tools  app.py with two tools and an approval step.
+  week5-eval-sheet   A test sheet (open the .csv in Excel or Google Sheets) and a readiness sheet.
+  week6-prd          The AI PRD template.
+  Week 2 uses your week 1 bot, so it has no files of its own.
+
+Before you start
+  1. Python 3.10 or newer. Open a terminal and type:  python3 --version
+     (on Windows:  python --version)
+  2. In the same terminal:  pip install anthropic
+
+Set your key
+  The bots use Claude through an API key. Create one in the Claude Console, which is a separate
+  account from claude.ai and needs a small amount of credit. Then, in the terminal you will use:
+
+    Mac or Linux:         export ANTHROPIC_API_KEY="paste-your-key-here"
+    Windows PowerShell:   $env:ANTHROPIC_API_KEY="paste-your-key-here"
+
+  This lasts until you close the terminal. Never share the key or put it in a file you upload.
+
+Run a bot
+  cd into the week's folder, then:  python3 app.py   (on Windows:  python app.py)
+  Type quit to stop.
+
+If something breaks
+  "command not found: python3"    Python is not installed, or the terminal was open before you installed it.
+  "No module named anthropic"     Run the pip install step again.
+  An authentication error         The key is missing in this terminal. Set it again.
+  A credit or billing error       Add credit in the Claude Console.

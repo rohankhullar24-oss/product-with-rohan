@@ -113,4 +113,4 @@ You may still decide not to build it. But you will be deciding on evidence inste
 
 ## Practice this with the Handbook
 
-If you want to practice applying frameworks like this to interview-style product questions, the Product With Rohan Handbook (337 pages across five volumes) is built for that: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).
+If you want to practice applying frameworks like this to interview-style product questions, the Product With Rohan Handbook (278 pages across five volumes) is built for that: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).

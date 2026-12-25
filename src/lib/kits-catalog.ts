@@ -48,7 +48,7 @@ export const KITS: Kit[] = [
       "50 prompts in 9 sections, from interview guides to OKRs",
       "5 prompts to try first, and a weak versus strong prompt example",
       "New for 2026: prompts for prototyping with Claude Code, Cursor and Replit, and for writing agent instructions",
-      "PDF to read and Word file to copy from, 9 pages",
+      "PDF to read and Word file to copy from, 10 pages",
     ],
     forWho: [
       "PMs who use ChatGPT, Claude or Gemini and want better first drafts",
@@ -71,11 +71,11 @@ export const KITS: Kit[] = [
     description:
       "A normal PRD skips what makes AI features hard: answers that change, answers that are wrong, and a cost on every request. This kit adds those sections, gives you an eval plan to decide when the feature is good enough to launch, and shows both filled in for a support chatbot at a made-up shoe store.",
     includes: [
-      "AI PRD template with sections for AI behaviour, failure modes, quality bar and cost",
-      "Eval plan template, plus how to write test cases two judges agree on",
+      "Blank AI PRD template in Word, with sections for AI behaviour, failure modes, quality bar and cost",
+      "Eval plan template in the same file, plus how to write test cases two judges agree on",
       "12-point pre-launch checklist for AI features",
-      "A filled-in example for a support chatbot, with the cost maths worked out",
-      "Excel eval sheet with 20 test cases that scores your pass rate for you",
+      "A filled-in example for a support chatbot, with its policy text and the cost maths worked out",
+      "Excel eval sheet that scores your pass rate for you: a blank tab for your feature and 20 example test cases",
       "PDF, Word and Excel files",
     ],
     forWho: [
@@ -89,7 +89,8 @@ export const KITS: Kit[] = [
     files: [
       { key: "pdf", label: "Download the PDF", filename: "AI-PRD-and-Eval-Kit.pdf", contentType: PDF, path: "ai-prd-eval-kit/pdf" },
       { key: "docx", label: "Download the Word file", filename: "AI-PRD-and-Eval-Kit.docx", contentType: DOCX, path: "ai-prd-eval-kit/docx" },
-      { key: "xlsx", label: "Download the eval sheet (Excel)", filename: "AI-Eval-Sheet-Stride-and-Co.xlsx", contentType: XLSX, path: "ai-prd-eval-kit/xlsx" },
+      { key: "template", label: "Download the blank PRD and eval plan (Word)", filename: "AI-PRD-and-Eval-Plan-Template.docx", contentType: DOCX, path: "ai-prd-eval-kit/template" },
+      { key: "xlsx", label: "Download the eval sheet (Excel)", filename: "AI-Eval-Sheet.xlsx", contentType: XLSX, path: "ai-prd-eval-kit/xlsx" },
     ],
   },
   {
@@ -101,7 +102,7 @@ export const KITS: Kit[] = [
       "AI PM interviews add three checks to every round: do you know when AI is the right tool, can you define good for an answer that changes every time, and do you think about cost, speed and failure. This pack trains all three, with answer structures, practice questions in five rounds, fully worked answers and a 14-day plan.",
     includes: [
       "Answer structures for AI product sense, evals and trade-off questions",
-      "60 practice questions across product sense, evals, technical depth, strategy and behavioural rounds, with what a strong answer covers",
+      "60 practice questions across product sense, evals, technical depth, strategy and behavioural rounds, each with a note on what a strong answer covers",
       "4 fully worked answers, from designing an AI feature to cutting its cost",
       "30 AI terms explained in one plain sentence each",
       "A 14-day prep plan and a mock interview scorecard",
@@ -124,20 +125,21 @@ export const KITS: Kit[] = [
     slug: "pm-resume-kit",
     name: "The PM Resume and Portfolio Kit",
     priceInr: 199,
-    tagline: "A one-page PM resume template, 40 before-and-after bullets and a case study template.",
+    tagline: "One-page PM resume templates, 40 before-and-after bullets and a case study template.",
     description:
-      "Recruiters want three answers from a PM resume in seconds: your level, what you shipped and whether it worked. This kit gives you a Word template with the right sections, a bullet formula with 40 rewritten examples, three sample resumes for different paths into product, and templates for a portfolio case study and a teardown.",
+      "Recruiters want three answers from a PM resume in seconds: your level, what you shipped and whether it worked. This kit gives you three Word templates with the right sections for a working PM, a fresher and a career switcher, a bullet formula with 40 rewritten examples, four finished sample resumes, and templates for a portfolio case study and a teardown.",
     includes: [
-      "Editable one-page resume template in Word",
+      "3 one-page resume templates in Word: working PM, fresher and career switcher",
       "A bullet formula and 40 before-and-after bullets for growth, retention, monetisation, B2B, AI features and career switchers",
-      "3 sample resumes: a working PM, an engineer moving into product and a marketer moving into product",
+      "How to find your own numbers, and what to write when you have none",
+      "4 finished sample resumes in Word: a working PM, an engineer and a marketer moving into product, and a fresher",
       "Case study and teardown templates for your portfolio",
       "A send-ready checklist, plus LinkedIn headline and About formulas",
-      "PDF guide, Word guide and Word resume template, 13 pages",
+      "15-page guide in PDF and Word",
     ],
     forWho: [
       "PMs updating their resume for their next role",
-      "Engineers, analysts and marketers applying for their first PM job",
+      "Students, engineers, analysts and marketers applying for their first PM job",
     ],
     previews: [
       { src: "/kits/pm-resume-kit-cover.png", alt: "Cover of The PM Resume and Portfolio Kit" },
@@ -146,7 +148,13 @@ export const KITS: Kit[] = [
     files: [
       { key: "pdf", label: "Download the PDF guide", filename: "PM-Resume-and-Portfolio-Kit.pdf", contentType: PDF, path: "pm-resume-kit/pdf" },
       { key: "docx", label: "Download the Word guide", filename: "PM-Resume-and-Portfolio-Kit.docx", contentType: DOCX, path: "pm-resume-kit/docx" },
-      { key: "template", label: "Download the resume template (Word)", filename: "PM-Resume-Template.docx", contentType: DOCX, path: "pm-resume-kit/template" },
+      { key: "template", label: "Resume template: working PM (Word)", filename: "PM-Resume-Template-Working-PM.docx", contentType: DOCX, path: "pm-resume-kit/template" },
+      { key: "template-fresher", label: "Resume template: fresher (Word)", filename: "PM-Resume-Template-Fresher.docx", contentType: DOCX, path: "pm-resume-kit/template-fresher" },
+      { key: "template-switcher", label: "Resume template: career switcher (Word)", filename: "PM-Resume-Template-Career-Switcher.docx", contentType: DOCX, path: "pm-resume-kit/template-switcher" },
+      { key: "sample-1", label: "Sample resume: working PM", filename: "Sample-Resume-1-Working-PM.docx", contentType: DOCX, path: "pm-resume-kit/sample-1" },
+      { key: "sample-2", label: "Sample resume: engineer to APM", filename: "Sample-Resume-2-Engineer-to-APM.docx", contentType: DOCX, path: "pm-resume-kit/sample-2" },
+      { key: "sample-3", label: "Sample resume: marketer to PM", filename: "Sample-Resume-3-Marketer-to-PM.docx", contentType: DOCX, path: "pm-resume-kit/sample-3" },
+      { key: "sample-4", label: "Sample resume: fresher", filename: "Sample-Resume-4-Fresher.docx", contentType: DOCX, path: "pm-resume-kit/sample-4" },
     ],
   },
   {
@@ -158,15 +166,15 @@ export const KITS: Kit[] = [
     tagline: "Five volumes and 93 chapters on product management, from foundations to interviews.",
     description:
       "PM foundations, product sense, execution, AI product management and company interview guides, with frameworks, templates and prompts in the appendices.",
-    includes: ["PDF (compressed and original) and Word file", "Five volumes, 93 chapters, glossary and index"],
+    includes: ["PDF, Word file and a separate file of fill-in templates", "Five volumes, 93 chapters, glossary and index"],
     forWho: ["Aspiring and working PMs who want one reference to come back to"],
     previews: [],
     page: "/handbook",
     listed: false,
     files: [
-      { key: "pdf-compressed", label: "Download PDF (1.5MB, faster)", filename: "The-Product-Manager-Handbook-compressed.pdf", contentType: PDF, path: "The-Product-Manager-Handbook-compressed.pdf", onDisk: true },
+      { key: "pdf", label: "Download PDF", filename: "The-Product-Manager-Handbook.pdf", contentType: PDF, path: "The-Product-Manager-Handbook.pdf", onDisk: true },
       { key: "docx", label: "Download Word (.docx)", filename: "The-Product-Manager-Handbook.docx", contentType: DOCX, path: "The-Product-Manager-Handbook.docx", onDisk: true },
-      { key: "pdf", label: "Download PDF (4.6MB, original)", filename: "The-Product-Manager-Handbook.pdf", contentType: PDF, path: "The-Product-Manager-Handbook.pdf", onDisk: true },
+      { key: "templates", label: "Download the templates (.docx)", filename: "Handbook-Templates.docx", contentType: DOCX, path: "Handbook-Templates.docx", onDisk: true },
     ],
   },
 ];
@@ -192,10 +200,10 @@ KITS.unshift({
   includes: [
     "The Product Manager Handbook (₹499): 93 chapters, PDF and Word",
     "The AI Prompt Pack for Product Managers (₹199): 50 prompts",
-    "The AI PRD and Eval Kit (₹299): templates, a worked example and an Excel eval sheet",
+    "The AI PRD and Eval Kit (₹299): a blank Word template, a worked example and an Excel eval sheet",
     "The AI PM Interview Pack (₹249): 60 questions, 4 worked answers, a 14-day plan",
-    "The PM Resume and Portfolio Kit (₹199): Word template, 40 bullets, 3 sample resumes",
-    "13 files on one download page that keeps working, with free updates",
+    "The PM Resume and Portfolio Kit (₹199): 3 Word templates, 40 bullets, 4 sample resumes",
+    "20 files on one download page that keeps working, with free updates",
   ],
   forWho: [
     "PMs preparing for their next role who want the whole set",

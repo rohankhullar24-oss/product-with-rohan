@@ -61,6 +61,6 @@ If you truly can't share a number, give scale and direction instead: "for a prod
 
 Read each bullet and ask "so what?" If the bullet doesn't answer it, add the result. Then ask "how do you know?" If it doesn't answer that, add the number.
 
-If you want a ready template, my [PM Resume and Portfolio Kit](https://productwithrohan.online/products/pm-resume-kit) has a one-page resume template, 40 before-and-after bullets, 3 sample resumes and a case study template for your portfolio. And once the resume gets you the call, the [AI PM Interview Pack](https://productwithrohan.online/products/ai-pm-interview-pack) helps with the interviews that follow.
+If you want a ready template, my [PM Resume and Portfolio Kit](https://productwithrohan.online/products/pm-resume-kit) has three one-page resume templates, 40 before-and-after bullets, 4 sample resumes and a case study template for your portfolio. And once the resume gets you the call, the [AI PM Interview Pack](https://productwithrohan.online/products/ai-pm-interview-pack) helps with the interviews that follow.
 
 For everything else on getting into product and doing well once you're there, from product sense to company interview guides, read [The Product Manager Handbook](https://productwithrohan.online/handbook).

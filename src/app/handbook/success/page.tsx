@@ -47,9 +47,9 @@ export default async function HandbookSuccessPage({
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <HandbookDownloadButton
-                href={`/api/handbook/download?type=pdf-compressed&${downloadParams}`}
-                filename="The-Product-Manager-Handbook-compressed.pdf"
-                label="Download PDF (1.5MB, faster)"
+                href={`/api/handbook/download?type=pdf&${downloadParams}`}
+                filename="The-Product-Manager-Handbook.pdf"
+                label="Download PDF"
                 className="rounded-full bg-navy px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-accent disabled:opacity-70 dark:bg-slate-700 dark:hover:bg-accent"
               />
               <HandbookDownloadButton
@@ -59,16 +59,14 @@ export default async function HandbookSuccessPage({
                 className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-medium text-navy transition-colors hover:border-accent hover:text-accent disabled:opacity-70 dark:border-slate-600 dark:text-white dark:hover:border-accent dark:hover:text-accent"
               />
               <HandbookDownloadButton
-                href={`/api/handbook/download?type=pdf&${downloadParams}`}
-                filename="The-Product-Manager-Handbook.pdf"
-                label="Download PDF (4.6MB, original)"
+                href={`/api/handbook/download?type=templates&${downloadParams}`}
+                filename="Handbook-Templates.docx"
+                label="Download the templates (.docx)"
                 className="rounded-full border border-slate-300 px-5 py-2.5 text-sm font-medium text-navy transition-colors hover:border-accent hover:text-accent disabled:opacity-70 dark:border-slate-600 dark:text-white dark:hover:border-accent dark:hover:text-accent"
               />
             </div>
             <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
-              The compressed PDF looks and reads identically — same text, same layout — but has
-              slightly reduced accessibility tagging for screen readers. Choose the original if
-              that matters to you.
+              The PDF is best for reading. Use the Word file to add notes, and the templates file to fill in.
             </p>
 
             {orderId && paymentId && signature && (

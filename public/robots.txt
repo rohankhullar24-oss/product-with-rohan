@@ -3,7 +3,8 @@ Allow: /
 Disallow: /api/
 Disallow: /.next/
 # Signed-in and personal areas: nothing here for search results.
-Disallow: /journey
+# /journey is deliberately not listed: it sends `X-Robots-Tag: noindex`, and
+# Google can only see that header (and drop the page) if it may crawl the URL.
 Disallow: /course/dashboard
 Disallow: /productshot/dashboard
 Disallow: /productshot/login
@@ -25,7 +26,6 @@ User-agent: Google-Extended
 User-agent: Applebot-Extended
 Allow: /
 Disallow: /api/
-Disallow: /journey
 Disallow: /course/dashboard
 Disallow: /productshot/dashboard
 Disallow: /productshot/login

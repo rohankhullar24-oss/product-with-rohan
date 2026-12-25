@@ -17,7 +17,7 @@ export default function OcrPage() {
       <ClientOnly title={TOOL_GUIDES["ocr"]?.heading}>
         <OcrApp />
       </ClientOnly>
-      <ToolGuide slug="ocr" />
+      <ToolGuide slug="ocr" related={[{ href: "/projects/studio/ocr/hindi-image-to-text", label: "Hindi image to text" }]} />
     </>
   );
 }

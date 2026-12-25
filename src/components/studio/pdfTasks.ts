@@ -162,6 +162,68 @@ export const PDF_TASKS: PdfTask[] = [
   },
 ];
 
+PDF_TASKS.push(
+  {
+    slug: "split-pdf",
+    title: "Split PDF Online Free: Separate or Extract Pages",
+    description:
+      "Split a PDF into single pages, or pull out just the pages you need into a new PDF. Free, no sign-up, and the file never leaves your device.",
+    h1: "Split PDF",
+    blurb: "Open a PDF, then click Split all for one file per page, or select pages and click Extract selected. Files stay on your device.",
+    guide: {
+      heading: "How to split a PDF",
+      intro:
+        "Break a PDF into separate pages, or extract only the pages you need, such as one certificate from a bundle or a single chapter. Every page shows as a thumbnail, so you can see exactly what you are taking out. Nothing is uploaded.",
+      steps: [
+        "Click Add PDFs and choose your file.",
+        "To get every page as its own PDF, click Split all. Each page downloads as a separate file.",
+        "To pull out some pages, click them to select (Shift or Ctrl for several), then click Extract selected.",
+        "The extracted pages download as one new PDF.",
+      ],
+      features: [
+        "Split every page into its own PDF",
+        "Extract selected pages into one new PDF",
+        "Reorder or rotate pages before extracting",
+        "No upload, no sign-up and no watermark",
+      ],
+      faq: [
+        { q: "How do I split a PDF into separate pages?", a: "Open the PDF and click Split all. Each page downloads as its own PDF, named page-1.pdf, page-2.pdf and so on." },
+        { q: "How do I extract certain pages from a PDF?", a: "Click the pages you want (hold Shift or Ctrl to pick several), then click Extract selected. You get one PDF with only those pages." },
+        { q: "Is my PDF uploaded?", a: PRIVATE_A },
+      ],
+    },
+  },
+  {
+    slug: "pdf-to-word",
+    title: "PDF to Word Converter Online Free, No Upload",
+    description:
+      "Convert the text of a PDF into an editable Word (.docx) file. Free, no sign-up, and the PDF is converted in your browser.",
+    h1: "PDF to Word",
+    blurb: "Open a PDF and click To Word. You get a .docx with the PDF's text, ready to edit. Files stay on your device.",
+    guide: {
+      heading: "How to convert a PDF to Word",
+      intro:
+        "Get the text out of a PDF and into a Word document you can edit. The converter keeps the text, one paragraph per line, but not the layout, tables or images. It works in your browser, so the document is never uploaded.",
+      steps: [
+        "Click Add PDFs and choose your file.",
+        "Delete any pages you don't need.",
+        "Click To Word. A .docx file downloads.",
+        "Open it in Word, Google Docs or the Open Studio Docs editor.",
+      ],
+      features: [
+        "Text from every page into one .docx",
+        "Choose which pages to include by deleting the rest first",
+        "No upload, no sign-up and no watermark",
+      ],
+      faq: [
+        { q: "Does it keep the formatting?", a: "No. It copies the text, one paragraph per line, but not the layout, fonts, tables or images. It is best for getting text you can edit quickly." },
+        { q: "Can it convert a scanned PDF to Word?", a: "Not directly: a scanned page is an image with no text in it. Take a screenshot of each page, then open it in the free image-to-text tool, which reads the text and can save it as Word." },
+        { q: "Is my PDF uploaded?", a: PRIVATE_A },
+      ],
+    },
+  },
+);
+
 export function getPdfTask(slug: string) {
   return PDF_TASKS.find((t) => t.slug === slug);
 }

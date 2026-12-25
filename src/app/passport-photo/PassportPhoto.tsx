@@ -80,13 +80,13 @@ function save(href: string, filename: string) {
   a.click();
 }
 
-export default function PassportPhoto() {
+export default function PassportPhoto({ initialPreset = "india" }: { initialPreset?: PresetId } = {}) {
   const fileRef = useRef<HTMLInputElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ px: number; py: number; box: Box } | null>(null);
 
   const [attire, setAttire] = useState<Attire>("none");
-  const [preset, setPreset] = useState<PresetId>("india");
+  const [preset, setPreset] = useState<PresetId>(initialPreset);
   const [job, setJob] = useState<Job | null>(null);
   const [box, setBox] = useState<Box | null>(null);
   const [busy, setBusy] = useState<"" | "processing" | "paying" | "building">("");

@@ -28,9 +28,9 @@ const LANGS: [string, string][] = [
 
 type Result = { text: string; confidence: number; pdf: Uint8Array | null };
 
-export default function OcrApp() {
+export default function OcrApp({ initialLang = "eng", title, blurb }: { initialLang?: string; title?: string; blurb?: string } = {}) {
   const [image, setImage] = useState<{ url: string; file: Blob; name: string } | null>(null);
-  const [lang, setLang] = useState("eng");
+  const [lang, setLang] = useState(initialLang);
   const [progress, setProgress] = useState<{ status: string; value: number } | null>(null);
   const [result, setResult] = useState<Result | null>(null);
   const [text, setText] = useState("");
@@ -102,7 +102,7 @@ export default function OcrApp() {
       <input ref={pickRef} type="file" accept="image/*" className="hidden" onChange={onPick} />
       <input ref={camRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={onPick} />
       <div className="mx-auto max-w-[1300px]">
-        <AppHeader name="Scan" replaces="Acrobat Scan" blurb="Turn a photo or scanned page into editable, selectable text. Recognition runs in your browser.">
+        <AppHeader name={title ?? "Scan"} replaces="Acrobat Scan" blurb={blurb ?? "Turn a photo or scanned page into editable, selectable text. Recognition runs in your browser."}>
           <button className={btn} onClick={() => camRef.current?.click()}><Camera size={14} /> Take photo</button>
           <button className={btn} onClick={() => pickRef.current?.click()}><ImagePlus size={14} /> Pick image</button>
         </AppHeader>

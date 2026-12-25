@@ -52,6 +52,13 @@ export default function PassportPhotoPage() {
             the safest choice; the attire options suit job, exam and ID forms. Check the latest rules of
             the office you are applying to.
           </p>
+          <p>
+            Applying for a US visa or OCI? Use the{" "}
+            <Link href="/passport-photo/oci-us-visa" className="text-teal-600 hover:underline">
+              OCI and US visa photo maker
+            </Link>
+            , with the 2 × 2 inch size already selected.
+          </p>
         </section>
         <FaqSection
           className="mt-12"

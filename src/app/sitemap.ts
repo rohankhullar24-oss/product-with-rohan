@@ -27,6 +27,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     projectPaths.add(`/projects/${p.slug}`);
   }
   projectPaths.add("/projects/decision-dice/wheel");
+  projectPaths.add("/projects/studio/ocr/hindi-image-to-text");
+  projectPaths.add("/passport-photo/oci-us-visa");
   const projectRoutes = [...projectPaths].map((path) => ({
     url: `${baseUrl}${path}`,
     changeFrequency: "monthly" as const,

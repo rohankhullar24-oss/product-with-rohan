@@ -3,9 +3,9 @@ import { Metadata } from "next";
 import { getAllPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
-  title: "Blogs | Rohan Khullar | AI, Product, and Technology Insights",
+  title: { absolute: "Product Management and AI Blog | Rohan Khullar" },
   description:
-    "Research and writing on AI agents, product management, and technology. Insights from a working Product Manager.",
+    "Practical writing for product managers on AI agents, PRDs, product sense and tech news, from a working PM. New posts every week.",
   keywords: ["blog", "product management", "AI", "technology"],
   alternates: { canonical: "/blogs", types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {

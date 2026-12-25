@@ -1,6 +1,6 @@
 ---
 title: "Chime Cut 10% of Its Staff on the Same Week AI Startups Raised $510B — What the Split Means for PMs"
-seoTitle: "AI Layoffs vs Record AI Funding: What It Means for PMs"
+seoTitle: "Chime Layoffs and Record AI Funding: What PMs Should Know"
 description: "Fintech Chime laid off 10% of its workforce citing AI-driven efficiency, the same week Crunchbase reported a record $510B in H1 2026 startup funding, 70% of it AI. Two sides of one trade, and PMs are the ones who have to make it real."
 seoDescription: "Chime cut 10% of staff for AI efficiency the same week startups raised a record $510B, 70% of it AI. Why both happen at once, and what PMs do about it."
 date: "2026-08-02"

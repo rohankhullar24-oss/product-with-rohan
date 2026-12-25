@@ -1,6 +1,8 @@
 ---
 title: "Agile Methodologies in the Age of AI: How Teams Are Evolving"
 description: "How AI is forcing agile teams to evolve beyond traditional sprint-based planning, velocity metrics, and estimation. Practical patterns from startups to enterprises."
+seoDescription: "How AI changes agile teams: forecasting velocity, predicting sprint completion and moving past story-point estimation. Practical patterns from real teams."
+seoTitle: "AI in Agile: Velocity Forecasting and Sprint Planning"
 date: "2026-06-27"
 ---
 

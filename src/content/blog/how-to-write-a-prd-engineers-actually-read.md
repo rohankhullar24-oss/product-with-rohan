@@ -2,6 +2,7 @@
 title: "The PRD Template Is Not the Problem. Here's How to Write One Engineers Actually Read."
 seoTitle: "How to Write a PRD Engineers Actually Read"
 description: "Most PRDs fail before a single line of code gets written, not because the template was wrong, but because they answer the wrong questions in the wrong order. A practical, section-by-section guide to writing a PRD your engineering team will actually use."
+seoDescription: "A section-by-section guide to writing a PRD engineers actually read: what to answer first, a before-and-after example, and how to keep it alive after review."
 date: "2026-08-13"
 ---
 

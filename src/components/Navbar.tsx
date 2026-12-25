@@ -13,6 +13,7 @@ const anchorLinks = [
 const pageLinks = [
   { href: "/blogs", label: "Blogs" },
   { href: "/productshot", label: "Product Shots" },
+  { href: "/course", label: "AI course" },
   { href: "/products", label: "Shop" },
   { href: "/services", label: "Services" },
 ];

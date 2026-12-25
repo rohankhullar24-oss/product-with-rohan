@@ -25,6 +25,11 @@ export default async function CourseLanding({ searchParams }: Props) {
   const { link } = await searchParams;
   const price = currentPriceInr();
   const founding = isFoundingPrice();
+  const openWeeks = WEEKS.filter((w) => isOpen(w)).length;
+  const openNow =
+    openWeeks < WEEKS.length
+      ? `Weeks 1 to ${openWeeks} are open now, and a new week opens every Friday until week ${WEEKS.length}. Buy once and each week opens for you as it comes out.`
+      : "All six weeks are open now.";
   return (
     <main className="flex-1 bg-white px-6 py-16 dark:bg-slate-950 sm:py-24">
       <script
@@ -60,7 +65,7 @@ export default async function CourseLanding({ searchParams }: Props) {
         </Link>
 
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
-          Self-paced · Tutorials in English · Videos in English and हिंदी · A new week every Friday
+          30 short video lessons in English and हिंदी · Written tutorials in English · Self-paced
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
           Your AI PM portfolio in 6 weeks
@@ -76,10 +81,10 @@ export default async function CourseLanding({ searchParams }: Props) {
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
-            href="/course/week/1"
+            href="/course/week/1/lesson/1.1"
             className="rounded-lg bg-accent px-6 py-3 text-center font-semibold text-white transition hover:opacity-90"
           >
-            Start week 1 free
+            Watch the first lesson free
           </Link>
           <a
             href="#buy"
@@ -89,8 +94,8 @@ export default async function CourseLanding({ searchParams }: Props) {
           </a>
         </div>
         <p className="mt-3 text-sm text-slate dark:text-slate-400">
-          <span className="font-semibold text-navy dark:text-white">Try it free:</span> week 1 is free and complete,
-          with no card needed. Pay only if you want the rest.
+          <span className="font-semibold text-navy dark:text-white">Try it free:</span> all five week 1 lessons are
+          open, with no sign-up and no payment to me. Pay only if you want the rest.
         </p>
 
         <section className="mt-14">
@@ -98,8 +103,8 @@ export default async function CourseLanding({ searchParams }: Props) {
             Watch a lesson: {sample.id} {sample.title}
           </h2>
           <p className="mt-1 text-sm text-slate dark:text-slate-400">
-            Lesson videos are being added, in English and in Hindi, starting with this one. Every lesson also has a
-            written step-by-step tutorial and a quiz.
+            All 30 lessons have a video like this one, about two to three minutes long, in English and in Hindi. Each
+            also has a written step-by-step tutorial and a quiz.
           </p>
           <div className="mt-4">
             <LessonVideo lesson={sample} />
@@ -166,7 +171,7 @@ export default async function CourseLanding({ searchParams }: Props) {
           <div className="rounded-xl border border-slate-200 p-6 dark:border-slate-800">
             <h2 className="text-lg font-semibold text-navy dark:text-white">Try before you pay</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate dark:text-slate-400">
-              Do all of week 1 free, with no card. Pay only if you want the rest. Because week 1 is free, all sales
+              Watch and read all of week 1 free. Pay only if you want the rest. Because week 1 is free, all sales
               are final.
             </p>
           </div>
@@ -260,10 +265,9 @@ export default async function CourseLanding({ searchParams }: Props) {
             </p>
           )}
           <p className="mt-2 mb-4 text-sm text-slate dark:text-slate-400">
-            Week 2 is open now, and a new week opens every Friday until week 6. Buy once and each week opens for you
-            as it comes out. Every lesson has a written tutorial, a worked example and a quiz, and every week has a
+            {openNow} Every lesson has a video, a written tutorial, a worked example and a quiz, and every week has a
             real-world case, an interactive tool, templates and instant automatic feedback on your build. You get a certificate
-            when you finish. Videos are being added.
+            when you finish.
           </p>
           <CourseBuy price={price} fullPrice={COURSE.priceInr} founding={founding} courseName={COURSE.name} />
         </section>
@@ -274,7 +278,17 @@ export default async function CourseLanding({ searchParams }: Props) {
             <div>
               <dt className="font-semibold text-navy dark:text-white">Is it video?</dt>
               <dd className="mt-1 text-slate dark:text-slate-400">
-                It&apos;s reading-first, with step-by-step builds. Videos are being added, in English and Hindi.
+                Yes. All 30 lessons have a short animated video, in English and Hindi, plus a written tutorial in
+                English with the steps for your build.
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-navy dark:text-white">Do I need to code?</dt>
+              <dd className="mt-1 text-slate dark:text-slate-400">
+                You don&apos;t write an app from scratch. You run starter files and edit the instructions inside them, and
+                the tutorial gives you each step. The builds need a laptop, Python and a Claude API key, which needs a
+                small amount of credit in your own Claude Console account. The videos, tutorials, quizzes and cases need
+                none of that.
               </dd>
             </div>
             <div>
@@ -296,7 +310,7 @@ export default async function CourseLanding({ searchParams }: Props) {
         <section id="waitlist" className="mt-10">
           <h2 className="text-base font-semibold text-navy dark:text-white">Not ready yet?</h2>
           <p className="mt-1 text-sm text-slate dark:text-slate-400">
-            Leave your email and I&apos;ll tell you when new weeks and videos come out.
+            Leave your email and I&apos;ll tell you when new weeks open.
           </p>
           <div className="mt-3">
             <CourseWaitlist />

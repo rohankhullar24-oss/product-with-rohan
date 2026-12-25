@@ -204,7 +204,8 @@ export default async function WeekPage({ params, searchParams }: Props) {
             </>
           ) : (
             <p className="mt-1 text-sm text-slate dark:text-slate-400">
-              With the full course, you can send each week&apos;s build to me and get written feedback by email.{" "}
+              With the full course, you paste each week&apos;s build and get scored feedback on what to fix next, straight
+              away.{" "}
               <Link href="/course#buy" className="text-accent hover:underline">
                 See the full course
               </Link>

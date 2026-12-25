@@ -454,20 +454,20 @@ export const projects: Project[] = [
   {
     title: "AI for PMs: From PRD to Prototype",
     description:
-      "A self-paced, animated course that teaches product managers how AI products really work, in English and Hindi. Week 1 is free; weeks 2 to 6 are being animated.",
+      "A self-paced, animated course that teaches product managers how AI products really work, in English and Hindi. Week 1 is free, and the full course is on sale.",
     fullDescription:
-      "A six-week course for product managers: how LLMs work, prompting and designing for when the AI is wrong, using your own data, agents and tools, evals, safety and cost, and shipping. Every lesson is a short animated video in English and in Hindi, and each week adds to one build, a support chatbot, so learners finish with a working prototype, an AI PRD and an eval plan. Week 1 is free; a waitlist collects interest for the full course before it is sold.",
-    tags: ["Side Project", "WIP", "AI Education"],
+      "A six-week course for product managers: how LLMs work, prompting and designing for when the AI is wrong, using your own data, agents and tools, evals, safety and cost, and shipping. Every lesson is a short animated video in English and in Hindi, and each week adds to one build, a support chatbot, so learners finish with a working prototype, an AI PRD and an eval plan. Week 1 is free, and the full course is on sale, with payment and access that run without me.",
+    tags: ["Side Project", "AI Education"],
     href: "/course",
     slug: "free-ai-course",
     pm: {
       users:
         "People who want a hands-on, practical way into applied AI/agents without committing to a paid bootcamp upfront — evaluating the format before they'd pay for depth.",
       approach:
-        "Ship week 1 before weeks 2–6 are finished. Building in public here isn't a marketing choice, it's a validation one — better to find out the curriculum doesn't hold at week 2 than to finish all six weeks first and find out then.",
+        "Give week 1 away in full, so people judge the teaching before they pay, and open the paid weeks one at a time.",
       metric:
         "North star: week-over-week completion curve. A steep drop after week 1 means the format is wrong before the content even gets tested.",
-      status: "Work in progress.",
+      status: "Live and on sale. Week 1 is free.",
     },
   },
   {

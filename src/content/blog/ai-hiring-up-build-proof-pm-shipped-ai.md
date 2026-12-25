@@ -99,4 +99,4 @@ You will not control the market. You can control whether, when it asks what you 
 
 ## Go deeper
 
-If you want a structured way to practice the questions that come after the case study, the PM Handbook has five volumes and 337 pages of frameworks and worked answers, and it is at [productwithrohan.online/handbook](https://productwithrohan.online/handbook).
+If you want a structured way to practice the questions that come after the case study, the PM Handbook has five volumes and 278 pages of frameworks and worked answers, and it is at [productwithrohan.online/handbook](https://productwithrohan.online/handbook).

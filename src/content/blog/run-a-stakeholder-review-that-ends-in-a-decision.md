@@ -117,4 +117,4 @@ So here is my question for you: when did you last leave a review without knowing
 
 ## Practice this with the Handbook
 
-If you want more templates like this one for the meetings and documents a PM runs every week, the Product With Rohan Handbook (337 pages across five volumes) is here: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).
+If you want more templates like this one for the meetings and documents a PM runs every week, the Product With Rohan Handbook (278 pages across five volumes) is here: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).

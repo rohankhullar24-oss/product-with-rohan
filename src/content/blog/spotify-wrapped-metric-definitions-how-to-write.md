@@ -124,4 +124,4 @@ If they change nothing, you have a definition. If they change two lines, you hav
 
 ## Practice this with the Handbook
 
-If you want more practice defining and diagnosing metrics the way interviewers and reviewers ask for it, the Product With Rohan Handbook (337 pages across five volumes) covers it: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).
+If you want more practice defining and diagnosing metrics the way interviewers and reviewers ask for it, the Product With Rohan Handbook (278 pages across five volumes) covers it: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).

@@ -170,8 +170,8 @@
       "body": "Run 'pip install anthropic'. This is the library the starter code uses to talk to a Claude model. You can use another provider later; the ideas in this course work with any of them."
      },
      {
-      "title": "Sign in once",
-      "body": "Run 'ant auth login' and follow the browser sign-in. It uses a Claude Console account, which is separate from a claude.ai account. If you'd rather, you can set an API key in the ANTHROPIC_API_KEY environment variable instead."
+      "title": "Set your API key",
+      "body": "Create an API key in the Claude Console. It's a separate account from claude.ai and needs a small amount of credit. Then set the key in the terminal you'll use. Mac or Linux: export ANTHROPIC_API_KEY='your-key'. Windows PowerShell: $env:ANTHROPIC_API_KEY='your-key'. It lasts until you close that terminal. Never share the key or put it in a file you upload. If you have Anthropic's separate ant command line tool installed, 'ant auth login' works too."
      },
      {
       "title": "Make a course folder and a notes file",
@@ -1153,7 +1153,7 @@
      },
      {
       "title": "Install and sign in",
-      "body": "Run 'pip install anthropic', then 'ant auth login' (or set ANTHROPIC_API_KEY). If you see an authentication error later, this step is the one to redo."
+      "body": "Run 'pip install anthropic' and set ANTHROPIC_API_KEY in this terminal, as in lesson 1.1. If you see an authentication error later, this step is the one to redo."
      },
      {
       "title": "Run it once as it is",
@@ -1319,7 +1319,7 @@
  },
  "buildSteps": [
   "Download the starter app.py and install with 'pip install anthropic'.",
-  "Sign in with 'ant auth login' (or set ANTHROPIC_API_KEY).",
+  "Set your API key in the terminal, as in lesson 1.1.",
   "Rewrite SYSTEM_PROMPT: the bot's job, store facts, what it must never do, and when to hand off.",
   "Test the 10 questions on this page. Three should be refused or handed to a person.",
   "Fix your worst answer by changing one line, then re-run all 10."

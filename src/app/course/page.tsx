@@ -142,17 +142,17 @@ export default async function CourseLanding({ searchParams }: Props) {
           <h2 className="text-lg font-semibold text-navy dark:text-white">Bonuses with the full course</h2>
           <ul className="mt-4 grid gap-3 text-sm text-slate dark:text-slate-400 sm:grid-cols-2">
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">The Product Manager Handbook.</span> 337
+              <span className="font-semibold text-navy dark:text-white">The Product Manager Handbook.</span> 278
               pages in five volumes, including AI product management and company interview guides. Sold on its own
               for {inr(499)}.
             </li>
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">The AI Prompt Pack for PMs.</span> 40
+              <span className="font-semibold text-navy dark:text-white">The AI Prompt Pack for PMs.</span> 50
               prompts for discovery, specs, metrics, launches, AI features and interviews.
             </li>
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
               <span className="font-semibold text-navy dark:text-white">The AI PRD and Eval Kit.</span> An AI PRD
-              template, an eval plan template, a filled-in example and an eval sheet.
+              and eval plan template in Word, a filled-in example and an Excel eval sheet.
             </li>
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
               <span className="font-semibold text-navy dark:text-white">Instant feedback on every build.</span> Paste

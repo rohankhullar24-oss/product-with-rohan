@@ -180,7 +180,10 @@ export function opensLabel(week: WeekOutline): string {
 
 // Files a learner downloads for each week's build.
 export const STARTERS: Record<number, { label: string; href: string }[]> = {
-  1: [{ label: "app.py (shoe store chatbot)", href: "/projects/week1-shoe-store/app.py" }],
+  1: [
+    { label: "start-here.txt (set up in 5 minutes)", href: "/projects/start-here.txt" },
+    { label: "app.py (shoe store chatbot)", href: "/projects/week1-shoe-store/app.py" },
+  ],
   2: [{ label: "app.py from week 1", href: "/projects/week1-shoe-store/app.py" }],
   3: [
     { label: "app.py (policy bot)", href: "/projects/week3-policy-bot/app.py" },

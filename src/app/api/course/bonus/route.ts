@@ -4,14 +4,18 @@ import { Readable } from "stream";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import { courseAccess } from "@/lib/course/access";
-import { EVAL_SHEET_PATH, loadBonusFile } from "@/lib/course/bonus";
+import { BONUS_KIT_FILES } from "@/lib/course/bonus";
+import { loadKitFile } from "@/lib/kits";
 
 // Buyer-only downloads for the course bonuses.
 const HANDBOOK = {
   "handbook-pdf": { filename: "The-Product-Manager-Handbook.pdf", type: "application/pdf" },
-  "handbook-pdf-small": { filename: "The-Product-Manager-Handbook-compressed.pdf", type: "application/pdf" },
   "handbook-docx": {
     filename: "The-Product-Manager-Handbook.docx",
+    type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  },
+  "handbook-templates": {
+    filename: "Handbook-Templates.docx",
     type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   },
 } as const;
@@ -23,13 +27,15 @@ export async function GET(request: NextRequest) {
   }
   const file = new URL(request.url).searchParams.get("file") ?? "";
 
-  if (file === "eval-sheet") {
-    const csv = await loadBonusFile(EVAL_SHEET_PATH).catch(() => null);
-    if (!csv) return NextResponse.json({ error: "File not found." }, { status: 404 });
-    return new NextResponse(csv, {
+  if (Object.hasOwn(BONUS_KIT_FILES, file)) {
+    const f = BONUS_KIT_FILES[file];
+    const data = await loadKitFile(f).catch(() => null);
+    if (!data) return NextResponse.json({ error: "File not found." }, { status: 404 });
+    return new NextResponse(new Uint8Array(data), {
       headers: {
-        "Content-Type": "text/csv; charset=utf-8",
-        "Content-Disposition": 'attachment; filename="AI-eval-sheet-Stride-and-Co.csv"',
+        "Content-Type": f.contentType,
+        "Content-Disposition": `attachment; filename="${f.filename}"`,
+        "Content-Length": String(data.length),
         "Cache-Control": "private, no-store",
       },
     });

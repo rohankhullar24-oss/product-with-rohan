@@ -4,7 +4,7 @@ From PRD to Prototype: AI for Product Managers (productwithrohan.online/course)
 
 Run it:
     pip install anthropic
-    ant auth login        # or set ANTHROPIC_API_KEY
+    Set your API key (see start-here.txt in week 1), then:
     python app.py
 
 Your job this week: rewrite SYSTEM_PROMPT below, then test the bot with the

@@ -109,4 +109,4 @@ So here is my question for you: what is the last interview answer that changed y
 
 ## Practice this with the Handbook
 
-If you want more practice on this kind of product thinking, for interviews or for the job, the Product With Rohan Handbook (337 pages across five volumes) is here: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).
+If you want more practice on this kind of product thinking, for interviews or for the job, the Product With Rohan Handbook (278 pages across five volumes) is here: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).

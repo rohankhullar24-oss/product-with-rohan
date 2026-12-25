@@ -134,4 +134,4 @@ Wallet started at rung two and has said that rung three comes later. Whatever yo
 
 ## Go deeper
 
-If you want a structured way to practice the product-sense and strategy questions behind decisions like when an agent should ask and when it should act, the PM Handbook has five volumes and 337 pages of frameworks and worked answers, and it is at [productwithrohan.online/handbook](https://productwithrohan.online/handbook).
+If you want a structured way to practice the product-sense and strategy questions behind decisions like when an agent should ask and when it should act, the PM Handbook has five volumes and 278 pages of frameworks and worked answers, and it is at [productwithrohan.online/handbook](https://productwithrohan.online/handbook).

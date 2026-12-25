@@ -10,9 +10,14 @@ const FILES = {
     filename: "The-Product-Manager-Handbook.pdf",
     contentType: "application/pdf",
   },
+  // Older links ask for this type; there is one PDF now.
   "pdf-compressed": {
-    filename: "The-Product-Manager-Handbook-compressed.pdf",
+    filename: "The-Product-Manager-Handbook.pdf",
     contentType: "application/pdf",
+  },
+  templates: {
+    filename: "Handbook-Templates.docx",
+    contentType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   },
   docx: {
     filename: "The-Product-Manager-Handbook.docx",
@@ -23,7 +28,7 @@ const FILES = {
 type FileType = keyof typeof FILES;
 
 function isFileType(value: string | null): value is FileType {
-  return value === "pdf" || value === "pdf-compressed" || value === "docx";
+  return value === "pdf" || value === "pdf-compressed" || value === "docx" || value === "templates";
 }
 
 export async function GET(request: NextRequest) {

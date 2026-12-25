@@ -30,28 +30,28 @@ const volumes = [
     numeral: "II",
     title: "Product Sense",
     description:
-      "A practical, case-study-driven training ground for product sense — a structured framework plus more than twenty worked case studies (food delivery, maps, fintech, healthcare, B2B SaaS, AI products) and executive-level mock interviews.",
+      "A practical, case-study-driven training ground for product sense — a structured framework, 19 solved case studies (food delivery, maps, fintech, healthcare, B2B SaaS, AI products), 5 executive-level mock interviews and 100 practice prompts.",
     chapters: 29,
   },
   {
     numeral: "III",
     title: "Product Execution",
     description:
-      "The operational backbone of shipping product — discovery and validation, prioritization, PRDs, agile delivery, analytics, experimentation, launches, and cross-functional leadership.",
+      "The operational backbone of shipping product — discovery and validation, prioritization, PRDs, agile delivery, analytics, experimentation, launches, and cross-functional leadership, with 4 worked cases from problem to review.",
     chapters: 16,
   },
   {
     numeral: "IV",
     title: "AI Product Management",
     description:
-      "A ground-up guide to building AI-native products — LLM fundamentals, prompt engineering, RAG, agents, MCP and tool use, evaluation, safety and governance, cost optimization, and real AI product case studies.",
+      "A ground-up guide to building AI-native products — LLM fundamentals, prompt engineering, RAG, agents, MCP and tool use, evaluation, safety and governance, cost optimization, and 4 worked AI cases.",
     chapters: 16,
   },
   {
     numeral: "V",
     title: "Company Interview Guides",
     description:
-      "Company-specific interview playbooks — Google, Meta, Amazon, Microsoft, Atlassian, Stripe, Airbnb, Uber, Revolut, CRED, PhonePe, Razorpay, Flipkart, and Meesho — capped with a full mock interview marathon.",
+      "Company-specific interview playbooks — Google, Meta, Amazon, Microsoft, Atlassian, Stripe, Airbnb, Uber, Revolut, CRED, PhonePe, Razorpay, Flipkart, and Meesho — checked in December 2026, each with a note on what it rests on, and capped with a full mock interview marathon.",
     chapters: 16,
   },
 ];
@@ -85,7 +85,7 @@ export default function HandbookPage() {
         <p className="mt-3 max-w-2xl text-slate dark:text-slate-400">
           A complete guide from foundations to AI-native product leadership — five volumes,
           93 chapters, a glossary, an index, and a full set of PM templates and cheat sheets.
-          337 pages.
+          278 pages.
         </p>
 
         <KitCheckout slug="handbook" name="The Product Manager Handbook" priceInr={HANDBOOK_PRICE_INR} />
@@ -166,7 +166,7 @@ export default function HandbookPage() {
         <section className="mt-14 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
           <h2 className="text-lg font-semibold text-navy dark:text-white">A note on this edition</h2>
           <p className="mt-2 text-sm text-slate dark:text-slate-400">
-            This is version 1.0 of the handbook. If you spot an error or have feedback, reach out
+            This is version 1.1 of the handbook, from December 2026. If you already bought it, your download link gives you this version for free. If you spot an error or have feedback, reach out
             via the{" "}
             <Link href="/#contact" className="text-accent hover:underline">
               contact section

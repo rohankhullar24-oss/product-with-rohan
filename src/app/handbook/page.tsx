@@ -1,3 +1,4 @@
+import FreeLessonCard from "@/components/course/FreeLessonCard";
 import Link from "next/link";
 import { Metadata } from "next";
 import KitCheckout from "@/components/kits/KitCheckout";
@@ -162,6 +163,8 @@ export default function HandbookPage() {
             ))}
           </div>
         </section>
+
+        <FreeLessonCard />
 
         <section className="mt-14 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6">
           <h2 className="text-lg font-semibold text-navy dark:text-white">A note on this edition</h2>

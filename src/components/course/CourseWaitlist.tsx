@@ -29,7 +29,7 @@ export default function CourseWaitlist() {
   if (state === "done") {
     return (
       <p className="rounded-lg bg-accent-light px-4 py-3 text-sm text-navy">
-        You&apos;re on the list. I&apos;ll email you when new weeks and videos come out.
+        You&apos;re on the list. I&apos;ll email you when new weeks open.
       </p>
     );
   }

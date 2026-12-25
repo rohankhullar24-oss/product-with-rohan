@@ -128,6 +128,8 @@ export async function tailorResume(input: TailorInput): Promise<TailoredResume> 
 4. Keep every job and every internship, newest first, and every project, qualification, certification, award and web link, each in its own field. Shorten less relevant bullets rather than dropping a job. Leave out any field the original has nothing for.
 5. Use strong action verbs, keep every number exactly as written, and use the present tense for a current job. Keep the result about as long as the original.
 
+Within those rules, tailor clearly. Do not return the original unchanged. Write a new summary that opens with the person's experience closest to the target and its strongest number. Put the skills the target asks for first. In each job, put the bullets that match the target first and fullest, and cut the least relevant ones to a few words. Where the original and the target name the same thing differently, use the target's word.
+
 ${targetLine || "No specific target provided — tailor generically for strong product management roles."}
 
 Contact info to use:

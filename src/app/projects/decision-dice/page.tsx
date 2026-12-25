@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import DecisionDice from "@/components/DecisionDice";
+import Link from "next/link";
 import FaqSection from "@/components/FaqSection";
 
 export const metadata: Metadata = {
@@ -22,6 +23,13 @@ export default function DecisionDicePage() {
     <main className="flex-1">
       <DecisionDice />
       <div className="px-6 pb-16">
+        <p className="mx-auto mb-8 max-w-2xl text-sm text-slate-600 dark:text-slate-400">
+          Just need a random pick? Spin the{" "}
+          <Link href="/projects/decision-dice/wheel" className="text-accent hover:underline">
+            decision maker wheel
+          </Link>
+          , a yes or no wheel you can fill with your own options.
+        </p>
         <FaqSection
           className="mx-auto max-w-2xl"
           heading="About Decision Dice"

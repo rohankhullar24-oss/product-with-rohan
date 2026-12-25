@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getTeardown, getTeardowns } from "@/content/teardowns";
 import { TEARDOWN_TEXT } from "@/content/teardown-text";
+import { TEARDOWN_FAQ } from "@/content/teardown-faq";
+import FaqSection from "@/components/FaqSection";
 
 export function generateStaticParams() {
   return getTeardowns().map((teardown) => ({ slug: teardown.slug }));
@@ -122,6 +124,10 @@ export default async function TeardownPage({
               <p className="text-sm text-slate-500 dark:text-slate-400">Sources: {text.sources.join(" · ")}</p>
             )}
           </article>
+        )}
+
+        {TEARDOWN_FAQ[slug] && (
+          <FaqSection className="mt-10" heading={`${teardown.company}: common questions`} items={TEARDOWN_FAQ[slug]} />
         )}
 
         <nav aria-label="More teardowns" className="mt-12">

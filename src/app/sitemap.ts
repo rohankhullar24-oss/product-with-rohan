@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (p.href?.startsWith("/") && !p.href.includes("dashboard") && !p.href.startsWith("/journey")) projectPaths.add(p.href.split("#")[0]);
     projectPaths.add(`/projects/${p.slug}`);
   }
+  projectPaths.add("/projects/decision-dice/wheel");
   const projectRoutes = [...projectPaths].map((path) => ({
     url: `${baseUrl}${path}`,
     changeFrequency: "monthly" as const,

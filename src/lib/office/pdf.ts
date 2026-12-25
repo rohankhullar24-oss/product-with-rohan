@@ -7,7 +7,15 @@ import type { Paragraph } from "./docx";
 // plain text only, no layout fidelity).
 
 /** Re-encodes every JPEG image at the given quality, like PdfToolsActivity.compress. */
-export async function compressPdf(bytes: Uint8Array, quality = 0.5): Promise<{ bytes: Uint8Array; images: number }> {
+/**
+ * Re-encodes the PDF's JPEG images at `quality`, optionally downscaled by `scale`
+ * (0–1). Text and vector content are untouched.
+ */
+export async function compressPdf(
+  bytes: Uint8Array,
+  quality = 0.5,
+  scale = 1,
+): Promise<{ bytes: Uint8Array; images: number }> {
   const { PDFDocument, PDFName, PDFRawStream, PDFNumber } = await import("pdf-lib");
   const doc = await PDFDocument.load(bytes);
   let images = 0;
@@ -20,9 +28,9 @@ export async function compressPdf(bytes: Uint8Array, quality = 0.5): Promise<{ b
     try {
       const bmp = await createImageBitmap(new Blob([obj.contents as BlobPart], { type: "image/jpeg" }));
       const canvas = document.createElement("canvas");
-      canvas.width = bmp.width;
-      canvas.height = bmp.height;
-      canvas.getContext("2d")!.drawImage(bmp, 0, 0);
+      canvas.width = Math.max(1, Math.round(bmp.width * scale));
+      canvas.height = Math.max(1, Math.round(bmp.height * scale));
+      canvas.getContext("2d")!.drawImage(bmp, 0, 0, canvas.width, canvas.height);
       bmp.close();
       const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, "image/jpeg", quality));
       if (!blob) continue;
@@ -32,6 +40,8 @@ export async function compressPdf(bytes: Uint8Array, quality = 0.5): Promise<{ b
       newDict.set(PDFName.of("Length"), PDFNumber.of(next.length));
       newDict.set(PDFName.of("ColorSpace"), PDFName.of("DeviceRGB"));
       newDict.set(PDFName.of("BitsPerComponent"), PDFNumber.of(8));
+      newDict.set(PDFName.of("Width"), PDFNumber.of(canvas.width));
+      newDict.set(PDFName.of("Height"), PDFNumber.of(canvas.height));
       newDict.delete(PDFName.of("Decode"));
       newDict.delete(PDFName.of("DecodeParms"));
       doc.context.assign(ref, PDFRawStream.of(newDict, next));
@@ -41,6 +51,58 @@ export async function compressPdf(bytes: Uint8Array, quality = 0.5): Promise<{ b
     }
   }
   return { bytes: await doc.save({ useObjectStreams: true }), images };
+}
+
+// From light to heavy: each step lowers JPEG quality, and later ones also shrink image resolution.
+const TARGET_STEPS: [quality: number, scale: number][] = [
+  [0.75, 1],
+  [0.6, 1],
+  [0.45, 1],
+  [0.4, 0.85],
+  [0.32, 0.7],
+  [0.25, 0.55],
+  [0.18, 0.45],
+  [0.12, 0.35],
+  [0.08, 0.25],
+];
+
+/**
+ * Compresses as lightly as possible to fit under `targetBytes`, for upload limits
+ * such as "under 200 KB". Returns the first result that fits, or else the smallest.
+ */
+export async function compressPdfToSize(
+  bytes: Uint8Array,
+  targetBytes: number,
+  onStep?: (step: number, total: number) => void,
+): Promise<{ bytes: Uint8Array; fits: boolean }> {
+  if (bytes.length <= targetBytes) return { bytes, fits: true };
+  let best = bytes;
+  for (let i = 0; i < TARGET_STEPS.length; i++) {
+    onStep?.(i + 1, TARGET_STEPS.length);
+    const [quality, scale] = TARGET_STEPS[i];
+    const { bytes: out, images } = await compressPdf(bytes, quality, scale);
+    if (out.length < best.length) best = out;
+    if (out.length <= targetBytes) {
+      // The step that fits may overshoot a lot; search between it and the previous step
+      // for the largest (best-looking) version that still fits.
+      let fit = out;
+      if (i > 0) {
+        let lo: [number, number] = TARGET_STEPS[i]; // fits
+        let hi: [number, number] = TARGET_STEPS[i - 1]; // too big
+        for (let k = 0; k < 3; k++) {
+          const mid: [number, number] = [(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2];
+          const { bytes: m } = await compressPdf(bytes, mid[0], mid[1]);
+          if (m.length <= targetBytes) {
+            if (m.length > fit.length) fit = m;
+            lo = mid;
+          } else hi = mid;
+        }
+      }
+      return { bytes: fit, fits: true };
+    }
+    if (images === 0) break; // no JPEGs to shrink: further steps can't help
+  }
+  return { bytes: best, fits: best.length <= targetBytes };
 }
 
 export async function isEncryptedPdf(bytes: Uint8Array): Promise<boolean> {

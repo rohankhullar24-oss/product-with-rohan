@@ -1,7 +1,8 @@
 ---
 title: "Four of Google's Most Senior AI Researchers Just Quit to Start Over. Here's Why That's a PM Story."
-seoTitle: "Why Senior Google AI Researchers Quitting Is a PM Story"
+seoTitle: "Jeff Dean's New Company Discovery Loop, Explained"
 description: "Jeff Dean, Sanjay Ghemawat, Oriol Vinyals, and Quoc Le left Google DeepMind after decades combined to found Discovery Loop. The reason they gave has less to do with money and more to do with what happens to focus inside a company that's grown too big to move fast."
+seoDescription: "Jeff Dean, Sanjay Ghemawat, Oriol Vinyals and Quoc Le left Google DeepMind to found Discovery Loop. What it builds, why they left, and the lesson for PMs."
 date: "2026-08-07"
 ---
 

@@ -1,7 +1,8 @@
 ---
 title: "Uber's $14.8B Delivery Hero Deal Is the Last Consolidation Move — Here's What PMs Should Take From It"
-seoTitle: "Uber's $14.8B Delivery Hero Deal: Lessons for PMs"
+seoTitle: "Uber Buys Delivery Hero for $14.8B: Lessons for PMs"
 description: "Uber's acquisition of Delivery Hero closes the food-delivery consolidation arc that started with the pandemic land grab. The real lesson for PMs isn't about food delivery — it's about what happens to your product once your market stops rewarding growth and starts rewarding scale."
+seoDescription: "Uber's $14.8B Delivery Hero deal ends food delivery's consolidation era. What changes for your product when markets stop rewarding growth and reward scale."
 date: "2026-07-26"
 ---
 

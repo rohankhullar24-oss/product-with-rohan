@@ -1,6 +1,8 @@
 ---
 title: "Will AI Actually Take Your Job"
 description: "What the displacement data actually shows: real but narrow job losses, concentrated in specific roles, offset by demand growth in many AI-exposed fields."
+seoDescription: "92 million jobs displaced, about 170 million created: what AI job displacement data actually shows, which roles are hit hardest, and where demand is growing."
+seoTitle: "AI Job Displacement Statistics: What the Data Shows"
 date: "2026-06-24"
 ---
 

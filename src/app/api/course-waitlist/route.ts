@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { isRateLimited } from "@/lib/rate-limit";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { COURSE_EMAILS, COURSE_SOURCE } from "@/lib/email/course-series";
+import { WELCOME_GAP_DAYS, unsubscribeUrlFor } from "@/lib/email/welcome";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Where new waitlist sign-ups are sent. Defaults to the site's own address.
@@ -33,7 +35,14 @@ export async function POST(request: NextRequest) {
     console.error("Course waitlist save failed:", err);
   }
 
-  // 2. Send the notification email, as before.
+  // 2. Send the free lessons and start the short course series.
+  try {
+    await startCourseSeries(email);
+  } catch (err) {
+    console.error("Course series start failed:", err);
+  }
+
+  // 3. Tell Rohan, as before.
   let emailed = false;
   try {
     const { error } = await getResend().emails.send({
@@ -54,4 +63,32 @@ export async function POST(request: NextRequest) {
   }
 
   return NextResponse.json({ ok: true });
+}
+
+// Sends course email 1. New addresses also get emails 2 and 3 from the daily
+// drip. Someone already on a list only gets the lessons they just asked for.
+// A repeat request inside the series sends nothing more.
+async function startCourseSeries(email: string) {
+  const db = createAdminClient();
+  const { data: unsub } = await db.from("mailing_unsubscribes").select("email").eq("email", email).maybeSingle();
+  if (unsub) return;
+
+  const nextSendAt = new Date(Date.now() + WELCOME_GAP_DAYS[1] * 24 * 3600_000).toISOString();
+  const { error } = await db
+    .from("email_subscribers")
+    .insert({ email, source: COURSE_SOURCE, welcome_step: 1, next_send_at: nextSendAt });
+  if (error && error.code !== "23505") throw new Error(error.message);
+  if (error) {
+    const { data: row } = await db.from("email_subscribers").select("source").eq("email", email).maybeSingle();
+    if (row?.source === COURSE_SOURCE) return;
+  }
+
+  const first = COURSE_EMAILS[0];
+  const { error: sendError } = await getResend().emails.send({
+    from: `Rohan from AI for PMs <${HANDBOOK_FROM_EMAIL}>`,
+    to: email,
+    subject: first.subject,
+    text: first.body(unsubscribeUrlFor(email)),
+  });
+  if (sendError) throw new Error(sendError.message);
 }

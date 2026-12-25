@@ -17,7 +17,7 @@ import CaseScenario from "@/components/course/CaseScenario";
 import CopyBlock from "@/components/course/CopyBlock";
 import { BuildFeedback, TestimonialForm } from "@/components/course/CourseFeedback";
 import CourseBuy from "@/components/course/CourseBuy";
-import CourseWaitlist from "@/components/course/CourseWaitlist";
+import FreeWeekNext from "@/components/course/FreeWeekNext";
 import WeekTool from "@/components/course/tools";
 
 type Props = {
@@ -222,6 +222,8 @@ export default async function WeekPage({ params, searchParams }: Props) {
           <TestimonialForm week={week.number} />
         </section>
 
+        {outline.status === "free" && !buyer && <FreeWeekNext />}
+
         {next ? (
           <Link
             href={`/course/week/${next.number}`}
@@ -241,11 +243,8 @@ export default async function WeekPage({ params, searchParams }: Props) {
               <Link href="/course/certificate" className="text-accent hover:underline">
                 get your certificate of completion
               </Link>
-              . Join the list to hear about new lessons.
+              .
             </p>
-            <div className="mt-4">
-              <CourseWaitlist />
-            </div>
           </section>
         )}
       </div>

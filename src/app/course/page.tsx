@@ -310,7 +310,8 @@ export default async function CourseLanding({ searchParams }: Props) {
         <section id="waitlist" className="mt-10">
           <h2 className="text-base font-semibold text-navy dark:text-white">Not ready yet?</h2>
           <p className="mt-1 text-sm text-slate dark:text-slate-400">
-            Leave your email and I&apos;ll tell you when new weeks open.
+            Leave your email and I&apos;ll send you the links to the five free lessons, then two short emails about the
+            builds and the full course. Unsubscribe any time.
           </p>
           <div className="mt-3">
             <CourseWaitlist />

@@ -51,7 +51,7 @@ async function notify(request: NextRequest) {
   // Readers who joined the list without an account (EmailSignup).
   const optinSet = new Set(emails);
   const listOnly = new Set<string>();
-  const { data: subs } = await db.from("email_subscribers").select("email");
+  const { data: subs } = await db.from("email_subscribers").select("email").neq("source", "course");
   for (const s of subs ?? []) {
     const email = String(s.email).toLowerCase();
     if (!blocked.has(email) && !optinSet.has(email) && !listOnly.has(email)) {

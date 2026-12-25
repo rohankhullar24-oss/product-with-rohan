@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
+import { COURSE_EMAILS, COURSE_SOURCE } from "@/lib/email/course-series";
 import { WELCOME_EMAILS, WELCOME_GAP_DAYS, unsubscribeUrlFor } from "@/lib/email/welcome";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +19,7 @@ export async function GET(request: NextRequest) {
   const now = new Date();
   const { data: due, error } = await db
     .from("email_subscribers")
-    .select("id, email, welcome_step")
+    .select("id, email, source, welcome_step")
     .not("next_send_at", "is", null)
     .lte("next_send_at", now.toISOString())
     .lt("welcome_step", WELCOME_EMAILS.length)
@@ -28,6 +29,10 @@ export async function GET(request: NextRequest) {
 
   const { data: unsubs } = await db.from("mailing_unsubscribes").select("email");
   const blocked = new Set((unsubs ?? []).map((u) => String(u.email).toLowerCase()));
+
+  // Course buyers don't need the emails that lead up to buying it.
+  const { data: buyers } = await db.from("course_purchases").select("email").eq("revoked", false);
+  const bought = new Set((buyers ?? []).map((b) => String(b.email).toLowerCase()));
 
   let sent = 0;
   for (const row of due) {
@@ -48,9 +53,12 @@ export async function GET(request: NextRequest) {
     if (!claimed?.length) continue;
     if (blocked.has(String(row.email).toLowerCase())) continue;
 
-    const mail = WELCOME_EMAILS[step];
+    const isCourse = row.source === COURSE_SOURCE;
+    if (isCourse && bought.has(String(row.email).toLowerCase())) continue;
+
+    const mail = (isCourse ? COURSE_EMAILS : WELCOME_EMAILS)[step];
     const { error: sendError } = await getResend().emails.send({
-      from: `Rohan from Product Shots <${HANDBOOK_FROM_EMAIL}>`,
+      from: `Rohan from ${isCourse ? "AI for PMs" : "Product Shots"} <${HANDBOOK_FROM_EMAIL}>`,
       to: row.email,
       subject: mail.subject,
       text: mail.body(unsubscribeUrlFor(row.email)),

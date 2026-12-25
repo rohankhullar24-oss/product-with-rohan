@@ -2,6 +2,7 @@ import FreeLessonCard from "@/components/course/FreeLessonCard";
 import Link from "next/link";
 import { Metadata } from "next";
 import KitCheckout from "@/components/kits/KitCheckout";
+import SampleCase from "@/components/handbook/SampleCase";
 import { HANDBOOK_PRICE_INR } from "@/lib/kits-catalog";
 
 export const metadata: Metadata = {
@@ -89,6 +90,7 @@ export default function HandbookPage() {
           278 pages.
         </p>
 
+        <div id="buy" className="scroll-mt-20" />
         <KitCheckout slug="handbook" name="The Product Manager Handbook" priceInr={HANDBOOK_PRICE_INR} />
 
         <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
@@ -112,18 +114,16 @@ export default function HandbookPage() {
         <section className="mt-14">
           <h2 className="text-lg font-semibold text-navy dark:text-white">What&apos;s inside</h2>
           <ul className="mt-4 grid gap-x-8 gap-y-2 text-sm text-slate dark:text-slate-400 sm:grid-cols-2">
-            <li>Five complete volumes, 93 chapters</li>
-            <li>Cover, copyright, dedication &amp; foreword</li>
-            <li>Preface and how-to-use guide</li>
-            <li>About the author</li>
-            <li>Automatic table of contents</li>
-            <li>Running headers &amp; page numbers</li>
-            <li>Numbered figures and tables</li>
-            <li>Full glossary and index</li>
-            <li>Appendices — frameworks, templates, prompts</li>
-            <li>Company-specific interview guides</li>
+            <li>19 solved product sense cases, each ending with interviewer follow-ups</li>
+            <li>5 executive mock interviews and 100 practice prompts</li>
+            <li>Interview guides for 14 companies, checked in December 2026</li>
+            <li>AI product management: LLMs, RAG, agents, evals and cost</li>
+            <li>100 PM frameworks, a KPI library and SQL cheat sheets</li>
+            <li>A separate Word file of templates to fill in</li>
           </ul>
         </section>
+
+        <SampleCase />
 
         <section className="mt-14">
           <h2 className="text-lg font-semibold text-navy dark:text-white">The five volumes</h2>
@@ -163,6 +163,13 @@ export default function HandbookPage() {
             ))}
           </div>
         </section>
+
+        <a
+          href="#buy"
+          className="mt-10 inline-flex rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
+        >
+          Get the Handbook for ₹{HANDBOOK_PRICE_INR}
+        </a>
 
         <FreeLessonCard />
 

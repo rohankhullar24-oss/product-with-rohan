@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientOnly from "@/components/studio/ClientOnly";
+import ToolGuide from "@/components/studio/ToolGuide";
 import VideoApp from "@/components/studio/VideoApp";
 
 export const metadata: Metadata = {
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
 
 export default function VideoPage() {
   return (
-    <ClientOnly>
-      <VideoApp />
-    </ClientOnly>
+    <>
+      <ClientOnly>
+        <VideoApp />
+      </ClientOnly>
+      <ToolGuide slug="video" />
+    </>
   );
 }

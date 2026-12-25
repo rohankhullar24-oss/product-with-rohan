@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientOnly from "@/components/studio/ClientOnly";
+import ToolGuide from "@/components/studio/ToolGuide";
 import PhotoApp from "@/components/studio/PhotoApp";
 
 export const metadata: Metadata = {
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
 
 export default function PhotoPage() {
   return (
-    <ClientOnly>
-      <PhotoApp />
-    </ClientOnly>
+    <>
+      <ClientOnly>
+        <PhotoApp />
+      </ClientOnly>
+      <ToolGuide slug="photo" />
+    </>
   );
 }

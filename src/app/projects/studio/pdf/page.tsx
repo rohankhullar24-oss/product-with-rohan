@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientOnly from "@/components/studio/ClientOnly";
+import ToolGuide from "@/components/studio/ToolGuide";
 import PdfApp from "@/components/studio/PdfApp";
 
 export const metadata: Metadata = {
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
 
 export default function PdfPage() {
   return (
-    <ClientOnly>
-      <PdfApp />
-    </ClientOnly>
+    <>
+      <ClientOnly>
+        <PdfApp />
+      </ClientOnly>
+      <ToolGuide slug="pdf" />
+    </>
   );
 }

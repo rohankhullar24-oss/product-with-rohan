@@ -2,12 +2,13 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import PassportPhoto from "./PassportPhoto";
 import { PASSPORT_PHOTO_PRICE_INR } from "@/lib/passport-photo/presets";
+import FaqSection from "@/components/FaqSection";
 
 const description = `Upload a selfie, get a passport photo: AI white background, optional suit, exact 35 × 45 mm crop, under 50 KB, plus a 6 × 4 in print sheet. ₹${PASSPORT_PHOTO_PRICE_INR} per photo.`;
 
 export const metadata: Metadata = {
   alternates: { canonical: "/passport-photo" },
-  title: "AI Passport Photo Maker (India) | Rohan Khullar",
+  title: "Passport Size Photo Maker Online: 35×45 mm, Under 50 KB",
   description,
   openGraph: {
     images: ["/og"],
@@ -52,6 +53,35 @@ export default function PassportPhotoPage() {
             the office you are applying to.
           </p>
         </section>
+        <FaqSection
+          className="mt-12"
+          items={[
+            {
+              q: "What size is an Indian passport photo?",
+              a: "35 × 45 mm, on a plain white background. The digital file from this tool is 413 × 531 pixels at 300 DPI, compressed under 50 KB for online application forms. Check the latest rules of the office you are applying to.",
+            },
+            {
+              q: "Can I make a passport size photo online from a selfie?",
+              a: "Yes. Upload or take a selfie, the background is changed to white, you line your head up inside the guide, and you get an upload-ready JPEG plus a print sheet.",
+            },
+            {
+              q: "Is it free?",
+              a: `The preview is free. You pay ₹${PASSPORT_PHOTO_PRICE_INR} only when you download the final photo.`,
+            },
+            {
+              q: "Does it make US visa and OCI photos?",
+              a: "Yes. Choose US visa / OCI to get a 2 × 2 inch (51 × 51 mm) photo, 600 × 600 pixels, under 240 KB.",
+            },
+            {
+              q: "How do I print passport photos?",
+              a: "Download the print sheet and print it on 6 × 4 inch photo paper at any photo shop or cyber cafe, then cut out the photos.",
+            },
+            {
+              q: "Is my photo stored?",
+              a: "No. The edited photo is handed back to your browser and expires after 24 hours.",
+            },
+          ]}
+        />
       </div>
     </main>
   );

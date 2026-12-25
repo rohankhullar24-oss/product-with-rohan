@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ClientOnly from "@/components/studio/ClientOnly";
+import ToolGuide from "@/components/studio/ToolGuide";
 import DevelopApp from "@/components/studio/DevelopApp";
 
 export const metadata: Metadata = {
@@ -11,8 +12,11 @@ export const metadata: Metadata = {
 
 export default function DevelopPage() {
   return (
-    <ClientOnly>
-      <DevelopApp />
-    </ClientOnly>
+    <>
+      <ClientOnly>
+        <DevelopApp />
+      </ClientOnly>
+      <ToolGuide slug="develop" />
+    </>
   );
 }

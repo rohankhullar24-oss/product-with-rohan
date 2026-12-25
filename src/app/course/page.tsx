@@ -95,7 +95,7 @@ export default async function CourseLanding({ searchParams }: Props) {
         </div>
         <p className="mt-3 text-sm text-slate dark:text-slate-400">
           <span className="font-semibold text-navy dark:text-white">Try it free:</span> all five week 1 lessons are
-          open, with no sign-up and no payment to me. Pay only if you want the rest.
+          open to watch and read, with no sign-up. Pay only if you want the rest.
         </p>
 
         <section className="mt-14">

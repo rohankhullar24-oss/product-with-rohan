@@ -58,7 +58,15 @@ export default function PassportPhotoPage() {
           items={[
             {
               q: "What size is an Indian passport photo?",
-              a: "35 × 45 mm, on a plain white background. The digital file from this tool is 413 × 531 pixels at 300 DPI, compressed under 50 KB for online application forms. Check the latest rules of the office you are applying to.",
+              a: "35 × 45 mm (3.5 × 4.5 cm, about 1.38 × 1.77 inches), on a plain white background. The digital file from this tool is 413 × 531 pixels at 300 DPI, compressed under 50 KB for online application forms. Check the latest rules of the office you are applying to.",
+            },
+            {
+              q: "What is the passport size photo size in cm and pixels?",
+              a: "For India: 3.5 cm wide and 4.5 cm tall, which this tool saves as 413 × 531 pixels. For a US visa or OCI: 5.1 × 5.1 cm (2 × 2 inches), saved as 600 × 600 pixels.",
+            },
+            {
+              q: "Can I change the background of my passport photo to white?",
+              a: "Yes. Upload any photo and the background is replaced with plain white automatically before you crop it.",
             },
             {
               q: "Can I make a passport size photo online from a selfie?",

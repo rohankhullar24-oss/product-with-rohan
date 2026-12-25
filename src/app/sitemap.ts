@@ -1,3 +1,4 @@
+import { PDF_TASKS } from "@/components/studio/pdfTasks";
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/posts";
 import { projects } from "@/lib/projects";
@@ -37,6 +38,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/projects/studio`, changeFrequency: "monthly" as const, priority: 0.9 },
     ...studioTools.map((t) => ({
       url: `${baseUrl}/projects/studio/${t}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    ...PDF_TASKS.map((t) => ({
+      url: `${baseUrl}/projects/studio/pdf/${t.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),

@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import ClientOnly from "@/components/studio/ClientOnly";
 import ToolGuide from "@/components/studio/ToolGuide";
+import { TOOL_GUIDES } from "@/components/studio/guides";
 import PdfApp from "@/components/studio/PdfApp";
+import { PDF_TASKS } from "@/components/studio/pdfTasks";
 
 export const metadata: Metadata = {
   title: "Free PDF Editor Online: Merge, Split, Sign, Rotate PDFs | Open Studio",
@@ -13,10 +15,10 @@ export const metadata: Metadata = {
 export default function PdfPage() {
   return (
     <>
-      <ClientOnly>
+      <ClientOnly title={TOOL_GUIDES["pdf"]?.heading}>
         <PdfApp />
       </ClientOnly>
-      <ToolGuide slug="pdf" />
+      <ToolGuide slug="pdf" related={PDF_TASKS.map((t) => ({ href: `/projects/studio/pdf/${t.slug}`, label: t.h1 }))} />
     </>
   );
 }

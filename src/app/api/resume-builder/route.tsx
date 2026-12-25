@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 const MAX_RESUME_BYTES = 8 * 1024 * 1024;
+const MAX_JD_CHARS = 10_000;
 
 export async function POST(request: NextRequest) {
   if (isRateLimited(request, "resume-builder", 5, 60_000)) {
@@ -24,6 +25,7 @@ export async function POST(request: NextRequest) {
     const targetRole = formData.get("targetRole")?.toString().trim();
     const targetCompany = formData.get("targetCompany")?.toString().trim();
     const targetIndustry = formData.get("targetIndustry")?.toString().trim();
+    const jobDescription = formData.get("jobDescription")?.toString().trim();
     const file = formData.get("resume");
     const consent = formData.get("consent")?.toString();
 
@@ -44,6 +46,13 @@ export async function POST(request: NextRequest) {
     if (!targetRole) {
       return NextResponse.json(
         { error: "Target role is required." },
+        { status: 400 }
+      );
+    }
+
+    if (jobDescription && jobDescription.length > MAX_JD_CHARS) {
+      return NextResponse.json(
+        { error: `The job description is too long (max ${MAX_JD_CHARS.toLocaleString("en-US")} characters).` },
         { status: 400 }
       );
     }
@@ -85,6 +94,7 @@ export async function POST(request: NextRequest) {
       targetRole,
       targetCompany: targetCompany || undefined,
       targetIndustry: targetIndustry || undefined,
+      jobDescription: jobDescription || undefined,
     });
 
     const pdfBuffer = await renderToBuffer(<ResumePdf resume={tailored} />);

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import FaqSection from "@/components/FaqSection";
 
 export const metadata: Metadata = {
-  title: "Free AI Resume Builder for Product Managers | Tailor Your Resume to a Job",
+  title: { absolute: "AI Resume Builder Based on Job Description: Free for PMs" },
   description:
-    "Upload your resume, name the role and company you want, and get a tailored PM resume as a PDF in seconds. Free, built for PMs from APM to VP of Product.",
+    "Upload your resume, paste the job description, and get a PM resume tailored to that job as a PDF in seconds. Free, no sign-up, built for APM to VP of Product.",
   keywords: ["AI resume builder", "product manager resume", "tailor resume to job description", "resume rewrite", "PM resume"],
   alternates: { canonical: "/resume-builder" },
   openGraph: {
@@ -29,7 +29,15 @@ export default function ResumeBuilderLayout({ children }: { children: React.Reac
             },
             {
               q: "How does it tailor my resume?",
-              a: "You upload your current resume as a PDF or Word file (up to 8 MB) and enter the role, company and industry you are targeting. AI rewrites it for that role and you download the new resume as a PDF.",
+              a: "You upload your current resume as a PDF or Word file (up to 8 MB), choose the role, and optionally add the company, industry and the job description. AI rewrites it for that job and you download the new resume as a PDF.",
+            },
+            {
+              q: "Can it tailor my resume to a job description?",
+              a: "Yes. Paste the job posting into the job description box. The rewrite emphasises the skills, keywords and experience the job asks for, using only what is already in your resume. It does not invent experience.",
+            },
+            {
+              q: "Do I need to sign up or log in?",
+              a: "No. There is no account. Fill in the form and download your resume.",
             },
             {
               q: "Is it only for product managers?",

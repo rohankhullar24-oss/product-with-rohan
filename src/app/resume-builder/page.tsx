@@ -20,6 +20,7 @@ export default function ResumeBuilderPage() {
   const [targetCompany, setTargetCompany] = useState("");
   const [targetRole, setTargetRole] = useState(ROLE_OPTIONS[1]);
   const [targetIndustry, setTargetIndustry] = useState("");
+  const [jobDescription, setJobDescription] = useState("");
   const [file, setFile] = useState<File | null>(null);
   const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -43,6 +44,7 @@ export default function ResumeBuilderPage() {
     formData.append("targetRole", targetRole);
     if (targetCompany) formData.append("targetCompany", targetCompany);
     if (targetIndustry) formData.append("targetIndustry", targetIndustry);
+    if (jobDescription.trim()) formData.append("jobDescription", jobDescription.trim());
     formData.append("resume", file);
     formData.append("consent", "true");
 
@@ -165,6 +167,24 @@ export default function ResumeBuilderPage() {
             onChange={(e) => setTargetCompany(e.target.value)}
             className="rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-4 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-accent"
           />
+
+          <div>
+            <label htmlFor="jd" className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">
+              Job description (optional)
+            </label>
+            <textarea
+              id="jd"
+              rows={6}
+              maxLength={10000}
+              placeholder="Paste the job posting here and your resume will be tailored to it: the skills, keywords and experience it asks for."
+              value={jobDescription}
+              onChange={(e) => setJobDescription(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-transparent px-4 py-2 text-sm text-slate-900 dark:text-white outline-none focus:border-accent"
+            />
+            <p className="mt-1 text-xs text-slate-400 dark:text-slate-500">
+              Only experience already in your resume is used. Nothing is made up.
+            </p>
+          </div>
 
           <label className="flex items-start gap-2 text-xs text-slate-500 dark:text-slate-400">
             <input

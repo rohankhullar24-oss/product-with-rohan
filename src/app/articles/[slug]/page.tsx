@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { getAllPosts, getPostBySlug, postSeo } from "@/lib/posts";
-import { ReadNext, articleMarkdownExtras, readingMinutes, socialImages } from "@/components/ArticleExtras";
+import { ExploreMore, ReadNext, articleMarkdownExtras, readingMinutes, socialImages } from "@/components/ArticleExtras";
 
 // Unknown slugs 404 instead of throwing a 500 from readFileSync.
 export const dynamicParams = false;
@@ -107,6 +107,7 @@ export default async function ArticlePostPage({
         </div>
 
         <ReadNext slug={slug} basePath="/articles" />
+        <ExploreMore />
       </article>
     </main>
   );

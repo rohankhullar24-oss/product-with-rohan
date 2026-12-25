@@ -3,7 +3,9 @@ import { getTeardowns } from "@/content/teardowns";
 
 export const metadata = {
   alternates: { canonical: "/productshot/teardowns" },
-  title: "Teardowns | Product Shots",
+  title: "Company Teardowns for Product Managers | Product Shots",
+  description:
+    "Product teardowns of Zepto, CRED, Razorpay, Zerodha, Meesho, Duolingo, Figma, Spotify and more: business model, moat, threats and the metrics a PM would watch.",
 };
 
 export default function TeardownsPage() {

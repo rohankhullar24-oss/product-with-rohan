@@ -72,3 +72,31 @@ export function ReadNext({ slug, basePath }: { slug: string; basePath: "/blogs" 
     </nav>
   );
 }
+
+// Links from every article to the site's evergreen hubs, so search engines
+// (and readers) find the teardowns and free tools from any post.
+const EXPLORE: { href: string; label: string; note: string }[] = [
+  { href: "/productshot/teardowns", label: "Company teardowns", note: "Zepto, CRED, Razorpay, Figma and more, from a PM lens" },
+  { href: "/productshot/shots", label: "PM interview practice", note: "Weekly product-sense questions with full answers" },
+  { href: "/handbook", label: "The Product Manager Handbook", note: "Foundations, product sense, execution and AI PM" },
+  { href: "/resume-builder", label: "Free AI resume builder for PMs", note: "Tailor your resume to a role in seconds" },
+  { href: "/projects/studio", label: "Open Studio", note: "13 free browser tools: PDF editor, image to text and more" },
+];
+
+export function ExploreMore() {
+  return (
+    <nav aria-label="Explore more" className="mt-12">
+      <h2 className="text-xl font-semibold text-navy dark:text-white">Explore more</h2>
+      <ul className="mt-4 space-y-2">
+        {EXPLORE.map((e) => (
+          <li key={e.href}>
+            <Link href={e.href} className="font-medium text-accent hover:underline">
+              {e.label}
+            </Link>
+            <span className="text-sm text-slate dark:text-slate-400"> · {e.note}</span>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}

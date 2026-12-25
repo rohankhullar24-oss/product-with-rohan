@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { renderToBuffer } from "@react-pdf/renderer";
 import { extractResumeText } from "@/lib/resume/parse";
 import { tailorResume } from "@/lib/resume/tailor";
+import { guardResume } from "@/lib/resume/guard";
 import { ResumePdf } from "@/lib/resume/ResumePdf";
 import { isRateLimited } from "@/lib/rate-limit";
 
@@ -97,12 +98,18 @@ export async function POST(request: NextRequest) {
       jobDescription: jobDescription || undefined,
     });
 
-    const pdfBuffer = await renderToBuffer(<ResumePdf resume={tailored} />);
+    const { resume, removedSkills, linesToCheck } = guardResume(
+      tailored,
+      resumeText,
+      jobDescription
+    );
+
+    const pdfBuffer = await renderToBuffer(<ResumePdf resume={resume} />);
 
     // The page shows the text next to the download, so people can read every
     // line before they use it. Nothing is stored.
     return NextResponse.json(
-      { resume: tailored, pdf: pdfBuffer.toString("base64") },
+      { resume, removedSkills, linesToCheck, pdf: pdfBuffer.toString("base64") },
       { headers: { "Cache-Control": "no-store" } }
     );
   } catch (error) {

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { TailoredResume } from "@/lib/resume/tailor";
+import type { LineToCheck } from "@/lib/resume/guard";
 
 const ROLE_OPTIONS = [
   "Associate Product Manager",
@@ -15,7 +16,14 @@ const ROLE_OPTIONS = [
 
 type Status = { kind: "working" | "success" | "error"; text: string };
 
-type Result = { resume: TailoredResume; pdf: string; fileName: string };
+type ApiResult = {
+  resume: TailoredResume;
+  removedSkills: string[];
+  linesToCheck: LineToCheck[];
+  pdf: string;
+};
+
+type Result = ApiResult & { fileName: string };
 
 function downloadPdf({ pdf, fileName }: Result) {
   const bytes = Uint8Array.from(atob(pdf), (c) => c.charCodeAt(0));
@@ -82,7 +90,7 @@ export default function ResumeBuilderPage() {
         throw new Error(data.error || "Something went wrong.");
       }
 
-      const data: { resume: TailoredResume; pdf: string } = await res.json();
+      const data: ApiResult = await res.json();
       const next = { ...data, fileName: `${name.trim().replace(/\s+/g, "_") || "Tailored"}_Resume.pdf` };
       setResult(next);
       downloadPdf(next);
@@ -254,7 +262,7 @@ export default function ResumeBuilderPage() {
 }
 
 function ResumeResult({ result }: { result: Result }) {
-  const { resume } = result;
+  const { resume, removedSkills, linesToCheck } = result;
   return (
     <section className="mt-8 rounded-lg border border-slate-300 p-5 text-sm text-slate-700 dark:border-slate-700 dark:text-slate-300">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -270,6 +278,30 @@ function ResumeResult({ result }: { result: Result }) {
       <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
         AI wrote this version. Check every line against your own resume before you use it.
       </p>
+
+      {(removedSkills.length > 0 || linesToCheck.length > 0) && (
+        <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-100">
+          {removedSkills.length > 0 && (
+            <p>
+              <b>Left out, because your resume doesn&apos;t show them:</b> {removedSkills.join(", ")}
+            </p>
+          )}
+          {linesToCheck.length > 0 && (
+            <>
+              <p className={removedSkills.length > 0 ? "mt-3" : ""}>
+                <b>Check these lines.</b> They use words or numbers that aren&apos;t in your resume.
+              </p>
+              <ul className="mt-1 list-disc pl-5">
+                {linesToCheck.map(({ line, terms }, i) => (
+                  <li key={i}>
+                    {line} <b>({terms.join(", ")})</b>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
 
       <p className="mt-4 font-semibold text-slate-900 dark:text-white">{resume.name}</p>
       <p>{[resume.phone, resume.email, resume.location].filter(Boolean).join(" | ")}</p>

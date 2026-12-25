@@ -26,7 +26,8 @@ export const TOOL_GUIDES: Record<string, ToolGuide> = {
     ],
     features: [
       "Merge, reorder, rotate, split and extract pages",
-      "Compress a PDF, unlock it, or protect it with a password",
+      "Compress a PDF, or compress it to a set size such as 200 KB or 100 KB for upload limits",
+      "Unlock a PDF, or protect it with a password",
       "Add text, highlights and signatures",
       "Page numbers and watermarks",
       "Convert a PDF to Word, or photos to a PDF",
@@ -34,6 +35,7 @@ export const TOOL_GUIDES: Record<string, ToolGuide> = {
     faq: [
       { q: "Is this PDF editor free?", a: "Yes. Every feature is free, with no watermark added to your file and no limit on how many PDFs you edit." },
       { q: "Are my PDFs uploaded to a server?", a: PRIVATE },
+      { q: "How do I compress a PDF to 200 KB or 100 KB?", a: "Open the PDF, type the size you need in the KB box next to Compress (for example 200), then click Compress. The editor lowers image quality step by step until the file fits, and downloads the lightest version that does. It works best on scanned PDFs and PDFs made from photos. A PDF that is mostly text can't always be made that small." },
       { q: "How do I merge PDF files?", a: "Open all the PDFs you want to combine, drag the pages into the order you want, then save. You get one PDF with every page." },
       { q: "Can I sign a PDF here?", a: "Yes. Add a signature to any page, place it where it belongs, and save the signed PDF." },
     ],

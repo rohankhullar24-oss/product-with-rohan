@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import type { PDFDocumentProxy } from "pdfjs-dist";
 import { getPdfjs } from "@/lib/office/pdfjs";
-import { compressPdf, isEncryptedPdf, pdfToParagraphs, protectPdf, unlockPdf } from "@/lib/office/pdf";
+import { compressPdf, compressPdfToSize, isEncryptedPdf, pdfToParagraphs, protectPdf, unlockPdf } from "@/lib/office/pdf";
 import { writeDocx } from "@/lib/office/docx";
 import { formatBytes } from "@/lib/office/compress";
 import {
@@ -233,6 +233,8 @@ export default function PdfApp() {
   const [padOpen, setPadOpen] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // Optional upload limit in KB for "compress to size"; empty means a single standard pass.
+  const [targetKb, setTargetKb] = useState("");
   const [ask, setAsk] = useState<PasswordAsk | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [scale, setScale] = useState(1);
@@ -532,6 +534,18 @@ export default function PdfApp() {
     setNotice(null);
     try {
       const built = await buildPdf(st.pages);
+      const kb = Number(targetKb);
+      if (targetKb.trim() && Number.isFinite(kb) && kb > 0) {
+        const target = Math.floor(kb * 1024);
+        const { bytes, fits } = await compressPdfToSize(built, target, (i, n) => setBusy(`Compressing to ${kb} KB… (${i}/${n})`));
+        downloadBlob(new Blob([bytes as BlobPart], { type: "application/pdf" }), `${docName()}-${kb}kb.pdf`);
+        setNotice(
+          fits
+            ? `Compressed to fit ${kb} KB: ${formatBytes(built.length)} → ${formatBytes(bytes.length)}.`
+            : `Couldn't get under ${kb} KB. The smallest version is ${formatBytes(bytes.length)} (downloaded). Most of this file is text or graphics that can't be shrunk further; try removing pages.`,
+        );
+        return;
+      }
       const { bytes, images } = await compressPdf(built);
       const smaller = bytes.length < built.length ? bytes : built;
       downloadBlob(new Blob([smaller as BlobPart], { type: "application/pdf" }), `${docName()}-compressed.pdf`);
@@ -922,9 +936,21 @@ export default function PdfApp() {
                 <button className={btn} disabled={st.pages.length < 2 || !!busy} onClick={splitAll}>
                   <Scissors size={14} /> Split all
                 </button>
-                <button className={btn} disabled={!!busy} onClick={saveCompressed} title="Re-encode images to shrink the file">
-                  <Minimize2 size={14} /> Compress
-                </button>
+                <span className="inline-flex items-center">
+                  <button className={`${btn} rounded-r-none`} disabled={!!busy} onClick={saveCompressed} title="Re-encode images to shrink the file. Enter a size in KB to fit an upload limit.">
+                    <Minimize2 size={14} /> {targetKb.trim() ? `Compress to ${targetKb} KB` : "Compress"}
+                  </button>
+                  <input
+                    type="number"
+                    min={10}
+                    inputMode="numeric"
+                    value={targetKb}
+                    onChange={(e) => setTargetKb(e.target.value.replace(/[^0-9.]/g, ""))}
+                    placeholder="KB"
+                    aria-label="Target size in KB (optional)"
+                    className={`${inputCls} w-16 rounded-l-none border-l-0 py-1.5 text-xs`}
+                  />
+                </span>
                 <button className={btn} disabled={!!busy} onClick={saveProtected}>
                   <KeyRound size={14} /> Protect
                 </button>

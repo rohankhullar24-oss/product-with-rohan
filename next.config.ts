@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
     "/api/course/bonus": ["./handbook-assets/**/*"],
     "/api/kits/download": ["./handbook-assets/**/*"],
     "/api/gift-tags/download": ["./gift-tag-assets/**/*"],
+    "/api/resume-builder": ["./src/lib/resume/fonts/*.ttf"],
   },
   headers: async () => [
     {

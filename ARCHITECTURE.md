@@ -53,7 +53,7 @@ src/
 │   ├── posts.ts, articles/          markdown/frontmatter content loading (gray-matter)
 │   ├── razorpay.ts, resend.ts       payment (handbook checkout) and transactional email
 │   ├── resume/                      parse.ts (PDF → text via unpdf/mammoth), tailor.ts
-│   │                                 (Claude rewrite), ResumePdf.tsx (@react-pdf/renderer)
+│   │                                 (Gemini rewrite), guard.ts (drops/flags unsupported claims), ResumePdf.tsx, fonts/
 │   ├── shots/                       generate.ts, rotation.ts — productshot's content pipeline
 │   ├── news/generate.ts             productshot's news summarization pipeline
 │   ├── date-invite.ts               backing logic for the novelty date-invite page

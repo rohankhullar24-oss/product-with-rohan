@@ -40,7 +40,7 @@
   document.querySelector('[data-a=new]').click();
   setTimeout(() => { const S = g.S; S.day = +day;
     if (id === 'end' || id === 'bad') { S.day = 30; Object.assign(S, {u:88, m:52, d:81, b:46}); S.log.push({d:5, t:'Deployed at 5:58 PM on a Friday.', w:20}, {d:14, t:'Hired a snail as Head of Speed.', w:20}, {d:25, t:'Gave the team a bonus. Nitin processed it with pain.', w:18}); S.f.snail = 1; if (id === 'bad') { S.over = 'burnout'; S.day = 17; S.d = 15; S.u = 20; S.b = 0; } g.theEnd(); }
-    else if (g[id]) g[id](); else { S.today = [id]; S.total = 2; g.lock(); setTimeout(() => document.querySelector('[data-ev]').click(), 200); }
+    else if (g[id]) g[id](); else { S.today = [id]; S.total = 2; g.lock(); setTimeout(() => { document.querySelector('[data-ev]').click(); setTimeout(() => document.querySelector('.go .big')?.click(), 500); }, 200); }
   }, 1400); }
 </script>
 </body>

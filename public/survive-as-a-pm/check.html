@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Survive as a PM: a free office comedy game</title>
+<meta name="robots" content="noindex"><meta name="description" content="A free phone game about being the only product manager at Dhanno, an invented startup that delivers dhaniya in 7 minutes. 30 days of chats, late calls and sprints, with 17 endings.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3d2e">
+<link rel="canonical" href="https://productwithrohan.online/survive-as-a-pm">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Product with Rohan">
+<meta property="og:url" content="https://productwithrohan.online/survive-as-a-pm">
+<meta property="og:title" content="Survive as a PM">
+<meta property="og:description" content="30 days. One phone. A startup that sells the one thing every Indian gets for free. Can you last?">
+<meta property="og:image" content="https://productwithrohan.online/survive-as-a-pm/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Hind:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/survive-as-a-pm/style.css">
+</head>
+<body>
+<main id="desk">
+  <section id="blurb"><h1>Survive as a PM</h1><p>30 days. One phone. A startup that sells the one thing every Indian gets for free.</p></section>
+  <div id="phone"><div id="app"><p class="boot">Raghav is typing…</p></div></div>
+</main>
+<noscript>This game needs JavaScript to run.</noscript>
+<script>window.__LINK = 'https://productwithrohan.online/survive-as-a-pm';</script>
+<script src="/survive-as-a-pm/content.js"></script>
+<script src="/survive-as-a-pm/pool.js"></script>
+<script src="/survive-as-a-pm/real.js"></script>
+<script src="/survive-as-a-pm/engine.js"></script>
+<script src="/survive-as-a-pm/art.js"></script>
+<script src="/survive-as-a-pm/ui.js"></script>
+<script>
+{ localStorage.removeItem('survive-as-a-pm-1');
+  const [id, day = 12] = (new URLSearchParams(location.search).get('t') || 'welcome').split('.'), g = __game;
+  document.querySelector('[data-a=new]').click();
+  setTimeout(() => { const S = g.S; S.day = +day;
+    if (id === 'end' || id === 'bad') { S.day = 30; Object.assign(S, {u:88, m:52, d:81, b:46}); S.log.push({d:5, t:'Deployed at 5:58 PM on a Friday.', w:20}, {d:14, t:'Hired a snail as Head of Speed.', w:20}, {d:25, t:'Gave the team a bonus. Nitin processed it with pain.', w:18}); S.f.snail = 1; if (id === 'bad') { S.over = 'burnout'; S.day = 17; S.d = 15; S.u = 20; S.b = 0; } g.theEnd(); }
+    else if (g[id]) g[id](); else { S.today = [id]; S.total = 2; g.lock(); setTimeout(() => document.querySelector('[data-ev]').click(), 200); }
+  }, 1400); }
+</script>
+</body>
+</html>

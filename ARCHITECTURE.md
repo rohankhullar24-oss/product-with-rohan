@@ -623,6 +623,11 @@ move (see the comment in `settings.gradle.kts`).
 - Side projects (`projects/chladni-plate`, `projects/decision-dice`,
   `projects/stock-analyzer`) are self-contained pages/components, not
   separate apps — they render inside the main Next.js site.
+- `public/survive-as-a-pm/` is a browser game in plain HTML, CSS and classic
+  scripts (no React, no build step), served at `/survive-as-a-pm` through a
+  rewrite in `next.config.ts`. `content.js`, `pool.js` and `real.js` hold the
+  scenes, `engine.js` the rules, `ui.js` the screens. Progress is saved only in
+  the player's localStorage. All companies and people in it are invented.
 - `productshot/` is effectively a second product sharing the same Next.js
   app and Supabase project, with its own auth flow (`src/lib/auth/`) — treat
   it as a distinct feature area when making auth/session changes.

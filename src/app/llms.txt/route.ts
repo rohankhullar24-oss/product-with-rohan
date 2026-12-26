@@ -34,6 +34,7 @@ export function GET() {
 ${tools.map(([slug, d]) => `- [${slug}](${SITE}/projects/studio/${slug}): ${d}`).join("\n")}
 - [AI resume builder](${SITE}/resume-builder): tailor a resume to a job description
 - [Passport photo maker](${SITE}/passport-photo)
+- [Survive as a PM](${SITE}/survive-as-a-pm): free phone game about 30 days as the only product manager at an invented startup
 
 ## Product management
 

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { renderToBuffer } from "@react-pdf/renderer";
 import { extractResumeText } from "@/lib/resume/parse";
-import { tailorResume } from "@/lib/resume/tailor";
-import { guardResume } from "@/lib/resume/guard";
+import { correctLines, tailorResume } from "@/lib/resume/tailor";
+import { createGuard, finalizeResume, replaceLines, textLines } from "@/lib/resume/guard";
 import { ResumePdf } from "@/lib/resume/ResumePdf";
 import { isRateLimited } from "@/lib/rate-limit";
 
@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const tailored = await tailorResume({
+    let tailored = await tailorResume({
       resumeText,
       name,
       phone,
@@ -98,11 +98,20 @@ export async function POST(request: NextRequest) {
       jobDescription: jobDescription || undefined,
     });
 
-    const { resume, removedSkills, linesToCheck } = guardResume(
-      tailored,
-      resumeText,
-      jobDescription
-    );
+    // Give the model one chance to correct lines that go beyond the original.
+    // If that fails, the final check still drops or flags them.
+    const guard = createGuard(resumeText, jobDescription);
+    const unsupportedLines = textLines(tailored)
+      .map((line) => ({ line, terms: guard.unsupported(line) }))
+      .filter(({ terms }) => terms.length > 0);
+    if (unsupportedLines.length > 0) {
+      try {
+        tailored = replaceLines(tailored, await correctLines(unsupportedLines, resumeText));
+      } catch (error) {
+        console.error("resume-builder correction error:", error);
+      }
+    }
+    const { resume, removedSkills, linesToCheck } = finalizeResume(tailored, guard);
 
     const pdfBuffer = await renderToBuffer(<ResumePdf resume={resume} />);
 

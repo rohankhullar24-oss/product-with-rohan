@@ -133,10 +133,12 @@ export function ResumePdf({ resume }: { resume: TailoredResume }) {
           )}
         </View>
 
-        <View style={styles.section}>
-          <SectionTitle>Summary</SectionTitle>
-          <Text style={styles.body}>{resume.summary}</Text>
-        </View>
+        {resume.summary ? (
+          <View style={styles.section}>
+            <SectionTitle>Summary</SectionTitle>
+            <Text style={styles.body}>{resume.summary}</Text>
+          </View>
+        ) : null}
 
         {resume.skills?.length > 0 && (
           <View style={styles.section}>

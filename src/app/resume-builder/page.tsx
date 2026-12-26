@@ -307,8 +307,12 @@ function ResumeResult({ result }: { result: Result }) {
       <p>{[resume.phone, resume.email, resume.location].filter(Boolean).join(" | ")}</p>
       {!!resume.links?.length && <p className="break-words">{resume.links.join(" | ")}</p>}
 
-      <ResultHeading>Summary</ResultHeading>
-      <p>{resume.summary}</p>
+      {resume.summary && (
+        <>
+          <ResultHeading>Summary</ResultHeading>
+          <p>{resume.summary}</p>
+        </>
+      )}
 
       {!!resume.skills?.length && (
         <>

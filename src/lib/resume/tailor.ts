@@ -107,11 +107,6 @@ const RESUME_SCHEMA = {
 };
 
 export async function tailorResume(input: TailorInput): Promise<TailoredResume> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error("GEMINI_API_KEY is not configured");
-  }
-
   const targetLine = [
     input.targetRole && `Target role: ${input.targetRole}`,
     input.targetIndustry && `Target industry/space: ${input.targetIndustry}`,
@@ -128,7 +123,7 @@ export async function tailorResume(input: TailorInput): Promise<TailoredResume> 
 4. Keep every job and every internship, newest first, and every project, qualification, certification, award and web link, each in its own field. Shorten less relevant bullets rather than dropping a job. Leave out any field the original has nothing for.
 5. Use strong action verbs, keep every number exactly as written, and use the present tense for a current job. Keep the result about as long as the original.
 
-Within those rules, tailor clearly. Do not return the original unchanged. Write a new summary that opens with the person's experience closest to the target and its strongest number. Put the skills the target asks for first. In each job, put the bullets that match the target first and fullest, and cut the least relevant ones to a few words. Where the original and the target name the same thing differently, use the target's word.
+Within those rules, tailor clearly. Do not return the original unchanged. Write a new summary that opens with the person's experience closest to the target and its strongest number. Put the skills the target asks for first. In each job, put the bullets that match the target first and fullest, and cut the least relevant ones to a few words. Never copy a phrase or sentence from the job description, and never describe the person by what the job asks for.
 
 ${targetLine || "No specific target provided — tailor generically for strong product management roles."}
 
@@ -149,6 +144,41 @@ ${input.resumeText}
 
 Return the tailored resume as structured JSON matching the schema.`;
 
+  return (await generateJson(prompt, RESUME_SCHEMA)) as TailoredResume;
+}
+
+/**
+ * Asks the model to correct lines that say more than the original resume does.
+ * Returns one corrected line for each line given, in the same order.
+ */
+export async function correctLines(
+  lines: { line: string; terms: string[] }[],
+  resumeText: string
+): Promise<Map<string, string>> {
+  const prompt = `Each numbered line below was written for the resume at the end, but it says something the resume does not. The words in brackets are the ones the resume does not support. Rewrite each line so that it states only facts the resume states, without those words. Do not add anything. Keep the line about as long, or shorter. Return a JSON array of strings: exactly one for each line, in the same order.
+
+${lines.map(({ line, terms }, i) => `${i + 1}. ${line} [${terms.join(", ")}]`).join("\n")}
+
+Original resume text:
+"""
+${resumeText}
+"""`;
+
+  const fixed = await generateJson(prompt, { type: "array", items: { type: "string" } });
+  if (!Array.isArray(fixed) || fixed.length !== lines.length) return new Map();
+  return new Map(
+    lines.flatMap(({ line }, i) =>
+      typeof fixed[i] === "string" && fixed[i].trim() ? [[line, fixed[i].trim()] as const] : []
+    )
+  );
+}
+
+async function generateJson(prompt: string, schema: object): Promise<unknown> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY is not configured");
+  }
+
   const response = await fetch(
     `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
     {
@@ -158,7 +188,7 @@ Return the tailored resume as structured JSON matching the schema.`;
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: {
           responseMimeType: "application/json",
-          responseSchema: RESUME_SCHEMA,
+          responseSchema: schema,
           temperature: 0.2,
         },
       }),
@@ -176,5 +206,5 @@ Return the tailored resume as structured JSON matching the schema.`;
     throw new Error("No content returned from Gemini");
   }
 
-  return JSON.parse(text) as TailoredResume;
+  return JSON.parse(text);
 }

@@ -77,6 +77,19 @@ export default function StudioHome() {
             <p className="mt-1">Export PNG, JPG, SVG, WebM, PDF, DOCX, XLSX, PPTX, CSV and ZIP. Work isn&apos;t saved between visits, so export before you close the tab.</p>
           </div>
         </section>
+
+        {/* Directory badge: a plain link and image, no third-party script. */}
+        <p className="mt-8">
+          <a
+            href="https://nologin.tools/badge/productwithrohan-online-projects-studio"
+            target="_blank"
+            rel="noopener"
+            className="inline-block"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="https://nologin.tools/badges/flat.svg" alt="NoLogin Verified" className="h-5 w-auto" />
+          </a>
+        </p>
       </div>
     </main>
   );

@@ -24,6 +24,10 @@ const nextConfig: NextConfig = {
     "/api/gift-tags/download": ["./gift-tag-assets/**/*"],
     "/api/resume-builder": ["./src/lib/resume/fonts/*.ttf"],
   },
+  // The game is a plain static page (public/survive-as-a-pm), no React.
+  rewrites: async () => [
+    { source: "/survive-as-a-pm", destination: "/survive-as-a-pm/index.html" },
+  ],
   headers: async () => [
     {
       source: "/:path*",

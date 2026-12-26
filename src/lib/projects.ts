@@ -432,6 +432,26 @@ export const projects: Project[] = [
     },
   },
   {
+    title: "Survive as a PM: An Office Comedy Game",
+    description:
+      "A free phone game about being the only product manager at an invented startup that delivers dhaniya in 7 minutes. Get through 30 days of chats, late calls, sprints and tiny games, and see which of 17 endings you earn.",
+    fullDescription:
+      "The whole game happens inside the product manager's own phone. Every day brings messages, voice notes, an 11 PM call, a calendar that keeps filling up and a sprint that never fits. Each choice moves four things: users, money, team mood and your own battery, and some choices come back days later. There are about 120 scenes, six tiny games and 17 endings, and every run closes with a performance review card you can share. The company and everyone in it are invented. Some scenes are inspired by true office stories people have shared online, retold in new words. It runs in the browser with no login, keeps sound off until you turn it on, and saves your progress only on your device.",
+    tags: ["Side Project", "Game", "AI-Built"],
+    href: "/survive-as-a-pm",
+    linkLabel: "Play the game →",
+    slug: "survive-as-a-pm",
+    pm: {
+      users:
+        "Product managers and the people who work with them, playing on a phone in a five-minute break, plus anyone who has wondered what a PM does all day.",
+      approach:
+        "Make the phone the whole game. No tutorial and no map: people already know how to open a chat, miss a call and decline an invite, so the first choice comes within seconds.",
+      metric:
+        "Share of players who start day 1 and reach any ending. Guardrail: second runs, because a comedy that plays the same way twice isn't funny twice.",
+      status: "Live.",
+    },
+  },
+  {
     title: "The Chladni Plate: A Physics Toy You Have to Tune",
     description:
       "An interactive simulation of the 1787 experiment where sand on a vibrating steel plate arranges itself into geometric figures. Hunt the dial for 21 hidden resonances, and hear each one as its own musical interval.",

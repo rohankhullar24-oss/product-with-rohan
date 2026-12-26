@@ -243,7 +243,7 @@ const timer = sec => sec * (M.slow || M.off ? 1.4 : 1) * (S.b < 21 ? .88 : 1);
 const GAMES = {
   mute(e, end) {
     const V = [['raghav', 'You’re on mute'], ['meera', 'Mute.'], ['pintu', 'Bro MUTE'], ['nisha', 'We can’t hear you 😊']], K = [['mic', 'Unmute'], ['cam', 'Camera'], ['hand', 'Hand'], ['screen', 'Share'], ['leave', 'Leave']], tot = timer(15);
-    screen(`<div class="mg">${status()}<div class="mt"><span class="n">0 of 3</span><div class="tm"><b></b></div></div><div class="grid">${V.map(v => `<div class="vt" data-w="${v[0]}">${face(who1(v[0]), 'ok')}<b>${nameOf(v[0])}</b></div>`).join('')}</div><div class="ctl">${K.map(k => `<button data-k="${k[0]}" class="${k[0] === 'leave' ? 'lv' : ''}" aria-label="${k[1]}"><span>${ic(k[0])}</span>${k[1]}</button>`).join('')}</div></div>`);
+    screen(`<div class="mg">${status()}<div class="mt"><span class="n">0 of 3</span><div class="tm"><b></b></div></div><div class="grid">${V.map(v => `<div class="vt" data-w="${v[0]}">${face(who1(v[0]), 'ok').replace('<svg ', '<svg preserveAspectRatio="xMidYMax slice" ')}<b>${nameOf(v[0])}</b></div>`).join('')}</div><div class="ctl">${K.map(k => `<button data-k="${k[0]}" class="${k[0] === 'leave' ? 'lv' : ''}" aria-label="${k[1]}"><span>${ic(k[0])}</span>${k[1]}</button>`).join('')}</div></div>`);
     let hits = 0, over = false, next = 0, talk = 0, pos = [0, 1, 2, 3, 4]; const B = $$('.ctl button');
     const mix = () => { pos.sort(() => Math.random() - .5); B.forEach((b, i) => b.style.left = 1 + pos[i] * 19.6 + '%'); }; mix();
     const fin = h => { if (!over) { over = true; end(h); } };

@@ -444,9 +444,22 @@ export default function PdfApp({ title = "PDF", blurb, initialTargetKb }: PdfApp
   // ---------- export ----------
 
   async function buildPdf(pages: PageRef[], withExtras = true, jpegPhotos = false): Promise<Uint8Array> {
-    const { PDFDocument, StandardFonts, rgb, degrees } = await import("pdf-lib");
+    const { PDFDocument, PDFArray, PDFName, StandardFonts, rgb, degrees } = await import("pdf-lib");
     const out = await PDFDocument.create();
-    const loaded = new Map<string, Awaited<ReturnType<typeof PDFDocument.load>>>();
+    // Copy each source's pages in one call, so fonts and pictures that pages share are
+    // stored once. A call per page would repeat them and make the file grow.
+    const copies = new Map<string, Awaited<ReturnType<typeof out.copyPages>>>();
+    for (const srcId of new Set(pages.flatMap((p) => (p.kind === "pdf" ? [p.srcId!] : [])))) {
+      const src = await PDFDocument.load(sources[srcId].bytes, { ignoreEncryption: true });
+      const copied = await out.copyPages(src, pages.filter((p) => p.kind === "pdf" && p.srcId === srcId).map((p) => p.index!));
+      for (const { node } of copied) {
+        // Duplicated pages come back with the same Contents array: give each its own, so
+        // annotating one doesn't draw on the other.
+        const contents = node.Contents();
+        if (contents instanceof PDFArray) node.set(PDFName.of("Contents"), contents.clone());
+      }
+      copies.set(srcId, copied);
+    }
     const helv = await out.embedFont(StandardFonts.Helvetica);
     const helvBold = await out.embedFont(StandardFonts.HelveticaBold);
     const safe = (s: string, font: typeof helv) =>
@@ -465,13 +478,7 @@ export default function PdfApp({ title = "PDF", blurb, initialTargetKb }: PdfApp
       const ref = pages[n];
       let page;
       if (ref.kind === "pdf") {
-        let src = loaded.get(ref.srcId!);
-        if (!src) {
-          src = await PDFDocument.load(sources[ref.srcId!].bytes, { ignoreEncryption: true });
-          loaded.set(ref.srcId!, src);
-        }
-        const [copied] = await out.copyPages(src, [ref.index!]);
-        page = out.addPage(copied);
+        page = out.addPage(copies.get(ref.srcId!)!.shift()!); // in page order
       } else {
         page = out.addPage([ref.w, ref.h]);
         if (ref.kind === "image" && ref.imageSrc) {
@@ -546,27 +553,49 @@ export default function PdfApp({ title = "PDF", blurb, initialTargetKb }: PdfApp
 
   const docName = () => st.meta.title || "document";
 
+  /** The opened file itself, when nothing in it was changed. */
+  function unchangedOriginal(): Uint8Array | null {
+    const src = sources[st.pages[0]?.srcId ?? ""];
+    if (!src || st.pages.length !== src.doc.numPages) return null;
+    if (st.numbering.on || (st.watermark.on && st.watermark.text) || st.meta.author) return null;
+    if (st.meta.title !== src.name.replace(/\.pdf$/i, "")) return null;
+    const same = st.pages.every((p, i) => p.kind === "pdf" && p.srcId === src.id && p.index === i && !p.rotation && !p.annots.length);
+    return same ? new Uint8Array(src.bytes) : null;
+  }
+
   async function saveCompressed() {
     setBusy("Compressing…");
     setNotice(null);
     try {
       const built = await buildPdf(st.pages, true, true);
+      // Rebuilding can add a little, so an unchanged file is never replaced by a larger one.
+      const original = unchangedOriginal();
+      const before = original ?? built;
+      const smallest = (b: Uint8Array) => (b.length < before.length ? b : before);
       const kb = Number(targetKb);
       if (targetKb.trim() && Number.isFinite(kb) && kb > 0) {
         const target = Math.floor(kb * 1024);
-        const { bytes, fits } = await compressPdfToSize(built, target, (i, n) => setBusy(`Compressing to ${kb} KB… (${i}/${n})`));
-        downloadBlob(new Blob([bytes as BlobPart], { type: "application/pdf" }), `${docName()}-${kb}kb.pdf`);
+        const bytes =
+          before.length <= target
+            ? before
+            : smallest((await compressPdfToSize(built, target, (i, n) => setBusy(`Compressing to ${kb} KB… (${i}/${n})`))).bytes);
+        const fits = bytes.length <= target;
+        downloadBlob(new Blob([bytes as BlobPart], { type: "application/pdf" }), `${docName()}-${fits ? `${kb}kb` : "compressed"}.pdf`);
         setNotice(
           fits
-            ? `Compressed to fit ${kb} KB: ${formatBytes(built.length)} → ${formatBytes(bytes.length)}.`
-            : `Couldn't get under ${kb} KB. The smallest version is ${formatBytes(bytes.length)} (downloaded). Most of this file is text or graphics that can't be shrunk further; try removing pages.`,
+            ? bytes === before
+              ? `This PDF is already under ${kb} KB, at ${formatBytes(before.length)}, so it was downloaded without compressing.`
+              : `Compressed to fit ${kb} KB: ${formatBytes(before.length)} → ${formatBytes(bytes.length)}.`
+            : bytes === before
+              ? `Couldn't get under ${kb} KB. Nothing in this PDF could be made smaller, so it was downloaded at ${formatBytes(before.length)}. Try removing pages.`
+              : `Couldn't get under ${kb} KB. The smallest version is ${formatBytes(bytes.length)}, down from ${formatBytes(before.length)} (downloaded). The rest is text or graphics that can't be shrunk further; try removing pages.`,
         );
         return;
       }
       const { bytes, images } = await compressPdf(built);
-      const smaller = bytes.length < built.length ? bytes : built;
+      const smaller = smallest(bytes);
       downloadBlob(new Blob([smaller as BlobPart], { type: "application/pdf" }), `${docName()}-compressed.pdf`);
-      setNotice(`Compressed: ${formatBytes(built.length)} → ${formatBytes(smaller.length)}${images ? `, ${images} image(s) re-encoded` : ""}.`);
+      setNotice(`Compressed: ${formatBytes(before.length)} → ${formatBytes(smaller.length)}${images ? `, ${images} image(s) re-encoded` : ""}.`);
     } catch (err) {
       console.error(err);
       setError("Couldn't compress this PDF.");

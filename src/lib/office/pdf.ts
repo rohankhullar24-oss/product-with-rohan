@@ -6,27 +6,39 @@ import type { Paragraph } from "./docx";
 // PdfToolsActivity (compress, unlock) and DocumentConverter.kt (PDF ⇄ Word,
 // plain text only, no layout fidelity).
 
-/** Re-encodes every JPEG image at the given quality, like PdfToolsActivity.compress. */
 /**
  * Re-encodes the PDF's JPEG images at `quality`, optionally downscaled by `scale`
- * (0–1). Text and vector content are untouched.
+ * (0–1), like PdfToolsActivity.compress. Text and vector content are untouched.
+ * `jpegs` counts the JPEGs found, `images` the ones that came out smaller.
  */
 export async function compressPdf(
   bytes: Uint8Array,
   quality = 0.5,
   scale = 1,
-): Promise<{ bytes: Uint8Array; images: number }> {
-  const { PDFDocument, PDFName, PDFRawStream, PDFNumber } = await import("pdf-lib");
+): Promise<{ bytes: Uint8Array; images: number; jpegs: number }> {
+  const { PDFDocument, PDFName, PDFRawStream, PDFNumber, PDFArray, decodePDFRawStream } = await import("pdf-lib");
   const doc = await PDFDocument.load(bytes);
+  const DCT = PDFName.of("DCTDecode");
   let images = 0;
+  let jpegs = 0;
   for (const [ref, obj] of doc.context.enumerateIndirectObjects()) {
     if (!(obj instanceof PDFRawStream)) continue;
     const dict = obj.dict;
     if (dict.get(PDFName.of("Subtype")) !== PDFName.of("Image")) continue;
-    const filter = dict.get(PDFName.of("Filter"));
-    if (filter !== PDFName.of("DCTDecode")) continue; // only plain JPEGs; others pass through
+    const filter = dict.lookup(PDFName.of("Filter"));
+    const filters = filter instanceof PDFArray ? filter.asArray() : [filter];
+    if (filters[filters.length - 1] !== DCT) continue; // only JPEGs; others pass through
     try {
-      const bmp = await createImageBitmap(new Blob([obj.contents as BlobPart], { type: "image/jpeg" }));
+      let jpeg = obj.contents;
+      if (filters.length > 1) {
+        // Some writers wrap the JPEG in ASCII85 or Flate: peel those layers off first.
+        const outer = dict.clone(doc.context);
+        outer.set(PDFName.of("Filter"), doc.context.obj(filters.slice(0, -1)));
+        outer.delete(PDFName.of("DecodeParms"));
+        jpeg = decodePDFRawStream(PDFRawStream.of(outer, obj.contents)).decode();
+      }
+      const bmp = await createImageBitmap(new Blob([jpeg as BlobPart], { type: "image/jpeg" }));
+      jpegs++;
       const canvas = document.createElement("canvas");
       canvas.width = Math.max(1, Math.round(bmp.width * scale));
       canvas.height = Math.max(1, Math.round(bmp.height * scale));
@@ -38,6 +50,7 @@ export async function compressPdf(
       if (next.length >= obj.contents.length) continue;
       const newDict = dict.clone(doc.context);
       newDict.set(PDFName.of("Length"), PDFNumber.of(next.length));
+      newDict.set(PDFName.of("Filter"), DCT);
       newDict.set(PDFName.of("ColorSpace"), PDFName.of("DeviceRGB"));
       newDict.set(PDFName.of("BitsPerComponent"), PDFNumber.of(8));
       newDict.set(PDFName.of("Width"), PDFNumber.of(canvas.width));
@@ -50,7 +63,7 @@ export async function compressPdf(
       // CMYK or otherwise undecodable JPEG: leave it as it was.
     }
   }
-  return { bytes: await doc.save({ useObjectStreams: true }), images };
+  return { bytes: await doc.save({ useObjectStreams: true }), images, jpegs };
 }
 
 // From light to heavy: each step lowers JPEG quality, and later ones also shrink image resolution.
@@ -80,7 +93,7 @@ export async function compressPdfToSize(
   for (let i = 0; i < TARGET_STEPS.length; i++) {
     onStep?.(i + 1, TARGET_STEPS.length);
     const [quality, scale] = TARGET_STEPS[i];
-    const { bytes: out, images } = await compressPdf(bytes, quality, scale);
+    const { bytes: out, jpegs } = await compressPdf(bytes, quality, scale);
     if (out.length < best.length) best = out;
     if (out.length <= targetBytes) {
       // The step that fits may overshoot a lot; search between it and the previous step
@@ -100,7 +113,9 @@ export async function compressPdfToSize(
       }
       return { bytes: fit, fits: true };
     }
-    if (images === 0) break; // no JPEGs to shrink: further steps can't help
+    // Without JPEGs further steps can't help. Ones the light steps couldn't shrink may still
+    // shrink at the heavier ones, so keep going for those.
+    if (jpegs === 0) break;
   }
   return { bytes: best, fits: best.length <= targetBytes };
 }

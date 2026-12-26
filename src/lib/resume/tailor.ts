@@ -173,7 +173,18 @@ ${resumeText}
   );
 }
 
+/** Gemini is sometimes overloaded or returns a cut-off answer, so try twice. */
 async function generateJson(prompt: string, schema: object): Promise<unknown> {
+  try {
+    return await requestJson(prompt, schema);
+  } catch (error) {
+    console.error("Gemini request failed, trying once more:", error);
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    return requestJson(prompt, schema);
+  }
+}
+
+async function requestJson(prompt: string, schema: object): Promise<unknown> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error("GEMINI_API_KEY is not configured");

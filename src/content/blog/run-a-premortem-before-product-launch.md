@@ -92,4 +92,4 @@ Which launch on your calendar right now has never had someone write down how it 
 
 ## Keep going with the Handbook
 
-For more templates like this one for the meetings and documents a PM runs every week, the Product With Rohan Handbook (337 pages across five volumes) is here: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).
+For more templates like this one for the meetings and documents a PM runs every week, the Product With Rohan Handbook (278 pages across five volumes) is here: [productwithrohan.online/handbook](https://productwithrohan.online/handbook).

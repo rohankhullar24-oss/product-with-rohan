@@ -173,6 +173,16 @@ export const teardowns: Teardown[] = [
       "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/teardowns/adobe-teardown-pm-lens.png",
     publishedDate: "2026-12-20",
   },
+  {
+    slug: "nike-teardown-pm-lens",
+    company: "Nike",
+    eyebrow: "Product Teardown - Consumer Brands - December 2026",
+    headline: "Nike's revenue fell 11% and its gross margin still rose. It is turning down sales on purpose.",
+    dek: "Revenue was $11.0B in the November quarter, down 11%, while gross margin rose 0.2 points to 40.8%. Management is cancelling orders and cutting China online points of sale from more than 2,000 to five, and has given no figure yet for the full-price sales it is betting on.",
+    image:
+      "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/teardowns/nike-teardown-pm-lens.png",
+    publishedDate: "2026-12-27",
+  },
 ];
 
 export function getTeardowns(): Teardown[] {

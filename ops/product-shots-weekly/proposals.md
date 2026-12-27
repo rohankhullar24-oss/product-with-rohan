@@ -25,12 +25,26 @@ Maximum 5 `open` proposals at once; the advisor must not add a sixth.
 
 ## Open
 
-### P15 — The 60-day news delete has now been blocked eleven times; decide who runs it
+### P15 — The 60-day news delete has now been blocked twelve times; decide who runs it
 `status: open`
 
-Raised 2026-12-13 (P12 asked the same and expired unread). `run-history.jsonl` shows the health stage short of `ok` in most recent runs for this one reason. The DELETE on `news_items` was cancelled at the confirmation prompt again on 2026-12-13 and 2026-12-20, before anything ran. 17 rows are now older than 60 days, oldest 2026-08-25. `git push` to this repo also returned 403 on 2026-12-20 (P14, expired), so every commit goes through Composio one file at a time.
+Raised 2026-12-13 (P12 asked the same and expired unread). `run-history.jsonl` shows the health stage short of `ok` in most recent runs for this one reason. The DELETE on `news_items` was cancelled at the confirmation prompt again on 2026-12-13, 2026-12-20 and 2026-12-27, before anything ran. 17 rows were older than 60 days on 2026-12-20; 24 are on 2026-12-27, oldest still 2026-08-25. `git push` to this repo also returned 403 on 2026-12-20 (P14, expired), so every commit goes through Composio one file at a time.
 
 Proposed: pick one. (a) Allow `execute_sql` for this task in the Supabase connector settings, knowing that covers more than this one DELETE; (b) add a scheduled job inside Supabase that deletes rows older than 60 days, and drop Stage 6 step 3; or (c) run the DELETE by hand now and then. (b) keeps the run unattended without widening its permissions. Not self-applied: it is a permission and data-deletion decision.
+
+### P16 — SKILL.md's Handbook page count is stale (337 pages), the live page says 278
+`status: open`
+
+Raised 2026-12-27. The standing rule in SKILL.md says the Handbook has 337 pages across five volumes. This run wrote that number into the premortem post, then checked the live `/handbook` page after publishing: it says 278 pages, and seven older blog posts already say 278. The post was corrected the same run (commit 753b01e). Handbook 1.1 went live on 2026-12-25, which is the likely reason for the gap.
+
+Proposed: change SKILL.md's "337 pages" to "278 pages", or drop the page count from the rule and have Stage 3 copy the figure from the live Handbook page each run. Not self-applied: it edits SKILL.md.
+
+### P17 — Non-master branches doubled in two weeks (45, then 64, now 88); decide on a cleanup rule
+`status: open`
+
+Raised 2026-12-27. Stage 6b counted 45 non-master branches on 2026-12-13, 64 on 2026-12-20 and 88 on 2026-12-27. 37 of them have had no commit for 30+ days (oldest 118 days, 2026-08-30), and the stale count has been flat at about 37, so the growth is new `claude/` and `ccr-` session branches. Three PRs (#67, #112, #119, opened 2026-08-30 to 2026-09-24) are also still open.
+
+Proposed: pick a rule, for example delete branches already merged into `master` and close PRs older than 90 days, run by Rohan or a one-off task. Not self-applied: Stage 6b is report-only and deleting branches is Class B.
 
 ### P7 — Stage 3b (teardown) and Stage 5 (Substack) were skipped this run for scope/time reasons, not a check or connector failure
 `status: approved and applied 2026-08-26`

@@ -34,5 +34,29 @@
     "image_url": "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/linkedin/2026-12-25-shots.png",
     "status": "posted",
     "urn": "urn:li:share:7542173327097004032"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "article",
+    "post": "Your launch review asks \"are we ready?\" Almost nobody wants to be the person who says no.\n\nTry a different question: \"It is three months from now and this launch failed. Why?\"\n\nThat is a premortem, and it fits in 45 minutes:\n\n1. Everyone writes reasons alone, in silence\n2. Each person shares one reason per round, no debate\n3. The top five get a changed plan, a tripwire or an owner\n\nWhich one do you run two weeks before a launch?\n\nA. A readiness review\nB. A premortem\nC. Neither, we just ship\n\nWhich would you pick, and why?\n\n#ProductManagement #ProductLaunch #ProductStrategy",
+    "comment": "Full article: https://productwithrohan.online/blogs/run-a-premortem-before-product-launch",
+    "image_url": "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/linkedin/2026-12-30-article.png",
+    "status": "queued"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "teardown",
+    "post": "Nike's revenue fell 11% to $11.0B last quarter. Its gross margin rose 0.2 points to 40.8%.\n\nBoth numbers are right. Nike is cancelling orders for slow-moving products, taking some stock back from retailers and cutting its China online points of sale from more than 2,000 to five.\n\nThe bet: selling less at full price beats selling more at a discount. Management named three signs to watch but gave no figure for any of them.\n\nWhich would you protect first while the cleanup runs?\n\nA. Wholesale partners\nB. Nike's own stores and app\nC. The China reset\n\nWhich would you protect, and why?\n\n#ProductManagement #ProductStrategy #Nike #BusinessStrategy",
+    "comment": "Full teardown: https://productwithrohan.online/productshot/teardowns/nike-teardown-pm-lens",
+    "image_url": "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/linkedin/2026-12-31-teardown.png",
+    "status": "queued"
+  },
+  {
+    "date": "2027-01-01",
+    "type": "shots",
+    "post": "A prioritization question you can answer in one line.\n\nYou run a B2B helpdesk product with 8 person-months of capacity next quarter. Five candidates: a Slack integration, SLA timers, bulk ticket merge, a status page and a rebuilt reporting dashboard.\n\nBefore you rank anything, you can check only one input first:\n\nA. How many customers each one reaches\nB. How big the effect is per customer\nC. How sure you are of the estimates\nD. How many person-months each one costs\n\nWhich would you check first, and why?\n\n#ProductManagement #Prioritization #PMInterview",
+    "comment": "Try the full question: https://productwithrohan.online/productshot/dashboard",
+    "image_url": "https://uksoubgwjbgjwtaafdxo.supabase.co/storage/v1/object/public/newsletter-images/linkedin/2027-01-01-shots.png",
+    "status": "queued"
   }
 ]

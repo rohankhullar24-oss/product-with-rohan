@@ -22,13 +22,15 @@ Rules the advisor must follow when writing this file:
 
 ## Open hints
 
-- **[2026-12-20] Question type: prioritization is next, behavioral after.** product_critique was added 2026-12-20 and sits at 7 with five other types. prioritization and behavioral are at 6; prioritization has the older newest row (2026-11-01 against 2026-11-08). Confirm with `select type, count(*), max(created_at) from public.shots_questions group by type order by 2, 3`.
+- **[2026-12-27] Question type: behavioral is next.** It sits at 6 rows against 7 for every other type, and its newest row is 2026-11-08. Confirm with `select type, count(*), max(created_at) from public.shots_questions group by type order by 2, 3`.
 
-- **[2026-12-20] Blog lane: evergreen craft, running a pre-mortem before a launch.** The stakeholder review post covered 2026-12-20. Pick another non-metrics team workflow and check existing slugs first so it does not repeat a decision memo or saying-no post. Avoid reorg, layoff and buyout subjects.
+- **[2026-12-27] Blog lane: a PM writing artifact, not another meeting format.** Stakeholder review (12-20) and premortem (12-27) were both meeting formats. Pick something a PM writes, such as release notes customers read or a weekly product update a VP reads to the end, and check existing slugs first so it does not repeat the decision memo post. Avoid reorg, layoff and buyout subjects.
 
-- **[2026-12-20] Teardown lane: a listed company in hardware, media or consumer services, with a results release and call transcript.** Adobe worked because the headline grew 12% while management guided its biggest business to flat, and the transcript gave the reason in its own words. Look for a filed result set against a forward guide, or two filed numbers moving in opposite directions.
+- **[2026-12-27] Teardown lane: a listed consumer company deliberately cutting a product or channel, with the cut visible in its filed numbers.** Nike worked because gross margin rose 0.2 points while revenue fell 11%, and the CFO's three signs of progress had no figure behind them. Lululemon's footwear exit (third-quarter results released 2026-12-09, revenue down 9%) fits the same shape; check its release and call before committing to it.
 
 ## Recently retired
+
+- Question-type, evergreen craft blog and listed-company teardown hints (2026-12-20): acted on 2026-12-27 (prioritization question added, pre-mortem before launch post, Nike teardown from the FQ2 FY27 release and call coverage).
 
 - Question-type, evergreen craft blog and listed-company teardown hints (2026-12-13): acted on 2026-12-20 (product_critique question added, stakeholder review post, Adobe teardown from the FY26 8-K and transcript).
 

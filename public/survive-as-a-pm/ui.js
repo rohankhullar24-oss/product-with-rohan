@@ -340,11 +340,12 @@ function theEnd() {
   const R = review(S), E = R.E, bad = E.bad; clock = bad ? '6:01' : '6:30';
   const isNew = !M.ends[R.id]; if (!S.closed) { M.ends[R.id] = (M.ends[R.id] || 0) + 1; M.best = Math.max(M.best, R.stars); S.closed = true; save(); }
   screen(`<div class="fin"><div class="art">${scene(bad ? 'night' : 'eve', clamp(S.u / 100, 0, 1), bad ? .1 : health(), {x:300, s:1.05})}<div class="hero">${face(E.who, bad ? 'sad' : 'happy')}</div></div>
-  <div class="tx"><h2>${esc(E.t)}</h2><p>${esc(E.x)}</p></div>${card(R)}
+  <div class="tx"><h2>${esc(E.t)}</h2><p>${esc(E.x)}</p></div>${card(R)}${LINK ? handbook(R) : ''}
   <div class="menu"><button class="big" data-a="pic">Get the card as a picture</button><div class="row"><button class="big alt" data-a="copy">Copy as text</button><button class="big alt" data-a="new">Play again</button></div><button class="big alt" data-a="ends">${isNew ? 'New ending found! ' : ''}Endings ${Object.keys(M.ends).length}/17</button></div></div>`);
   bad ? snd.bad() : snd.good(); last = R;
 }
 let last;
+const handbook = R => `<aside class="hb"><span>From Rohan, who made this game</span><p>${esc(R.E.hb)}</p><a href="/handbook?utm_source=survive-as-a-pm&amp;utm_medium=game&amp;utm_content=${R.id}#sample" target="_blank" rel="noopener">Read a solved case free</a></aside>`;
 const card = R => `<div class="pr"><header><div><span>Performance review, day ${R.day}</span><b>${esc(R.type)}</b></div><strong>${R.stars.toFixed(1)}</strong></header>
 <section class="nums"><div><b>${fmtU(S.u)}</b><span>users</span></div><div><b>${fmtM(S.m)}</b><span>left</span></div><div><b>${Math.round(S.d)}%</b><span>team</span></div><div><b>${Math.round(S.b)}%</b><span>battery</span></div></section>
 <section><h4>Things you actually did</h4>${R.hi.map(h => `<div class="hl"><b>Day ${h.d}</b><span>${esc(h.t)}</span></div>`).join('')}</section>

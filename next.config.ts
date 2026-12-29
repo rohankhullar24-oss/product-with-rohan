@@ -28,6 +28,13 @@ const nextConfig: NextConfig = {
   rewrites: async () => [
     { source: "/survive-as-a-pm", destination: "/survive-as-a-pm/index.html" },
   ],
+  // The travel assistant article was replaced by a fuller version.
+  redirects: async () =>
+    ["/blogs", "/articles", "/productshot/articles"].map((base) => ({
+      source: `${base}/ai-assistant-guest-chat-pm-lessons`,
+      destination: "/blogs/makemytrip-myra-ai-assistant-pm-teardown",
+      permanent: true,
+    })),
   headers: async () => [
     {
       source: "/:path*",

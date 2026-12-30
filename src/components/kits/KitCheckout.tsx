@@ -8,7 +8,15 @@ import type { RazorpayFailureResponse, RazorpayPaymentResponse } from "@/types/r
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function KitCheckout({ slug, name, priceInr }: { slug: string; name: string; priceInr: number }) {
+type Props = {
+  slug: string;
+  name: string;
+  priceInr: number;
+  // A listing that takes payment in other currencies, for buyers whose card Razorpay may refuse.
+  abroadUrl?: string;
+};
+
+export default function KitCheckout({ slug, name, priceInr, abroadUrl }: Props) {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -112,6 +120,21 @@ export default function KitCheckout({ slug, name, priceInr }: { slug: string; na
         Your download link also goes to this email, so you can get the files again on any device.
       </p>
       {error && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
+      {abroadUrl && (
+        <p className="mt-3 text-sm text-slate dark:text-slate-400">
+          Paying from outside India? If your card doesn&apos;t work here,{" "}
+          <a
+            href={abroadUrl}
+            target="_blank"
+            rel="noopener"
+            onClick={() => track("kit_abroad_link", { product: slug })}
+            className="text-accent hover:underline"
+          >
+            buy it on Topmate
+          </a>{" "}
+          in your own currency. The price there is higher.
+        </p>
+      )}
       <p className="mt-3 text-xs text-slate dark:text-slate-500">
         All sales are final once the files are delivered. See the{" "}
         <Link href="/refund-policy" className="text-accent hover:underline">

@@ -91,7 +91,12 @@ export default function HandbookPage() {
         </p>
 
         <div id="buy" className="scroll-mt-20" />
-        <KitCheckout slug="handbook" name="The Product Manager Handbook" priceInr={HANDBOOK_PRICE_INR} />
+        <KitCheckout
+          slug="handbook"
+          name="The Product Manager Handbook"
+          priceInr={HANDBOOK_PRICE_INR}
+          abroadUrl="https://topmate.io/rohan_khullar/2469460"
+        />
 
         <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
           Sold by Rohan Khullar, Gurugram, India. This handbook is AI-assisted content, curated

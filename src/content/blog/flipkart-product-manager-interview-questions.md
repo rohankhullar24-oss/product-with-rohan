@@ -41,29 +41,35 @@ If you're a fresher, put your first week into the deck and into guesstimates. He
 ## Questions candidates reported
 
 **Problem solving**
+
 - YouTube's ad revenue in India has fallen for three months. Find out why.
 - You run YouTube Ads. What goes on the CEO's dashboard?
 - Grocery shoppers who got only part of their order now rate you badly. What do you do?
 
 **Product thinking**
+
 - You're starting a company that lets influencers sell products. What would you build?
 - Which product are you proudest of? Take me through it from start to finish.
 
 **Tech understanding**
+
 - Describe a good working relationship with an engineering manager. Now describe one that would sink the product.
 - Tell me about a time your opinion caused a product problem later. How did you fix it?
 
 **Business understanding**
+
 - A T-shirt campaign on the home page gets 10,000 clicks and converts at 1%. Improve it.
 - How would you lower a seller's cost of doing business?
 - How would you get people to buy more units per order?
 
 **Hiring manager**
+
 - What do you think of a delivery pass that shoppers have to add to the cart each time?
 - Your launch has had bad press for three weeks. What now?
 - Why Flipkart, and not another company?
 
 **APM**
+
 - How many cars are there in Delhi?
 - Should Flipkart enter the cattle trading market?
 - How would you double Swiggy's revenue?
@@ -104,7 +110,7 @@ For each practice answer, add one line on what the seller gains or loses. A retu
 
 1. **Days 1 to 3:** Write out two products you've worked on, from problem to result, with numbers. You'll need them in at least three rounds.
 2. **Days 4 to 7:** One root cause question a day, out loud. It's the type that comes up most in these accounts. Use [this method](/blogs/root-cause-analysis-product-manager-interview-questions).
-3. **Days 8 and 9:** Buy something on Flipkart and return it. Note each point where you hesitated. Then read the seller help pages.
+3. **Days 8 and 9:** Shop on Flipkart up to the payment page, then read how a return works. Note each point where you hesitated. Do the same with the seller help pages.
 4. **Days 10 and 11:** Two product design questions and two pricing questions, timed.
 5. **Day 12:** Prepare one AI feature you could defend: what it does, how you'd test it, and where it must stop and ask.
 6. **Days 13 and 14:** A full mock with a friend. Then rest.

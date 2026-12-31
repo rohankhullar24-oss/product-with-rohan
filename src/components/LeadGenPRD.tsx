@@ -91,7 +91,7 @@ export default function LeadGenPRD() {
 
         <Section title="Success Metrics">
           <ul>
-            <Field>Primary: raise lead-to-onboarding conversion from 17% to 40%.</Field>
+            <Field>Primary: raise lead-to-onboarding conversion from 17% to 40% (reached).</Field>
             <Field>Secondary: ensure leads captured are exclusively from users with genuine intent to become a retailer.</Field>
           </ul>
         </Section>

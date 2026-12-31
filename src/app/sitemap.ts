@@ -75,6 +75,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${baseUrl}/what-i-built-in-2026`,
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/projects/all`,
       changeFrequency: "monthly",
       priority: 0.7,

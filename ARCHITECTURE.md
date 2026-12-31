@@ -33,6 +33,7 @@ src/
 │   │                                 Works Enabler; shared readers/writers in src/lib/office/)),
 │   │                                 plus all/ — lists every project (src/lib/projects.ts),
 │   │                                 linked from the homepage's 8-item featured subset
+│   ├── what-i-built-in-2026/        year page: best 2026 work, no employer names or prices
 │   ├── will-you-go-on-a-date-with-me/  one-off novelty page (src/lib/date-invite.ts)
 │   ├── privacy, terms, refund-policy, unsubscribe, sitemap.ts
 │   ├── feed.xml, llms.txt, og        RSS feed, AI-search site map, default share image (route handlers)

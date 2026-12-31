@@ -109,12 +109,18 @@ export default function Projects() {
           ))}
         </div>
 
-        <div className="mt-10">
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
           <Link
             href="/projects/all"
             className="inline-flex items-center rounded-full border border-navy px-6 py-3 text-sm font-semibold text-navy transition-colors hover:border-accent hover:text-accent dark:border-slate-500 dark:text-white"
           >
             Browse all {projects.length} projects →
+          </Link>
+          <Link
+            href="/what-i-built-in-2026"
+            className="inline-flex items-center py-3 text-sm font-semibold text-accent hover:underline"
+          >
+            What I built in 2026 →
           </Link>
         </div>
       </div>

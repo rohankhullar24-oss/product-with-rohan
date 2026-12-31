@@ -40,6 +40,7 @@ ${tools.map(([slug, d]) => `- [${slug}](${SITE}/projects/studio/${slug}): ${d}`)
 
 - [Product Shots](${SITE}/productshot): daily PM practice questions, news and articles
 - [Company teardowns](${SITE}/productshot/teardowns)
+- [What I built in 2026](${SITE}/what-i-built-in-2026)
 - [Projects and case studies](${SITE}/projects/all)
 - [PM handbook](${SITE}/handbook)
 

@@ -21,9 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Case studies and demos. Internal links (href starting with "/") point at
   // their own route; everything else is served from /projects/[slug].
+  // Pages that carry a noindex tag on purpose must stay out of the sitemap, or
+  // Search Console reports them as errors. Their /projects/[slug] page is listed.
+  const noindexPaths = ["/journey", "/carbecho", "/issue-check"];
   const projectPaths = new Set<string>();
   for (const p of projects) {
-    if (p.href?.startsWith("/") && !p.href.includes("dashboard") && !p.href.startsWith("/journey")) projectPaths.add(p.href.split("#")[0]);
+    if (p.href?.startsWith("/") && !p.href.includes("dashboard") && !noindexPaths.some((n) => p.href!.startsWith(n))) projectPaths.add(p.href.split("#")[0]);
     projectPaths.add(`/projects/${p.slug}`);
   }
   projectPaths.add("/projects/decision-dice/wheel");

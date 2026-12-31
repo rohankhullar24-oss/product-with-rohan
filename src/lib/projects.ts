@@ -123,7 +123,7 @@ export const projects: Project[] = [
       approach:
         "Gate the funnel earlier (OTP + qualifying fields), route leads geographically to the right agent without a central dispatcher, then later add a refundable fee to filter intent further.",
       metric:
-        "Lead-to-onboarding conversion, the PRD's own headline number: 17% baseline, 40% target.",
+        "Lead-to-onboarding conversion, the PRD's own headline number: 17% baseline, 40% target (reached).",
       status: "Shipped; now routes ~25K leads/month.",
     },
   },

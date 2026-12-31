@@ -25,7 +25,7 @@ Two people can argue about the first. Nobody can argue about the second.
 - **When** is the one thing the user does.
 - **Then** is what must be true afterwards.
 
-Daniel Terhorst-North and Chris Matts [came up with this format](https://martinfowler.com/bliki/GivenWhenThen.html) as part of behaviour-driven development. Cucumber, a tool that turns these sentences into automated tests, suggests [3 to 5 steps for each example](https://cloud.r-project.org/web/packages/cucumber/vignettes/reference-gherkin.html). If yours runs to ten, it's probably two stories.
+Daniel Terhorst-North and Chris Matts [came up with this format](https://martinfowler.com/bliki/GivenWhenThen.html) as part of behaviour-driven development. Cucumber, a tool that turns these sentences into automated tests, suggests [3 to 5 steps for each example](https://cucumber.io/docs/gherkin/reference). If yours runs to ten, it's probably two stories.
 
 Use both. Rules for the limits, Given, When, Then for the moments where something can go wrong.
 

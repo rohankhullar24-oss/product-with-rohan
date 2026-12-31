@@ -38,12 +38,15 @@ Step 2 does more work than people expect, because the shape narrows the list bef
 NextLeap lists a version of this under [Flipkart](https://nextleap.app/interview-preparation/product-management/questions/company/flipkart). The answers and numbers below are invented so you can follow the logic.
 
 **You:** "When we say items added to cart, is that the total count, or the rate per product page viewed?"
+
 **Interviewer:** "Total count per day. It was 2,00,000. It's now 1,80,000."
 
 **You:** "Did it fall in one go, or step by step?"
+
 **Interviewer:** "Step by step, over three days."
 
 **You:** "Has anything changed in how we record it? And do orders show the same fall?"
+
 **Interviewer:** "Tracking is unchanged. Orders are down too."
 
 So it's real, and it came in steps. Hold on to that, because a staged release looks exactly like this.
@@ -60,11 +63,13 @@ So it's real, and it came in steps. Hold on to that, because a staged release lo
 People still come and still look. Something on the product page is stopping them, so search, home and marketing are off the list.
 
 **You:** "Is the add rate down everywhere, or on one platform or version?"
+
 **Interviewer:** "iPhone and web are flat at 5.0%. Older Android versions too. The newest Android version, which now has 35% of all views, is at 3.6%."
 
 Check it out loud: 35% of views at 3.6%, plus 65% at 5.0%, gives 4.5%. That one version explains the whole drop, and you can stop splitting by platform.
 
 **You:** "On that version, is every category down?"
+
 **Interviewer:** "Fashion, which is 40% of its views, is down to 1.5%. Everything else is still at 5.0%."
 
 Check that too: 40% at 1.5% and 60% at 5.0% gives 3.6%. The whole drop now sits in one category on one version.

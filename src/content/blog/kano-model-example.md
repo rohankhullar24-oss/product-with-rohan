@@ -113,7 +113,7 @@ Then ask again in a year. Delighters turn into basics once everybody has them.
 
 **What is the Kano model in simple words?** A way to sort features into ones people expect, ones where more is better, ones that delight, and ones nobody cares about, using two questions for each feature.
 
-**How many people do I need?** There's no fixed number. The 1993 guide only says to survey many more people than you interview. With under 100 answers, expect close calls like the one above, and more so once you split by group.
+**How many people do I need?** There's no fixed number. [A Microsoft guide](https://microsoft.com/en-us/research/uploads/prod/2022/01/KANO-Best-Practices.pdf) passes on advice to ask 50 to 300 people. With under 100 answers, expect close calls like the one above, and more so once you split by group.
 
 **What's the difference between Kano and RICE?** Kano tells you how customers feel about a feature. RICE estimates its value against the effort. Use Kano to decide what's worth scoring.
 

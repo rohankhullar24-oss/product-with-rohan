@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Metadata } from "next";
 import KitCheckout from "@/components/kits/KitCheckout";
 import SampleCase from "@/components/handbook/SampleCase";
-import { fullSetChoice, handbookPriceInr, kitOffer } from "@/lib/kits-catalog";
+import { fullSetChoice, handbookPriceInr, kitOffer, topmateUrl } from "@/lib/kits-catalog";
+import { seemsAbroad } from "@/lib/visitor";
 
 // The price follows the date, so the page is made fresh for each visit.
 export const dynamic = "force-dynamic";
@@ -79,7 +80,7 @@ const pages = [
   { src: "/handbook/frameworks.webp", label: "The 100 frameworks", alt: "Page 245: the start of the list of 100 PM frameworks, each explained in a line" },
 ];
 
-export default function HandbookPage() {
+export default async function HandbookPage() {
   const price = handbookPriceInr();
   const offer = kitOffer("handbook");
   return (
@@ -110,7 +111,8 @@ export default function HandbookPage() {
           offer={offer}
           choiceLabel="The Handbook"
           fullSet={fullSetChoice("handbook")}
-          abroadUrl="https://topmate.io/rohan_khullar/2469460"
+          abroadUrl={topmateUrl("handbook")}
+          abroad={await seemsAbroad()}
         />
 
         <section className="mt-8">

@@ -263,6 +263,20 @@ export function getKit(slug: string): Kit | undefined {
 }
 
 /** The choice to take all five instead of one, shown on the Handbook and kit pages. */
+// The same products on Topmate, which takes payment in the buyer's own currency.
+const TOPMATE_ID: Record<string, string> = {
+  handbook: "2469460",
+  "ai-prompt-pack": "2469639",
+  "ai-prd-eval-kit": "2469644",
+  "ai-pm-interview-pack": "2469649",
+  "pm-resume-kit": "2469654",
+  "pm-career-bundle": "2469661",
+};
+
+export function topmateUrl(slug: string): string | undefined {
+  return TOPMATE_ID[slug] && `https://topmate.io/rohan_khullar/${TOPMATE_ID[slug]}`;
+}
+
 export function fullSetChoice(slug: string) {
   const set = getKit("pm-career-bundle");
   if (!set || slug === set.slug || !BUNDLE_PARTS.includes(slug)) return undefined;
@@ -273,7 +287,7 @@ export function fullSetChoice(slug: string) {
     offer: kitOffer(set.slug),
     label: slug === "handbook" ? "Handbook and all 4 kits" : "This kit, the Handbook and 3 more kits",
     detail: `The Handbook, AI Prompt Pack, AI PRD and Eval Kit, AI PM Interview Pack, and Resume and Portfolio Kit. ₹${bundleValueInr().toLocaleString("en-IN")} if you buy them one by one.`,
-    abroadUrl: "https://topmate.io/rohan_khullar/2469661",
+    abroadUrl: topmateUrl(set.slug)!,
   };
 }
 

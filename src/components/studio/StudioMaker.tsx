@@ -7,7 +7,7 @@ import { track } from "@vercel/analytics";
 export default function StudioMaker({ where }: { where: "home" | "tool" }) {
   const tap = (to: string) => () => track("studio_maker_link", { to, where });
   return (
-    <section className="rounded-xl border border-slate-800 bg-slate-900 p-6 text-sm leading-relaxed text-slate-400">
+    <section id="maker" className="scroll-mt-16 rounded-xl border border-slate-800 bg-slate-900 p-6 text-sm leading-relaxed text-slate-400">
       <h2 className="text-lg font-semibold text-white">Who makes this</h2>
       <p className="mt-2 max-w-2xl">
         I&apos;m Rohan, a product manager in India. Every tool in Open Studio is free, and nothing in it is locked. I

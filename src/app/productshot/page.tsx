@@ -43,6 +43,13 @@ export default async function ProductShotHome() {
         week with a full worked answer.
       </p>
 
+      <Link
+        href="/hr-call"
+        className="mt-6 rounded-full border border-accent px-5 py-2 text-sm font-semibold text-accent hover:bg-accent/5"
+      >
+        From the HR call reel? Get the free script sheet →
+      </Link>
+
       {shot && (
         <section className="mt-12 w-full max-w-2xl rounded-xl border border-slate-200 bg-slate-50 p-6 text-left dark:border-slate-700 dark:bg-slate-900">
           <p className="text-xs font-semibold uppercase text-accent">

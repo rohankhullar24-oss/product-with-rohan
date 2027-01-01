@@ -4,6 +4,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { useState } from "react";
 import { track } from "@vercel/analytics";
+import type { OfferNote } from "@/lib/kits-catalog";
 import type { RazorpayFailureResponse, RazorpayPaymentResponse } from "@/types/razorpay";
 
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
@@ -11,13 +12,14 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 type Props = {
   price: number;
+  offer?: OfferNote | null;
   courseName: string;
   next?: string;
   // The same course on a listing that takes payment in other currencies.
   abroadUrl?: string;
 };
 
-export default function CourseBuy({ price, courseName, next = "/course/week/2", abroadUrl }: Props) {
+export default function CourseBuy({ price, offer, courseName, next = "/course/week/2", abroadUrl }: Props) {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -41,6 +43,12 @@ export default function CourseBuy({ price, courseName, next = "/course/week/2", 
       const order = await res.json();
       if (!res.ok || !order.order_id) {
         setError(order.error ?? "Something went wrong. Please try again.");
+        setBusy(false);
+        return;
+      }
+      if (Number(order.amount) !== price * 100) {
+        // The page was open while an offer ended. Never charge a price the buyer didn't see.
+        setError("The price has changed. Refresh the page to see it.");
         setBusy(false);
         return;
       }
@@ -103,6 +111,11 @@ export default function CourseBuy({ price, courseName, next = "/course/week/2", 
       <p className="text-3xl font-semibold text-navy dark:text-white">
         {inr(price)}
       </p>
+      {offer && (
+        <p className="mt-1 text-sm font-medium text-accent">
+          Until {offer.lastDay}. The usual price is {inr(offer.usualInr)}.
+        </p>
+      )}
       <p className="mt-1 text-sm text-slate dark:text-slate-400">
         One-time payment. All six weeks, with tutorials in English and videos in English and हिंदी, plus the bonuses.
         Card and UPI.

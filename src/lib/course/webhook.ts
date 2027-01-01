@@ -1,7 +1,8 @@
 // Server-only. Checks and reads Razorpay webhook calls for the course.
 
 import crypto from "crypto";
-import { COURSE, COURSE_PRODUCT } from "./content";
+import { courseLowestInr } from "@/lib/kits-catalog";
+import { COURSE_PRODUCT } from "./content";
 
 /** True when the signature is Razorpay's HMAC-SHA256 of the raw body. */
 export function verifyWebhookSignature(rawBody: string, signature: string | null, secret: string): boolean {
@@ -41,6 +42,6 @@ export function courseOrderEmail(
   const notes = (order.notes ?? {}) as Record<string, unknown>;
   if (notes.product !== COURSE_PRODUCT) return null;
   if (typeof notes.email !== "string" || !notes.email) return null;
-  if (amountPaise < COURSE.priceInr * 100) return null;
+  if (amountPaise < courseLowestInr() * 100) return null;
   return notes.email.toLowerCase();
 }

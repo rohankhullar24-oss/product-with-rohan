@@ -10,6 +10,7 @@ import {
   opensLabel,
   type WeekOutline,
 } from "@/lib/course/content";
+import { kitOffer } from "@/lib/kits-catalog";
 import { courseAccess } from "@/lib/course/access";
 import { loadWeek } from "@/lib/course/paid";
 import CaseScenario from "@/components/course/CaseScenario";
@@ -289,6 +290,7 @@ function LockedWeek({ week, open, buyer }: { week: WeekOutline; open: boolean; b
               </p>
               <CourseBuy
                 price={currentPriceInr()}
+                offer={kitOffer("ai-pm-course")}
                 courseName={COURSE.name}
                 next={`/course/week/${week.number}`}
               />

@@ -11,6 +11,7 @@ const BESPOKE_SLUGS = new Set([
   "ai-doc-verification",
   "lead-gen-prd",
   "rekyc-funnel",
+  "sms-sorter",
   "chladni-plate",
   "decision-dice",
   "stock-analyzer",

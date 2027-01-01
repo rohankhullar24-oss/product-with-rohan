@@ -53,7 +53,7 @@ const volumes = [
     numeral: "V",
     title: "Company Interview Guides",
     description:
-      "Company-specific interview playbooks — Google, Meta, Amazon, Microsoft, Atlassian, Stripe, Airbnb, Uber, Revolut, CRED, PhonePe, Razorpay, Flipkart, and Meesho — checked in December 2026, each with a note on what it rests on, and capped with a full mock interview marathon.",
+      "Interview playbooks for 14 companies, from Google, Amazon and Microsoft to Uber, Flipkart and Meesho, checked in December 2026, each with a note on what it rests on, and capped with a full mock interview marathon.",
     chapters: 16,
   },
 ];
@@ -69,6 +69,12 @@ const appendices = [
   "Resume Templates",
 ];
 
+
+const pages = [
+  { src: "/handbook/case.webp", label: "A solved case", alt: "Page 43: a solved case on improving a calendar app, with the prompt, clarifying questions and user segments" },
+  { src: "/handbook/company-guide.webp", label: "A company guide", alt: "Page 238: the Flipkart interview guide, with the rounds, how to prepare and what could not be confirmed" },
+  { src: "/handbook/frameworks.webp", label: "The 100 frameworks", alt: "Page 245: the start of the list of 100 PM frameworks, each explained in a line" },
+];
 
 export default function HandbookPage() {
   return (
@@ -99,6 +105,32 @@ export default function HandbookPage() {
           offer={HANDBOOK_OFFER}
           abroadUrl="https://topmate.io/rohan_khullar/2469460"
         />
+
+        <section className="mt-8">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Look inside</h2>
+          <p className="mt-2 text-sm text-slate dark:text-slate-400">
+            Three real pages. Tap one to read it, or{" "}
+            <a href="#sample" className="text-accent hover:underline">
+              read one full case free
+            </a>
+            .
+          </p>
+          <div className="mt-4 grid grid-cols-3 gap-3 sm:gap-6">
+            {pages.map((pg) => (
+              <a key={pg.src} href={pg.src} target="_blank" rel="noopener" className="block">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={pg.src}
+                  alt={pg.alt}
+                  width={1075}
+                  height={1521}
+                  className="h-auto w-full rounded-lg border border-slate-200 dark:border-slate-700"
+                />
+                <span className="mt-2 block text-xs font-medium text-navy dark:text-white">{pg.label}</span>
+              </a>
+            ))}
+          </div>
+        </section>
 
         <p className="mt-3 text-xs text-slate-400 dark:text-slate-500">
           Sold by Rohan Khullar, Gurugram, India. This handbook is AI-assisted content, curated

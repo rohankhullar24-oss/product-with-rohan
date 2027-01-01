@@ -272,7 +272,7 @@ export function fullSetChoice(slug: string) {
     priceInr: set.priceInr,
     offer: kitOffer(set.slug),
     label: slug === "handbook" ? "Handbook and all 4 kits" : "This kit, the Handbook and 3 more kits",
-    detail: "The Handbook, AI Prompt Pack, AI PRD and Eval Kit, AI PM Interview Pack, and Resume and Portfolio Kit.",
+    detail: `The Handbook, AI Prompt Pack, AI PRD and Eval Kit, AI PM Interview Pack, and Resume and Portfolio Kit. ₹${bundleValueInr().toLocaleString("en-IN")} if you buy them one by one.`,
     abroadUrl: "https://topmate.io/rohan_khullar/2469661",
   };
 }

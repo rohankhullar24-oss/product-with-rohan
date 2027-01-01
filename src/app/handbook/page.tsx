@@ -3,20 +3,20 @@ import Link from "next/link";
 import { Metadata } from "next";
 import KitCheckout from "@/components/kits/KitCheckout";
 import SampleCase from "@/components/handbook/SampleCase";
-import { HANDBOOK_PRICE_INR } from "@/lib/kits-catalog";
+import { HANDBOOK_OFFER, HANDBOOK_PRICE_INR } from "@/lib/kits-catalog";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/handbook" },
   title: "The Product Manager Handbook | Rohan Khullar",
   description:
-    "A complete Product Manager handbook — five volumes covering PM foundations, product sense, execution, AI product management, and company interview guides. ₹499, one-time.",
+    "A complete Product Manager handbook — five volumes covering PM foundations, product sense, execution, AI product management, and company interview guides. One-time payment, instant download.",
   openGraph: {
     images: ["/og"],
     type: "website",
     url: "https://productwithrohan.online/handbook",
     title: "The Product Manager Handbook | Rohan Khullar",
     description:
-      "A complete Product Manager handbook — five volumes covering foundations, product sense, execution, AI product management, and company interview guides. ₹499, one-time.",
+      "A complete Product Manager handbook — five volumes covering foundations, product sense, execution, AI product management, and company interview guides. One-time payment, instant download.",
   },
 };
 
@@ -79,7 +79,8 @@ export default function HandbookPage() {
         </Link>
 
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
-          ₹{HANDBOOK_PRICE_INR} · One-time payment
+          ₹{HANDBOOK_PRICE_INR}
+          {HANDBOOK_OFFER && ` until ${HANDBOOK_OFFER.lastDay}`} · One-time payment
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
           The Product Manager Handbook
@@ -95,6 +96,7 @@ export default function HandbookPage() {
           slug="handbook"
           name="The Product Manager Handbook"
           priceInr={HANDBOOK_PRICE_INR}
+          offer={HANDBOOK_OFFER}
           abroadUrl="https://topmate.io/rohan_khullar/2469460"
         />
 

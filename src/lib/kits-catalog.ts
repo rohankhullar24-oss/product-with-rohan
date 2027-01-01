@@ -34,7 +34,10 @@ const PDF = "application/pdf";
 const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
-export const HANDBOOK_PRICE_INR = 499;
+// The January 2027 offer. To end it: set the price back to 499 and the offer to null.
+// The bundle's saving, the Handbook page, the shop and the course page all follow.
+export const HANDBOOK_PRICE_INR: number = 199;
+export const HANDBOOK_OFFER: { usualInr: number; lastDay: string } | null = { usualInr: 499, lastDay: "January 31" };
 
 export const KITS: Kit[] = [
   {
@@ -182,6 +185,7 @@ export const KITS: Kit[] = [
 // Every file of the other products, on one download page. Keys are
 // prefixed so they stay unique within the bundle.
 const BUNDLE_PARTS = ["handbook", "ai-prompt-pack", "ai-prd-eval-kit", "ai-pm-interview-pack", "pm-resume-kit"];
+const BUNDLE_VALUE_INR = BUNDLE_PARTS.reduce((sum, slug) => sum + (KITS.find((k) => k.slug === slug)?.priceInr ?? 0), 0);
 const bundleFiles: KitFile[] = BUNDLE_PARTS.flatMap((slug) => {
   const kit = KITS.find((k) => k.slug === slug);
   if (!kit) throw new Error(`Bundle part missing: ${slug}`);
@@ -193,12 +197,12 @@ KITS.unshift({
   slug: "pm-career-bundle",
   name: "The PM Career Bundle",
   priceInr: 999,
-  valueInr: 1445,
+  valueInr: BUNDLE_VALUE_INR,
   tagline: "The Handbook and all four PM kits in one download, for less than buying them separately.",
   description:
-    "Everything you need to learn the job, do it well with AI and get hired: The Product Manager Handbook, the AI Prompt Pack, the AI PRD and Eval Kit, the AI PM Interview Pack and the PM Resume and Portfolio Kit. Bought separately they cost ₹1,445.",
+    `Everything you need to learn the job, do it well with AI and get hired: The Product Manager Handbook, the AI Prompt Pack, the AI PRD and Eval Kit, the AI PM Interview Pack and the PM Resume and Portfolio Kit. Bought separately they cost ₹${BUNDLE_VALUE_INR.toLocaleString("en-IN")}.`,
   includes: [
-    "The Product Manager Handbook (₹499): 93 chapters, PDF and Word",
+    `The Product Manager Handbook (₹${HANDBOOK_PRICE_INR}): 93 chapters, PDF and Word`,
     "The AI Prompt Pack for Product Managers (₹199): 50 prompts",
     "The AI PRD and Eval Kit (₹299): a blank Word template, a worked example and an Excel eval sheet",
     "The AI PM Interview Pack (₹249): 60 questions, 4 worked answers, a 14-day plan",

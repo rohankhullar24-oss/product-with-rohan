@@ -14,9 +14,11 @@ type Props = {
   priceInr: number;
   // A listing that takes payment in other currencies, for buyers whose card Razorpay may refuse.
   abroadUrl?: string;
+  // A lower price that ends on a date, with the usual price it goes back to.
+  offer?: { usualInr: number; lastDay: string } | null;
 };
 
-export default function KitCheckout({ slug, name, priceInr, abroadUrl }: Props) {
+export default function KitCheckout({ slug, name, priceInr, abroadUrl, offer }: Props) {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -97,6 +99,11 @@ export default function KitCheckout({ slug, name, priceInr, abroadUrl }: Props) 
     <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
       <p className="text-3xl font-semibold text-navy dark:text-white">₹{priceInr}</p>
+      {offer && (
+        <p className="mt-1 text-sm font-medium text-accent">
+          Until {offer.lastDay}. The usual price is ₹{offer.usualInr}.
+        </p>
+      )}
       <p className="mt-1 text-sm text-slate dark:text-slate-400">One-time payment. Instant download. Card and UPI.</p>
       <form onSubmit={buy} className="mt-4 flex flex-col gap-3 sm:flex-row">
         <input

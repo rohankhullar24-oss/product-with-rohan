@@ -60,7 +60,7 @@ export const projects: Project[] = [
         "Don't guess with ML where the regulator already labels the data. The TRAI sender suffix sorts most messages with zero ambiguity, and text heuristics cover only the long tail. Starred messages are kept safe on delete, because losing a message you meant to keep is the one mistake users won't forgive.",
       metric:
         "North star: share of messages a user never re-files by hand. Guardrail: zero starred messages lost to a delete.",
-      status: "Parsers unit-tested; Android app CI-built, not yet tested on a real phone.",
+      status: "Sorting logic unit-tested; running on my own phone.",
     },
   },
   {

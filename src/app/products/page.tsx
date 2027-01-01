@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { Metadata } from "next";
 import { COURSE, currentPriceInr } from "@/lib/course/content";
-import { HANDBOOK_OFFER, HANDBOOK_PRICE_INR, LISTED_KITS, kitPage } from "@/lib/kits-catalog";
+import { handbookPriceInr, kitOffer, kitPage, LISTED_KITS } from "@/lib/kits-catalog";
+
+// Prices follow the date, so the page is made fresh for each visit.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/products" },
@@ -25,8 +28,8 @@ export default function ShopPage() {
     {
       href: "/handbook",
       name: "The Product Manager Handbook",
-      price: `₹${HANDBOOK_PRICE_INR}`,
-      was: HANDBOOK_OFFER ? `₹${HANDBOOK_OFFER.usualInr}` : undefined,
+      price: `₹${handbookPriceInr()}`,
+      was: kitOffer("handbook") ? `₹${kitOffer("handbook")!.usualInr}` : undefined,
       blurb: "Five volumes and 93 chapters, from PM foundations to AI product management and interview guides.",
       tag: "Book",
     },

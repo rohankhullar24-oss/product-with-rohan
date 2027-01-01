@@ -3,7 +3,10 @@ import Link from "next/link";
 import { Metadata } from "next";
 import KitCheckout from "@/components/kits/KitCheckout";
 import SampleCase from "@/components/handbook/SampleCase";
-import { HANDBOOK_OFFER, HANDBOOK_PRICE_INR } from "@/lib/kits-catalog";
+import { fullSetChoice, handbookPriceInr, kitOffer } from "@/lib/kits-catalog";
+
+// The price follows the date, so the page is made fresh for each visit.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/handbook" },
@@ -77,6 +80,8 @@ const pages = [
 ];
 
 export default function HandbookPage() {
+  const price = handbookPriceInr();
+  const offer = kitOffer("handbook");
   return (
     <main className="flex-1 bg-white dark:bg-slate-950 px-6 py-16 sm:py-24">
       <div className="mx-auto max-w-4xl">
@@ -85,8 +90,8 @@ export default function HandbookPage() {
         </Link>
 
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
-          ₹{HANDBOOK_PRICE_INR}
-          {HANDBOOK_OFFER && ` until ${HANDBOOK_OFFER.lastDay}`} · One-time payment
+          ₹{price}
+          {offer && ` until ${offer.lastDay}`} · One-time payment
         </p>
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
           The Product Manager Handbook
@@ -101,8 +106,10 @@ export default function HandbookPage() {
         <KitCheckout
           slug="handbook"
           name="The Product Manager Handbook"
-          priceInr={HANDBOOK_PRICE_INR}
-          offer={HANDBOOK_OFFER}
+          priceInr={price}
+          offer={offer}
+          choiceLabel="The Handbook"
+          fullSet={fullSetChoice("handbook")}
           abroadUrl="https://topmate.io/rohan_khullar/2469460"
         />
 
@@ -207,7 +214,7 @@ export default function HandbookPage() {
           href="#buy"
           className="mt-10 inline-flex rounded-lg bg-accent px-6 py-3 text-sm font-semibold text-white transition hover:opacity-90"
         >
-          Get the Handbook for ₹{HANDBOOK_PRICE_INR}
+          Get the Handbook for ₹{price}
         </a>
 
         <FreeLessonCard />

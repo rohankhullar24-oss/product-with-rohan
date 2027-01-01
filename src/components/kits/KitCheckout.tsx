@@ -8,6 +8,8 @@ import type { RazorpayFailureResponse, RazorpayPaymentResponse } from "@/types/r
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+type Offer = { usualInr: number; lastDay: string };
+
 type Props = {
   slug: string;
   name: string;
@@ -15,10 +17,18 @@ type Props = {
   // A listing that takes payment in other currencies, for buyers whose card Razorpay may refuse.
   abroadUrl?: string;
   // A lower price that ends on a date, with the usual price it goes back to.
-  offer?: { usualInr: number; lastDay: string } | null;
+  offer?: Offer | null;
+  // A second choice in the same box: the full set instead of this one product.
+  choiceLabel?: string;
+  fullSet?: { slug: string; name: string; priceInr: number; offer: Offer | null; label: string; detail: string; abroadUrl: string };
 };
 
-export default function KitCheckout({ slug, name, priceInr, abroadUrl, offer }: Props) {
+export default function KitCheckout(props: Props) {
+  const { fullSet, choiceLabel } = props;
+  const [takeSet, setTakeSet] = useState(false);
+  // What the buyer has picked. The page's own product is picked until they choose the set.
+  const { slug, name, priceInr, offer } = takeSet && fullSet ? fullSet : props;
+  const abroadUrl = props.abroadUrl && (takeSet && fullSet ? fullSet.abroadUrl : props.abroadUrl);
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +50,12 @@ export default function KitCheckout({ slug, name, priceInr, abroadUrl, offer }: 
         body: JSON.stringify({ slug, email: email.trim() }),
       });
       const order = await res.json();
+      if (res.ok && Number(order.amount) !== priceInr * 100) {
+        // The page was open while an offer ended. Never charge a price the buyer didn't see.
+        setError(`The price is now ₹${Number(order.amount) / 100}. Refresh the page to see it.`);
+        setBusy(false);
+        return;
+      }
       if (!res.ok || !order.order_id) {
         setError(order.error ?? "Something went wrong. Please try again.");
         setBusy(false);
@@ -98,6 +114,39 @@ export default function KitCheckout({ slug, name, priceInr, abroadUrl, offer }: 
   return (
     <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
+      {fullSet && (
+        <fieldset className="mb-6 grid gap-3" disabled={busy}>
+          <legend className="mb-2 text-sm font-semibold text-navy dark:text-white">Choose what you want</legend>
+          {[
+            { set: false, label: choiceLabel ?? props.name, price: props.priceInr, detail: "" },
+            { set: true, label: fullSet.label, price: fullSet.priceInr, detail: fullSet.detail },
+          ].map((c) => (
+            <label
+              key={String(c.set)}
+              className={`flex cursor-pointer items-start gap-3 rounded-lg border p-4 ${
+                takeSet === c.set ? "border-accent bg-accent-light/40 dark:bg-slate-800" : "border-slate-200 dark:border-slate-700"
+              }`}
+            >
+              <input
+                type="radio"
+                name={`choice-${props.slug}`}
+                checked={takeSet === c.set}
+                onChange={() => {
+                  setTakeSet(c.set);
+                  setError(null);
+                  if (c.set) track("full_set_picked", { from: props.slug });
+                }}
+                className="mt-1 accent-teal-600"
+              />
+              <span className="flex-1">
+                <span className="block text-sm font-semibold text-navy dark:text-white">{c.label}</span>
+                {c.detail && <span className="mt-1 block text-xs text-slate dark:text-slate-400">{c.detail}</span>}
+              </span>
+              <span className="text-sm font-semibold text-navy dark:text-white">₹{c.price}</span>
+            </label>
+          ))}
+        </fieldset>
+      )}
       <p className="text-3xl font-semibold text-navy dark:text-white">₹{priceInr}</p>
       {offer && (
         <p className="mt-1 text-sm font-medium text-accent">

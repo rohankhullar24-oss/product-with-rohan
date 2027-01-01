@@ -34,10 +34,39 @@ const PDF = "application/pdf";
 const DOCX = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 const XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 
-// The January 2027 offer. To end it: set the price back to 499 and the offer to null.
-// The bundle's saving, the Handbook page, the shop and the course page all follow.
-export const HANDBOOK_PRICE_INR: number = 199;
-export const HANDBOOK_OFFER: { usualInr: number; lastDay: string } | null = { usualInr: 499, lastDay: "January 31" };
+// Prices that change on a date by themselves. Nobody has to edit anything on the day:
+// after `endsAt` every page, the checkout and the order go back to the usual price.
+type Offer = { usualInr: number; offerInr: number; lastDay: string; endsAt: string };
+export type OfferNote = { usualInr: number; lastDay: string };
+
+const JANUARY = { lastDay: "January 31", endsAt: "2027-01-31T23:59:59+05:30" };
+const PRICES: Record<string, Offer> = {
+  handbook: { usualInr: 499, offerInr: 199, ...JANUARY },
+  "pm-career-bundle": { usualInr: 999, offerInr: 499, ...JANUARY },
+};
+
+function offerNow(slug: string): Offer | null {
+  const o = PRICES[slug];
+  return o && Date.now() <= Date.parse(o.endsAt) ? o : null;
+}
+
+/** The dated price, or the usual one once the offer has ended. */
+function datedPrice(slug: string): number {
+  return offerNow(slug)?.offerInr ?? PRICES[slug].usualInr;
+}
+
+/** What to show next to an offer price: the usual price and the last day. */
+export function kitOffer(slug: string): OfferNote | null {
+  const o = offerNow(slug);
+  return o && { usualInr: o.usualInr, lastDay: o.lastDay };
+}
+
+export const handbookPriceInr = () => datedPrice("handbook");
+
+/** The least a paid order for this product can have cost, before or after an offer ends. */
+export function lowestPriceInr(kit: Kit): number {
+  return PRICES[kit.slug]?.offerInr ?? kit.priceInr;
+}
 
 export const KITS: Kit[] = [
   {
@@ -165,7 +194,9 @@ export const KITS: Kit[] = [
     // payment, saved purchase, webhook backup, bookmarkable link by email.
     slug: "handbook",
     name: "The Product Manager Handbook",
-    priceInr: HANDBOOK_PRICE_INR,
+    get priceInr() {
+      return handbookPriceInr();
+    },
     tagline: "Five volumes and 93 chapters on product management, from foundations to interviews.",
     description:
       "PM foundations, product sense, execution, AI product management and company interview guides, with frameworks, templates and prompts in the appendices.",
@@ -185,7 +216,7 @@ export const KITS: Kit[] = [
 // Every file of the other products, on one download page. Keys are
 // prefixed so they stay unique within the bundle.
 const BUNDLE_PARTS = ["handbook", "ai-prompt-pack", "ai-prd-eval-kit", "ai-pm-interview-pack", "pm-resume-kit"];
-const BUNDLE_VALUE_INR = BUNDLE_PARTS.reduce((sum, slug) => sum + (KITS.find((k) => k.slug === slug)?.priceInr ?? 0), 0);
+const bundleValueInr = () => BUNDLE_PARTS.reduce((sum, slug) => sum + (KITS.find((k) => k.slug === slug)?.priceInr ?? 0), 0);
 const bundleFiles: KitFile[] = BUNDLE_PARTS.flatMap((slug) => {
   const kit = KITS.find((k) => k.slug === slug);
   if (!kit) throw new Error(`Bundle part missing: ${slug}`);
@@ -196,19 +227,26 @@ const bundleFiles: KitFile[] = BUNDLE_PARTS.flatMap((slug) => {
 KITS.unshift({
   slug: "pm-career-bundle",
   name: "The PM Career Bundle",
-  priceInr: 999,
-  valueInr: BUNDLE_VALUE_INR,
+  get priceInr() {
+    return datedPrice("pm-career-bundle");
+  },
+  get valueInr() {
+    return bundleValueInr();
+  },
   tagline: "The Handbook and all four PM kits in one download, for less than buying them separately.",
-  description:
-    `Everything you need to learn the job, do it well with AI and get hired: The Product Manager Handbook, the AI Prompt Pack, the AI PRD and Eval Kit, the AI PM Interview Pack and the PM Resume and Portfolio Kit. Bought separately they cost ₹${BUNDLE_VALUE_INR.toLocaleString("en-IN")}.`,
-  includes: [
-    `The Product Manager Handbook (₹${HANDBOOK_PRICE_INR}): 93 chapters, PDF and Word`,
-    "The AI Prompt Pack for Product Managers (₹199): 50 prompts",
-    "The AI PRD and Eval Kit (₹299): a blank Word template, a worked example and an Excel eval sheet",
-    "The AI PM Interview Pack (₹249): 60 questions, 4 worked answers, a 14-day plan",
-    "The PM Resume and Portfolio Kit (₹199): 3 Word templates, 40 bullets, 4 sample resumes",
-    "20 files on one download page that keeps working, with free updates",
-  ],
+  get description() {
+    return `Everything you need to learn the job, do it well with AI and get hired: The Product Manager Handbook, the AI Prompt Pack, the AI PRD and Eval Kit, the AI PM Interview Pack and the PM Resume and Portfolio Kit. Bought separately they cost ₹${bundleValueInr().toLocaleString("en-IN")}.`;
+  },
+  get includes() {
+    return [
+      `The Product Manager Handbook (₹${handbookPriceInr()}): 93 chapters, PDF and Word`,
+      "The AI Prompt Pack for Product Managers (₹199): 50 prompts",
+      "The AI PRD and Eval Kit (₹299): a blank Word template, a worked example and an Excel eval sheet",
+      "The AI PM Interview Pack (₹249): 60 questions, 4 worked answers, a 14-day plan",
+      "The PM Resume and Portfolio Kit (₹199): 3 Word templates, 40 bullets, 4 sample resumes",
+      "20 files on one download page that keeps working, with free updates",
+    ];
+  },
   forWho: [
     "PMs preparing for their next role who want the whole set",
     "Aspiring PMs who want one place to learn, practise and apply",
@@ -222,6 +260,21 @@ KITS.unshift({
 
 export function getKit(slug: string): Kit | undefined {
   return KITS.find((k) => k.slug === slug);
+}
+
+/** The choice to take all five instead of one, shown on the Handbook and kit pages. */
+export function fullSetChoice(slug: string) {
+  const set = getKit("pm-career-bundle");
+  if (!set || slug === set.slug || !BUNDLE_PARTS.includes(slug)) return undefined;
+  return {
+    slug: set.slug,
+    name: set.name,
+    priceInr: set.priceInr,
+    offer: kitOffer(set.slug),
+    label: slug === "handbook" ? "Handbook and all 4 kits" : "This kit, the Handbook and 3 more kits",
+    detail: "The Handbook, AI Prompt Pack, AI PRD and Eval Kit, AI PM Interview Pack, and Resume and Portfolio Kit.",
+    abroadUrl: "https://topmate.io/rohan_khullar/2469661",
+  };
 }
 
 /** Kits with their own /products/[slug] page. */

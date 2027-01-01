@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import HandbookDownloadButton from "@/components/HandbookDownloadButton";
 import KitCheckout from "@/components/kits/KitCheckout";
-import { getKit, kitPage, LISTED_KITS } from "@/lib/kits-catalog";
+import { fullSetChoice, getKit, kitOffer, kitPage, LISTED_KITS } from "@/lib/kits-catalog";
 import { checkToken, hasKitPurchase } from "@/lib/kits";
 
 type Params = Promise<{ slug: string }>;
@@ -97,7 +97,14 @@ export default async function KitPage({
                 That download link didn&apos;t work. Use &quot;Already bought?&quot; below to get a fresh one by email.
               </p>
             )}
-            <KitCheckout slug={kit.slug} name={kit.name} priceInr={kit.priceInr} />
+            <KitCheckout
+              slug={kit.slug}
+              name={kit.name}
+              priceInr={kit.priceInr}
+              offer={kitOffer(kit.slug)}
+              choiceLabel="Only this kit"
+              fullSet={fullSetChoice(kit.slug)}
+            />
           </>
         )}
 

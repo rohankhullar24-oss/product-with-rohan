@@ -42,8 +42,6 @@ export function verifyRazorpaySignature(
   return crypto.timingSafeEqual(expectedBuffer, actualBuffer);
 }
 
-export { HANDBOOK_PRICE_INR } from "@/lib/kits-catalog";
-
 // Receipts of other products (gift tags, passport photo, course, kits) must not unlock the handbook.
 export async function isOtherProductOrder(orderId: string): Promise<boolean> {
   const order = await getRazorpay().orders.fetch(orderId);

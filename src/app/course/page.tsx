@@ -8,7 +8,7 @@ import {
   isOpen,
   opensLabel,
 } from "@/lib/course/content";
-import { HANDBOOK_OFFER, HANDBOOK_PRICE_INR } from "@/lib/kits-catalog";
+import { handbookPriceInr, kitOffer } from "@/lib/kits-catalog";
 import LessonVideo from "@/components/course/LessonVideo";
 import CourseBuy from "@/components/course/CourseBuy";
 import CourseWaitlist from "@/components/course/CourseWaitlist";
@@ -23,6 +23,7 @@ const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 type Props = { searchParams: Promise<{ link?: string }> };
 
 export default async function CourseLanding({ searchParams }: Props) {
+  const handbookOffer = kitOffer("handbook");
   const { link } = await searchParams;
   const price = currentPriceInr();
   const founding = isFoundingPrice();
@@ -150,8 +151,8 @@ export default async function CourseLanding({ searchParams }: Props) {
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
               <span className="font-semibold text-navy dark:text-white">The Product Manager Handbook.</span> 278
               pages in five volumes, including AI product management and company interview guides. Sold on its own
-              for {inr(HANDBOOK_PRICE_INR)}
-              {HANDBOOK_OFFER && ` until ${HANDBOOK_OFFER.lastDay}, usually ${inr(HANDBOOK_OFFER.usualInr)}`}.
+              for {inr(handbookPriceInr())}
+              {handbookOffer && ` until ${handbookOffer.lastDay}, usually ${inr(handbookOffer.usualInr)}`}.
             </li>
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
               <span className="font-semibold text-navy dark:text-white">The AI Prompt Pack for PMs.</span> 50
@@ -252,8 +253,8 @@ export default async function CourseLanding({ searchParams }: Props) {
           <ul className="mt-3 space-y-1 text-sm text-slate dark:text-slate-400">
             <li>Full course, six weeks: {inr(COURSE.priceInr)}</li>
             <li>
-              The Product Manager Handbook: {inr(HANDBOOK_PRICE_INR)}
-              {HANDBOOK_OFFER && ` until ${HANDBOOK_OFFER.lastDay}, usually ${inr(HANDBOOK_OFFER.usualInr)}`}
+              The Product Manager Handbook: {inr(handbookPriceInr())}
+              {handbookOffer && ` until ${handbookOffer.lastDay}, usually ${inr(handbookOffer.usualInr)}`}
             </li>
             <li>The AI Prompt Pack for PMs</li>
             <li>The AI PRD and Eval Kit</li>

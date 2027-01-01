@@ -4,7 +4,7 @@
 import crypto from "crypto";
 import { readFile } from "fs/promises";
 import path from "path";
-import { getKit, type Kit, type KitFile } from "@/lib/kits-catalog";
+import { getKit, lowestPriceInr, type Kit, type KitFile } from "@/lib/kits-catalog";
 import { getRazorpay } from "@/lib/razorpay";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -43,7 +43,8 @@ export function paidKitOrder(order: Order, amountPaise?: number): { kit: Kit; em
   if (!kit || !(order.receipt ?? "").startsWith(KIT_RECEIPT_PREFIX)) return null;
   if (typeof notes.email !== "string" || !notes.email) return null;
   const paid = amountPaise ?? Number(order.amount_paid);
-  if (!(paid >= kit.priceInr * 100)) return null;
+  // The order holds the price of the moment it was made, so a payment that lands just after an offer ends still counts.
+  if (!(paid >= Number(order.amount) && paid >= lowestPriceInr(kit) * 100)) return null;
   if (amountPaise === undefined && order.status !== "paid") return null;
   return { kit, email: notes.email.toLowerCase() };
 }

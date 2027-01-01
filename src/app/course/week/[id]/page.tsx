@@ -6,7 +6,6 @@ import {
   STARTERS,
   currentPriceInr,
   getWeek,
-  isFoundingPrice,
   isOpen,
   opensLabel,
   type WeekOutline,
@@ -290,8 +289,6 @@ function LockedWeek({ week, open, buyer }: { week: WeekOutline; open: boolean; b
               </p>
               <CourseBuy
                 price={currentPriceInr()}
-                fullPrice={COURSE.priceInr}
-                founding={isFoundingPrice()}
                 courseName={COURSE.name}
                 next={`/course/week/${week.number}`}
               />

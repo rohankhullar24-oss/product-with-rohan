@@ -9,9 +9,15 @@ import type { RazorpayFailureResponse, RazorpayPaymentResponse } from "@/types/r
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-type Props = { price: number; fullPrice: number; courseName: string; next?: string; founding?: boolean };
+type Props = {
+  price: number;
+  courseName: string;
+  next?: string;
+  // The same course on a listing that takes payment in other currencies.
+  abroadUrl?: string;
+};
 
-export default function CourseBuy({ price, fullPrice, courseName, next = "/course/week/2", founding = false }: Props) {
+export default function CourseBuy({ price, courseName, next = "/course/week/2", abroadUrl }: Props) {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -95,13 +101,10 @@ export default function CourseBuy({ price, fullPrice, courseName, next = "/cours
     <div>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
       <p className="text-3xl font-semibold text-navy dark:text-white">
-        {inr(price)}{" "}
-        {founding && price < fullPrice && (
-          <span className="text-base font-normal text-slate line-through dark:text-slate-500">{inr(fullPrice)}</span>
-        )}
+        {inr(price)}
       </p>
       <p className="mt-1 text-sm text-slate dark:text-slate-400">
-        {founding ? "Founding price. " : ""}One-time payment. All six weeks, with tutorials in English and videos in English and हिंदी, plus the bonuses.
+        One-time payment. All six weeks, with tutorials in English and videos in English and हिंदी, plus the bonuses.
         Card and UPI.
       </p>
       <form onSubmit={buy} className="mt-4 flex flex-col gap-3 sm:flex-row">
@@ -125,6 +128,21 @@ export default function CourseBuy({ price, fullPrice, courseName, next = "/cours
       <p className="mt-2 text-xs text-slate dark:text-slate-500">
         Your access link goes to this email, so you can open the course on any device.
       </p>
+      {abroadUrl && (
+        <p className="mt-3 text-sm text-slate dark:text-slate-400">
+          Paying from outside India? If your card doesn&apos;t work here, you can get the 30 video lessons{" "}
+          <a
+            href={abroadUrl}
+            target="_blank"
+            rel="noopener"
+            onClick={() => track("course_abroad_link")}
+            className="text-accent hover:underline"
+          >
+            on Topmate
+          </a>{" "}
+          in your own currency. The price there is higher, and the builds, feedback and bonuses are only here.
+        </p>
+      )}
       <p className="mt-2 text-xs text-slate dark:text-slate-500">
         All sales are final: no refunds once you&apos;ve paid, so try{" "}
         <Link href="/course/week/1" className="text-accent hover:underline">

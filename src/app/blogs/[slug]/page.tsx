@@ -1,4 +1,5 @@
 import FreeLessonCard from "@/components/course/FreeLessonCard";
+import HandbookCard from "@/components/HandbookCard";
 import Link from "next/link";
 import BreadcrumbsJsonLd from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
@@ -137,6 +138,7 @@ export default async function BlogPostPage({
           </ReactMarkdown>
         </div>
 
+        <HandbookCard slug={slug} content={post.content} />
         <FreeLessonCard />
 
         <div className="mt-6 flex items-start gap-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-6">

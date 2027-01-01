@@ -4,7 +4,6 @@ import {
   FREE_WEEK,
   WEEKS,
   currentPriceInr,
-  isFoundingPrice,
   isOpen,
   opensLabel,
 } from "@/lib/course/content";
@@ -14,6 +13,23 @@ import CourseBuy from "@/components/course/CourseBuy";
 import CourseWaitlist from "@/components/course/CourseWaitlist";
 
 const sample = FREE_WEEK.lessons.find((l) => l.video)!;
+
+const examples = [
+  {
+    src: "/course/example-prd.webp",
+    alt: "First half of an AI PRD for a support chatbot: the problem, why AI, the user, goals, the experience and how the AI behaves",
+    label: "The AI PRD. Tap to read it.",
+    width: 980,
+    height: 1000,
+  },
+  {
+    src: "/course/example-tests.webp",
+    alt: "Rows from a test sheet: each customer question with what a good answer must include and must not include",
+    label: "The test sheet: 12 of its 20 questions. Tap to read it.",
+    width: 1092,
+    height: 282,
+  },
+];
 
 // The weekly release labels depend on today's date.
 export const dynamic = "force-dynamic";
@@ -26,7 +42,6 @@ export default async function CourseLanding({ searchParams }: Props) {
   const handbookOffer = kitOffer("handbook");
   const { link } = await searchParams;
   const price = currentPriceInr();
-  const founding = isFoundingPrice();
   const openWeeks = WEEKS.filter((w) => isOpen(w)).length;
   const openNow =
     openWeeks < WEEKS.length
@@ -110,6 +125,30 @@ export default async function CourseLanding({ searchParams }: Props) {
           </p>
           <div className="mt-4">
             <LessonVideo lesson={sample} />
+          </div>
+        </section>
+
+        <section id="example" className="mt-14">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">See a finished one</h2>
+          <p className="mt-1 max-w-2xl text-sm text-slate dark:text-slate-400">
+            This is part of a filled-in AI PRD and its test sheet, for a support chatbot at a made-up shoe store. The
+            full example comes with the course. By week 6 you write your own.
+          </p>
+          <div className="mt-4 grid items-start gap-4 sm:grid-cols-2">
+            {examples.map((x) => (
+              <a key={x.src} href={x.src} target="_blank" rel="noopener" className="block">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={x.src}
+                  alt={x.alt}
+                  width={x.width}
+                  height={x.height}
+                  loading="lazy"
+                  className="h-auto w-full rounded-lg border border-slate-200 bg-white dark:border-slate-700"
+                />
+                <span className="mt-2 block text-xs font-medium text-navy dark:text-white">{x.label}</span>
+              </a>
+            ))}
           </div>
         </section>
 
@@ -251,7 +290,7 @@ export default async function CourseLanding({ searchParams }: Props) {
         <section id="buy" className="mt-14 rounded-xl border border-accent/40 bg-accent-light/40 p-6 dark:bg-slate-900">
           <h2 className="text-lg font-semibold text-navy dark:text-white">Get the full course</h2>
           <ul className="mt-3 space-y-1 text-sm text-slate dark:text-slate-400">
-            <li>Full course, six weeks: {inr(COURSE.priceInr)}</li>
+            <li>Full course, all six weeks</li>
             <li>
               The Product Manager Handbook: {inr(handbookPriceInr())}
               {handbookOffer && ` until ${handbookOffer.lastDay}, usually ${inr(handbookOffer.usualInr)}`}
@@ -260,9 +299,7 @@ export default async function CourseLanding({ searchParams }: Props) {
             <li>The AI PRD and Eval Kit</li>
             <li>Instant automatic feedback on every build, capstone included</li>
             <li className="pt-1 font-semibold text-navy dark:text-white">
-              {founding
-                ? `You pay ${inr(price)}, the founding price.`
-                : `You pay ${inr(price)}.`}
+              You pay {inr(price)}, once.
             </li>
           </ul>
           {link === "expired" && (
@@ -275,7 +312,7 @@ export default async function CourseLanding({ searchParams }: Props) {
             real-world case, an interactive tool, templates and instant automatic feedback on your build. You get a certificate
             when you finish.
           </p>
-          <CourseBuy price={price} fullPrice={COURSE.priceInr} founding={founding} courseName={COURSE.name} />
+          <CourseBuy price={price} courseName={COURSE.name} abroadUrl="https://topmate.io/rohan_khullar/2470201" />
         </section>
 
         <section id="questions" className="mt-14">

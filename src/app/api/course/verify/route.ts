@@ -20,7 +20,7 @@ async function isPaid(orderId: string, paymentId: string): Promise<{ ok: boolean
     if (
       captured &&
       payment.order_id === orderId &&
-      Number(payment.amount) >= COURSE.foundingPriceInr * 100
+      Number(payment.amount) >= COURSE.priceInr * 100
     ) {
       return { ok: true, email, amount: Number(payment.amount) };
     }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import StudioMaker from "@/components/studio/StudioMaker";
 import { STUDIO_APPS } from "@/components/studio/apps";
 
 export const metadata: Metadata = {
@@ -77,6 +78,10 @@ export default function StudioHome() {
             <p className="mt-1">Export PNG, JPG, SVG, WebM, PDF, DOCX, XLSX, PPTX, CSV and ZIP. Work isn&apos;t saved between visits, so export before you close the tab.</p>
           </div>
         </section>
+
+        <div className="mt-8">
+          <StudioMaker where="home" />
+        </div>
 
         {/* Directory badge: a plain link and image, no third-party script. */}
         <p className="mt-8">

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import StudioMaker from "./StudioMaker";
 import { STUDIO_APPS } from "./apps";
 import { TOOL_GUIDES } from "./guides";
 import type { ToolGuide as Guide } from "./guides";
@@ -91,6 +92,10 @@ export default function ToolGuide({
             </li>
           ))}
         </ul>
+
+        <div className="mt-10">
+          <StudioMaker where="tool" />
+        </div>
       </div>
     </section>
   );

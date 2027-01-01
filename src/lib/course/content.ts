@@ -81,20 +81,12 @@ export const COURSE = {
   taglineHi:
     "Product managers के लिए self-paced course. LLMs असल में कैसे काम करते हैं, ये समझिए, फिर एक चलता हुआ AI prototype, AI PRD और eval plan बनाइए.",
   languages: ["English", "हिंदी"],
-  // What a buyer pays now (the founding price), and the later full price.
-  priceInr: 4999,
-  foundingPriceInr: 2999,
-  priceUsd: 79,
+  priceInr: 2999,
 };
-
-// The founding price stays on with no end date (Rohan's choice, Dec 2026).
-export function isFoundingPrice(): boolean {
-  return true;
-}
 
 /** What a new buyer pays today. */
 export function currentPriceInr(): number {
-  return COURSE.foundingPriceInr;
+  return COURSE.priceInr;
 }
 
 // Razorpay order note that marks a course purchase.

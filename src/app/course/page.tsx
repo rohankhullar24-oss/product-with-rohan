@@ -8,6 +8,7 @@ import {
   isOpen,
   opensLabel,
 } from "@/lib/course/content";
+import { HANDBOOK_OFFER, HANDBOOK_PRICE_INR } from "@/lib/kits-catalog";
 import LessonVideo from "@/components/course/LessonVideo";
 import CourseBuy from "@/components/course/CourseBuy";
 import CourseWaitlist from "@/components/course/CourseWaitlist";
@@ -149,7 +150,8 @@ export default async function CourseLanding({ searchParams }: Props) {
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
               <span className="font-semibold text-navy dark:text-white">The Product Manager Handbook.</span> 278
               pages in five volumes, including AI product management and company interview guides. Sold on its own
-              for {inr(499)}.
+              for {inr(HANDBOOK_PRICE_INR)}
+              {HANDBOOK_OFFER && ` until ${HANDBOOK_OFFER.lastDay}, usually ${inr(HANDBOOK_OFFER.usualInr)}`}.
             </li>
             <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
               <span className="font-semibold text-navy dark:text-white">The AI Prompt Pack for PMs.</span> 50
@@ -249,7 +251,10 @@ export default async function CourseLanding({ searchParams }: Props) {
           <h2 className="text-lg font-semibold text-navy dark:text-white">Get the full course</h2>
           <ul className="mt-3 space-y-1 text-sm text-slate dark:text-slate-400">
             <li>Full course, six weeks: {inr(COURSE.priceInr)}</li>
-            <li>The Product Manager Handbook: {inr(499)}</li>
+            <li>
+              The Product Manager Handbook: {inr(HANDBOOK_PRICE_INR)}
+              {HANDBOOK_OFFER && ` until ${HANDBOOK_OFFER.lastDay}, usually ${inr(HANDBOOK_OFFER.usualInr)}`}
+            </li>
             <li>The AI Prompt Pack for PMs</li>
             <li>The AI PRD and Eval Kit</li>
             <li>Instant automatic feedback on every build, capstone included</li>

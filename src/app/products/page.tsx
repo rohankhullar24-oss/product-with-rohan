@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Metadata } from "next";
 import { COURSE, currentPriceInr } from "@/lib/course/content";
-import { HANDBOOK_PRICE_INR, LISTED_KITS, kitPage } from "@/lib/kits-catalog";
+import { HANDBOOK_OFFER, HANDBOOK_PRICE_INR, LISTED_KITS, kitPage } from "@/lib/kits-catalog";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/products" },
@@ -26,6 +26,7 @@ export default function ShopPage() {
       href: "/handbook",
       name: "The Product Manager Handbook",
       price: `₹${HANDBOOK_PRICE_INR}`,
+      was: HANDBOOK_OFFER ? `₹${HANDBOOK_OFFER.usualInr}` : undefined,
       blurb: "Five volumes and 93 chapters, from PM foundations to AI product management and interview guides.",
       tag: "Book",
     },

@@ -43,7 +43,7 @@ export default function TermsPage() {
               </li>
               <li>
                 <b className="text-navy dark:text-white">The Product Manager Handbook</b> — a
-                fixed-price (₹499) digital book, delivered by download after payment via Razorpay.
+                fixed-price digital book, delivered by download after payment via Razorpay.
               </li>
               <li>
                 <b className="text-navy dark:text-white">AI Resume Builder</b> — you upload a
@@ -71,7 +71,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-lg font-semibold text-navy dark:text-white">Payments</h2>
             <p className="mt-2">
-              Handbook payments are processed by Razorpay. Pricing is fixed at ₹499. Refunds are
+              Handbook payments are processed by Razorpay. The price is the one shown on the handbook page before checkout. Refunds are
               governed by the{" "}
               <Link href="/refund-policy" className="text-accent hover:underline">
                 Refund &amp; Cancellation Policy

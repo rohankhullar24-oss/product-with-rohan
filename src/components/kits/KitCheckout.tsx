@@ -4,6 +4,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { useState } from "react";
 import { track } from "@vercel/analytics";
+import BuyAbroad from "@/components/BuyAbroad";
 import type { RazorpayFailureResponse, RazorpayPaymentResponse } from "@/types/razorpay";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,6 +17,8 @@ type Props = {
   priceInr: number;
   // A listing that takes payment in other currencies, for buyers whose card Razorpay may refuse.
   abroadUrl?: string;
+  // The visitor seems to be outside India, so the other listing comes first.
+  abroad?: boolean;
   // A lower price that ends on a date, with the usual price it goes back to.
   offer?: Offer | null;
   // A second choice in the same box: the full set instead of this one product.
@@ -147,6 +150,7 @@ export default function KitCheckout(props: Props) {
           ))}
         </fieldset>
       )}
+      {props.abroad && abroadUrl && <BuyAbroad url={abroadUrl} product={slug} />}
       <p className="text-3xl font-semibold text-navy dark:text-white">₹{priceInr}</p>
       {offer && (
         <p className="mt-1 text-sm font-medium text-accent">
@@ -176,7 +180,7 @@ export default function KitCheckout(props: Props) {
         Your download link also goes to this email, so you can get the files again on any device.
       </p>
       {error && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
-      {abroadUrl && (
+      {abroadUrl && !props.abroad && (
         <p className="mt-3 text-sm text-slate dark:text-slate-400">
           Paying from outside India? If your card doesn&apos;t work here,{" "}
           <a

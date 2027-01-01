@@ -4,7 +4,8 @@ import { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import HandbookDownloadButton from "@/components/HandbookDownloadButton";
 import KitCheckout from "@/components/kits/KitCheckout";
-import { fullSetChoice, getKit, kitOffer, kitPage, LISTED_KITS } from "@/lib/kits-catalog";
+import { fullSetChoice, getKit, kitOffer, kitPage, LISTED_KITS, topmateUrl } from "@/lib/kits-catalog";
+import { seemsAbroad } from "@/lib/visitor";
 import { checkToken, hasKitPurchase } from "@/lib/kits";
 
 type Params = Promise<{ slug: string }>;
@@ -104,6 +105,8 @@ export default async function KitPage({
               offer={kitOffer(kit.slug)}
               choiceLabel="Only this kit"
               fullSet={fullSetChoice(kit.slug)}
+              abroadUrl={topmateUrl(kit.slug)}
+              abroad={await seemsAbroad()}
             />
           </>
         )}

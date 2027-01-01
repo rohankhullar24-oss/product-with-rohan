@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getArticle } from "@/lib/articles/fetch-posts";
+import HandbookCard from "@/components/HandbookCard";
+import FreeLessonCard from "@/components/course/FreeLessonCard";
 import { Markdown } from "@/components/Markdown";
 
 export async function generateMetadata({
@@ -48,6 +50,9 @@ export default async function ArticlePage({
         <div className="mt-10">
           <Markdown content={article.content} />
         </div>
+
+        <HandbookCard slug={slug} content={article.content} />
+        <FreeLessonCard />
       </article>
     </main>
   );

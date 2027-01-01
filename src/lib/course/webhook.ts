@@ -41,6 +41,6 @@ export function courseOrderEmail(
   const notes = (order.notes ?? {}) as Record<string, unknown>;
   if (notes.product !== COURSE_PRODUCT) return null;
   if (typeof notes.email !== "string" || !notes.email) return null;
-  if (amountPaise < COURSE.foundingPriceInr * 100) return null;
+  if (amountPaise < COURSE.priceInr * 100) return null;
   return notes.email.toLowerCase();
 }

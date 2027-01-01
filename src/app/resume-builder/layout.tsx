@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import FaqSection from "@/components/FaqSection";
 
 export const metadata: Metadata = {
@@ -20,6 +21,16 @@ export default function ResumeBuilderLayout({ children }: { children: React.Reac
     <>
       {children}
       <div className="bg-white px-6 pb-16 dark:bg-slate-950">
+        <aside className="mx-auto mb-12 w-full max-w-2xl rounded-xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-900">
+          <p className="font-semibold text-navy dark:text-white">Would you rather write it yourself?</p>
+          <p className="mt-1 text-sm text-slate dark:text-slate-400">
+            The PM Resume and Portfolio Kit has 3 one-page Word templates, 40 before-and-after bullets and 4 finished
+            sample resumes.
+          </p>
+          <Link href="/products/pm-resume-kit" className="mt-3 inline-flex text-sm font-semibold text-accent hover:underline">
+            See the kit →
+          </Link>
+        </aside>
         <FaqSection
           className="mx-auto w-full max-w-2xl"
           items={[

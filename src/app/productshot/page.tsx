@@ -49,6 +49,12 @@ export default async function ProductShotHome() {
       >
         From the HR call reel? Get the free script sheet →
       </Link>
+      <Link
+        href="/course/week/1/lesson/1.1"
+        className="mt-3 rounded-full border border-slate-300 px-5 py-2 text-sm font-semibold text-navy hover:border-accent dark:border-slate-600 dark:text-white"
+      >
+        From the chatbot reel? Watch the free lesson →
+      </Link>
 
       {shot && (
         <section className="mt-12 w-full max-w-2xl rounded-xl border border-slate-200 bg-slate-50 p-6 text-left dark:border-slate-700 dark:bg-slate-900">

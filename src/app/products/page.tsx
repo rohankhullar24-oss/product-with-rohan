@@ -21,7 +21,6 @@ export default function ShopPage() {
       href: "/course",
       name: COURSE.name,
       price: `₹${currentPriceInr().toLocaleString("en-IN")}`,
-      was: currentPriceInr() < COURSE.priceInr ? `₹${COURSE.priceInr.toLocaleString("en-IN")}` : undefined,
       blurb: "Six self-paced weeks. Build a working AI prototype, an AI PRD and an eval plan. Week 1 is free.",
       tag: "Course",
     },

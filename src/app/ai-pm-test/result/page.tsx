@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import CourseWaitlist from "@/components/course/CourseWaitlist";
 import ShareTest from "@/components/aitest/ShareTest";
 import { COURSE, currentPriceInr } from "@/lib/course/content";
 import { kitOffer } from "@/lib/kits-catalog";
@@ -107,15 +106,6 @@ export default async function TestResultPage({ searchParams }: Props) {
           >
             See the course
           </Link>
-        </section>
-
-        <section className="mt-6 rounded-2xl border border-slate-200 p-5 dark:border-slate-700 dark:bg-slate-900">
-          <h2 className="font-semibold text-navy dark:text-white">Want the free lessons by email?</h2>
-          <p className="mb-3 mt-1 text-sm text-slate dark:text-slate-400">
-            I&apos;ll send the links to five free lessons, then two short emails about the builds and the course.
-            Unsubscribe any time.
-          </p>
-          <CourseWaitlist />
         </section>
 
         <div className="mt-6 flex flex-wrap gap-3">

@@ -100,8 +100,18 @@ export function decodeRiddle(code: string): Riddle | null {
 export type Step = { story: string; question: string; options: string[]; answer: number; why: string };
 export type Story = { title: string; intro: string; steps: Step[]; end: string };
 
+/**
+ * The name the riddle spells. In the story the friend's name is already on the page,
+ * so the last riddle hides the sender's instead, when they gave one.
+ */
+export function hiddenName(r: Pick<Riddle, "n" | "o" | "f">, paid: boolean): string {
+  const from = paid && r.f ? cleanName(r.f) : null;
+  return from && from !== r.n ? from : r.n;
+}
+
 /** The longer version. Fixed stories that work for any name. */
-export function storyFor({ n, o }: Pick<Riddle, "n" | "o">): Story {
+export function storyFor({ n, o, f }: Pick<Riddle, "n" | "o" | "f">): Story {
+  const last = hiddenName({ n, o, f }, true) === n ? "one last riddle" : "one last riddle: who set all this up?";
   const L = n.length;
   // The story's people never share the friend's name.
   const [TARA, KABIR, OMAR] = ["Tara", "Kabir", "Omar"].map((x) => (x === n ? "Nila" : x));
@@ -132,7 +142,7 @@ export function storyFor({ n, o }: Pick<Riddle, "n" | "o">): Story {
           why: `${L}, then ${2 * L}, then ${2 * L + 10}, then ${L + 5}, then 5. It's five for every name in the world.`,
         },
       ],
-      end: `The door opens. There's the cake, and under it is one last riddle. ${OMAR} couldn't solve it. Maybe ${n} can.`,
+      end: `The door opens. There's the cake, and under it is ${last}`,
     };
   }
   return {
@@ -161,6 +171,6 @@ export function storyFor({ n, o }: Pick<Riddle, "n" | "o">): Story {
         why: `${L}, then ${2 * L}, then ${2 * L + 8}, then ${L + 4}, then 4. It's four for every name in the world.`,
       },
     ],
-    end: `The bag opens, and the samosa is still warm. Under it is one last riddle. Nobody else in the room can solve it.`,
+    end: `The bag opens, and the samosa is still warm. Under it is ${last}`,
   };
 }

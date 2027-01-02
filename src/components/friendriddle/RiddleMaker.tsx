@@ -14,6 +14,7 @@ import {
   cleanName,
   cluesFor,
   encodeRiddle,
+  hiddenName,
 } from "@/lib/friend-riddle";
 import type { RazorpayFailureResponse, RazorpayPaymentResponse } from "@/types/razorpay";
 
@@ -158,7 +159,7 @@ export default function RiddleMaker() {
       </fieldset>
 
       <label className="mt-5 block font-semibold">
-        Your name <span className="font-normal text-[#6B6F8D]">(optional)</span>
+        Your name <span className="font-normal text-[#6B6F8D]">{pass ? "(the last riddle spells it)" : "(optional)"}</span>
         <input
           className={input}
           value={from}
@@ -202,7 +203,7 @@ export default function RiddleMaker() {
         <section aria-label="Your riddle" className="mt-6 rounded-2xl border-2 border-[#1F2340] bg-white p-5">
           <p className="font-semibold">{pass ? "Your story is ready. It ends with this riddle:" : "Here's your riddle:"}</p>
           <ol className="mt-3 space-y-1">
-            {cluesFor(name).map((c, i) => (
+            {cluesFor(hiddenName({ n: name, o: occasion, f: from }, !!pass)).map((c, i) => (
               <li key={i}>
                 In <b>{c.yes}</b>, but not in <b>{c.no}</b>
               </li>
@@ -211,7 +212,7 @@ export default function RiddleMaker() {
           {/* Buttons, not links: a link's address holds the name, and visitor counters read addresses. */}
           <button
             type="button"
-            onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(`I hid a name in this riddle. Can you find it? ${made}`)}`, "_blank", "noopener,noreferrer")}
+            onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(`${pass ? "I need a detective. Can you work this out?" : "I hid a name in this riddle. Can you find it?"} ${made}`)}`, "_blank", "noopener,noreferrer")}
             className="mt-5 min-h-12 w-full rounded-xl bg-[#128C4B] px-6 text-lg font-bold text-white"
           >
             Send on WhatsApp
@@ -234,7 +235,8 @@ export default function RiddleMaker() {
           <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
           <h2 className="text-xl font-bold">Make it a whole story, for ₹{FRIEND_RIDDLE_PRICE_INR}</h2>
           <ul className="mt-2 list-disc space-y-1 pl-5">
-            <li>Your friend is the detective, with three puzzles before the name.</li>
+            <li>Your friend is the detective in it, with three puzzles to solve.</li>
+            <li>The last riddle spells your name, so they find out who sent it.</li>
             <li>Your own message at the end, and a picture to keep.</li>
             <li>No Mind Fables line on it.</li>
             <li>Pay once, and use it for every friend.</li>

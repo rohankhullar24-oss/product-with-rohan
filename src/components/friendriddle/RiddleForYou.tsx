@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
-import { OCCASIONS, type Riddle, type Step, cluesFor, decodeRiddle, storyFor } from "@/lib/friend-riddle";
+import { OCCASIONS, type Riddle, type Step, cluesFor, decodeRiddle, hiddenName, storyFor } from "@/lib/friend-riddle";
 
 const KEY = "friend-riddle";
 const btn = "flex min-h-12 w-full items-center justify-center rounded-xl px-6 text-lg font-bold";
@@ -22,7 +22,7 @@ function drawCard(r: Riddle): string {
   g.textAlign = "center";
   g.fillStyle = "#4A4F70";
   g.font = font(44, 500);
-  g.fillText("The answer to the riddle is", 540, 250);
+  g.fillText("The detective was", 540, 250);
   const n = r.n.toUpperCase();
   const gap = 14;
   const size = Math.min(170, Math.floor((900 - gap * (n.length - 1)) / n.length));
@@ -128,7 +128,7 @@ export default function RiddleForYou() {
       }
       if (!live) return;
       setPaid(ok);
-      setLetters(r ? Array(r.n.length).fill("") : []);
+      setLetters(r ? Array(hiddenName(r, ok).length).fill("") : []);
       setRiddle(r);
       if (r) track("friend_riddle_opened", { paid: ok });
     })();
@@ -150,8 +150,10 @@ export default function RiddleForYou() {
     );
   }
 
-  const clues = cluesFor(riddle.n);
-  const answer = riddle.n.toUpperCase();
+  const hidden = hiddenName(riddle, paid);
+  const sender = hidden !== riddle.n;
+  const clues = cluesFor(hidden);
+  const answer = hidden.toUpperCase();
   const solved = shown || letters.join("") === answer;
   const story = paid ? storyFor(riddle) : null;
   const inStory = !!story && step <= story.steps.length;
@@ -168,8 +170,8 @@ export default function RiddleForYou() {
   if (solved) {
     return (
       <div className="text-center">
-        <p className="text-lg text-[#4A4F70]">The answer is</p>
-        <p className="mt-3 flex flex-wrap justify-center gap-1.5" aria-label={riddle.n}>
+        <p className="text-lg text-[#4A4F70]">{sender ? "It was" : "The answer is"}</p>
+        <p className="mt-3 flex flex-wrap justify-center gap-1.5" aria-label={hidden}>
           {[...answer].map((c, i) => (
             <span key={i} aria-hidden="true" className="flex h-14 w-11 items-center justify-center rounded-lg bg-[#1F2340] text-3xl font-bold text-[#FFD166]">
               {c}
@@ -179,9 +181,9 @@ export default function RiddleForYou() {
         <h1 className="mt-6 text-3xl font-bold text-[#C2410C]">
           {riddle.o === "because" ? `It's you, ${riddle.n}.` : `${occasion.title}, ${riddle.n}.`}
         </h1>
-        <p className="mt-2 text-lg">{occasion.line}</p>
+        <p className="mt-2 text-lg">{sender ? `${hidden} made all of this for you.` : occasion.line}</p>
         {paid && riddle.m && <p className="mx-auto mt-5 whitespace-pre-line rounded-2xl bg-white p-5 text-lg">{riddle.m}</p>}
-        {riddle.f && <p className="mt-4 text-lg text-[#4A4F70]">From {riddle.f}</p>}
+        {riddle.f && !sender && <p className="mt-4 text-lg text-[#4A4F70]">From {riddle.f}</p>}
 
         {paid ? (
           <div className="mt-8">
@@ -225,7 +227,7 @@ export default function RiddleForYou() {
   if (inStory && story) {
     return (
       <>
-        <p className="text-sm font-bold text-[#C2410C]">{riddle.f ? `A story from ${riddle.f}` : "A story for you"}</p>
+        <p className="text-sm font-bold text-[#C2410C]">{riddle.f && !sender ? `A story from ${riddle.f}` : "Somebody made you a story"}</p>
         <h1 className="mt-1 text-3xl font-bold leading-tight">{story.title}</h1>
         <div className="mt-6">
           {step === 0 ? (

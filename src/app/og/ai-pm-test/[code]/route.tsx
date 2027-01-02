@@ -1,18 +1,8 @@
 import { ImageResponse } from "next/og";
 import { TOPICS, parseShareCode } from "@/lib/ai-pm-test";
 
-export const dynamic = "force-static";
-export const dynamicParams = false;
-
-// Every possible result is drawn at build time: 243 scores by topic, each in
-// two shapes. "22102" is wide for link previews, "22102-tall" is to post.
-export function generateStaticParams() {
-  return Array.from({ length: 3 ** 5 }, (_, n) => n.toString(3).padStart(5, "0")).flatMap((code) => [
-    { code },
-    { code: `${code}-tall` },
-  ]);
-}
-
+// The result card. "22102" is wide for link previews, "22102-tall" is to post.
+// The same code always gives the same picture, so it is kept by the cache.
 export async function GET(_request: Request, { params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
   const tall = code.endsWith("-tall");
@@ -40,7 +30,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cod
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: tall ? 38 : 28, color: "#2dd4bf" }}>AI product manager test</div>
             <div style={{ display: "flex", alignItems: "baseline", marginTop: tall ? 20 : 12 }}>
-              <div style={{ fontSize: 260 * k, fontWeight: 700, lineHeight: 1 }}>{score.total}</div>
+              <div style={{ fontSize: 260 * k, fontWeight: 700, lineHeight: 1 }}>{String(score.total)}</div>
               <div style={{ fontSize: 84 * k, color: "#94a3b8", marginLeft: 18 }}>/ 10</div>
             </div>
           </div>
@@ -80,6 +70,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cod
         )}
       </div>
     ),
-    size,
+    { ...size, headers: { "Cache-Control": "public, max-age=86400, s-maxage=31536000, immutable" } },
   );
 }

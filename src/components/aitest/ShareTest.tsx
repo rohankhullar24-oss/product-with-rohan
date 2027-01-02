@@ -12,7 +12,7 @@ export default function ShareTest({ total, code }: { total: number; code: string
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const url = `${SITE}/ai-pm-test/s/${code}`;
-  const picture = `/og/ai-pm-test/${code}?tall=1`;
+  const picture = `/og/ai-pm-test/${code}-tall`;
   const text = `I got ${total} out of 10 on this AI product manager test. What would you get?`;
 
   async function sharePicture() {

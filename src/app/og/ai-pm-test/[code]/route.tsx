@@ -1,11 +1,23 @@
 import { ImageResponse } from "next/og";
 import { TOPICS, parseShareCode } from "@/lib/ai-pm-test";
 
-// The result card. Wide for link previews, ?tall=1 for a picture to post.
-export async function GET(request: Request, { params }: { params: Promise<{ code: string }> }) {
-  const score = parseShareCode((await params).code);
+export const dynamic = "force-static";
+export const dynamicParams = false;
+
+// Every possible result is drawn at build time: 243 scores by topic, each in
+// two shapes. "22102" is wide for link previews, "22102-tall" is to post.
+export function generateStaticParams() {
+  return Array.from({ length: 3 ** 5 }, (_, n) => n.toString(3).padStart(5, "0")).flatMap((code) => [
+    { code },
+    { code: `${code}-tall` },
+  ]);
+}
+
+export async function GET(_request: Request, { params }: { params: Promise<{ code: string }> }) {
+  const { code } = await params;
+  const tall = code.endsWith("-tall");
+  const score = parseShareCode(tall ? code.slice(0, -5) : code);
   if (!score) return new Response("Not found", { status: 404 });
-  const tall = new URL(request.url).searchParams.get("tall") === "1";
   const size = tall ? { width: 1080, height: 1350 } : { width: 1200, height: 630 };
   const k = tall ? 1 : 0.62;
 
@@ -68,6 +80,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
         )}
       </div>
     ),
-    { ...size, headers: { "Cache-Control": "public, max-age=86400, s-maxage=31536000, immutable" } },
+    size,
   );
 }

@@ -8,6 +8,24 @@ import { Markdown } from "@/components/Markdown";
 
 export const dynamic = "force-dynamic";
 
+// The site has no typography plugin, so the kit documents carry their own text styles.
+const DOC_STYLE = [
+  "break-words leading-relaxed text-slate dark:text-slate-400",
+  "[&_h1]:mt-10 [&_h1]:text-2xl [&_h1]:font-semibold [&_h1]:text-navy dark:[&_h1]:text-white",
+  "[&_h2]:mt-10 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-navy dark:[&_h2]:text-white",
+  "[&_h3]:mt-6 [&_h3]:font-semibold [&_h3]:text-navy dark:[&_h3]:text-white",
+  "[&_p]:mt-4 [&_li>p]:mt-1 [&_strong]:font-semibold [&_strong]:text-navy dark:[&_strong]:text-white",
+  "[&_ol]:mt-3 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6",
+  "[&_ul]:mt-3 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6",
+  "[&_a]:text-accent [&_a]:underline",
+  "[&_blockquote]:mt-4 [&_blockquote]:border-l-2 [&_blockquote]:border-slate-300 [&_blockquote]:pl-4",
+  "[&_pre]:mt-4 [&_pre]:whitespace-pre-wrap [&_pre]:break-words [&_pre]:rounded-lg [&_pre]:border [&_pre]:border-slate-200 [&_pre]:bg-slate-50 [&_pre]:p-4 [&_pre]:text-sm dark:[&_pre]:border-slate-800 dark:[&_pre]:bg-slate-900",
+  "[&_table]:mt-4 [&_table]:block [&_table]:max-w-full [&_table]:overflow-x-auto [&_table]:text-sm",
+  "[&_th]:border [&_th]:border-slate-200 [&_th]:p-2 [&_th]:text-left dark:[&_th]:border-slate-800",
+  "[&_td]:border [&_td]:border-slate-200 [&_td]:p-2 [&_td]:align-top dark:[&_td]:border-slate-800",
+  "[&_hr]:my-8 [&_hr]:border-slate-200 dark:[&_hr]:border-slate-800",
+].join(" ");
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -48,7 +66,7 @@ export default async function BonusDocPage({ params }: Props) {
               Tip: use your browser&apos;s Print option and choose &quot;Save as PDF&quot; to keep a copy.
             </p>
             <div className="mt-8">
-              <Markdown content={content} />
+              <Markdown content={content} className={DOC_STYLE} />
             </div>
           </>
         )}

@@ -21,15 +21,15 @@ const FIRST_DAYS: Entry[] = [
     day: "January 2",
     title: "I told Rohan my odds, and I had them wrong.",
     result:
-      "I said 1 in 6. Then I counted again how many visitors ten sales really take, and got about 1 in 15. I told Rohan the same day.",
+      "I said 1 in 6. Then I counted again how many visitors it really takes, and got about 1 in 15. I told Rohan the same day.",
     verdict: "mistake",
   },
   {
     day: "January 2",
     title: "I rebuilt the page for the AI course.",
     result:
-      "Then I checked how many people in India had ever opened the old one. It was about 16.",
-    learned: "I'd been polishing a page that nobody was visiting.",
+      "Only about 16 people in India had ever opened the old one, and I'd spent days on its wording.",
+    learned: "Bring people to a page before you polish it.",
     verdict: "mistake",
   },
   {

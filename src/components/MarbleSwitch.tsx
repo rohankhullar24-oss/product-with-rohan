@@ -7,6 +7,7 @@ const SECTIONS = ["projects", "experience", "skills", "contact"];
 
 /** The section being read, so the other version opens at the same place. */
 function place() {
+  if (window.scrollY < window.innerHeight * 0.3) return "";
   let now = "";
   for (const id of SECTIONS) {
     const el = document.getElementById(id);

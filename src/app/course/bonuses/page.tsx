@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { COURSE } from "@/lib/course/content";
 import { courseAccess } from "@/lib/course/access";
-import { BONUS_DOCS, BONUS_KIT_FILES } from "@/lib/course/bonus";
+import { BONUS_DOCS, BONUS_KIT_FILES, BONUS_KITS } from "@/lib/course/bonus";
 
 export const dynamic = "force-dynamic";
 
@@ -70,6 +70,20 @@ export default async function BonusesPage() {
                         {f.label}
                       </a>
                     ))}
+                </div>
+              </section>
+            ))}
+
+            {BONUS_KITS.map((k) => (
+              <section key={k.slug} className={card}>
+                <h2 className="font-semibold text-navy dark:text-white">{k.name}</h2>
+                <p className="mt-1 text-sm text-slate dark:text-slate-400">{k.tagline}</p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {k.files.map(({ id, file }) => (
+                    <a key={id} href={`/api/course/bonus?file=${id}`} className={btn}>
+                      {file.label}
+                    </a>
+                  ))}
                 </div>
               </section>
             ))}

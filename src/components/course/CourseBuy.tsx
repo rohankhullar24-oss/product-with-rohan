@@ -117,7 +117,7 @@ export default function CourseBuy({ price, offer, courseName, next = "/course/we
         </p>
       )}
       <p className="mt-1 text-sm text-slate dark:text-slate-400">
-        One-time payment. All six weeks, with tutorials in English and videos in English and हिंदी, plus the bonuses.
+        One-time payment. All six weeks, with tutorials in English and videos in English and हिंदी, plus the Handbook and all four kits.
         Card and UPI.
       </p>
       <form onSubmit={buy} className="mt-4 flex flex-col gap-3 sm:flex-row">

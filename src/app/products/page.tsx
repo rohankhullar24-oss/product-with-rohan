@@ -23,7 +23,7 @@ export default function ShopPage() {
       name: COURSE.name,
       price: `₹${currentPriceInr().toLocaleString("en-IN")}`,
       was: courseOffer ? `₹${courseOffer.usualInr.toLocaleString("en-IN")}` : undefined,
-      blurb: "Six self-paced weeks. Build a working AI prototype, an AI PRD and an eval plan. Week 1 is free.",
+      blurb: "Six self-paced weeks, no code needed. Comes with the Handbook and all four kits below. Week 1 is free.",
       tag: "Course",
     },
     {

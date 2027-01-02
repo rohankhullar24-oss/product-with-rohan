@@ -12,12 +12,14 @@ import {
 } from "@/lib/course/content";
 import { kitOffer } from "@/lib/kits-catalog";
 import { courseAccess } from "@/lib/course/access";
+import { NO_CODE_SLUG } from "@/lib/course/bonus";
 import { loadWeek } from "@/lib/course/paid";
 import CaseScenario from "@/components/course/CaseScenario";
 import CopyBlock from "@/components/course/CopyBlock";
 import { BuildFeedback, TestimonialForm } from "@/components/course/CourseFeedback";
 import CourseBuy from "@/components/course/CourseBuy";
 import FreeWeekNext from "@/components/course/FreeWeekNext";
+import NoCodeWeekOne from "@/components/course/NoCodeWeekOne";
 import WeekTool from "@/components/course/tools";
 
 type Props = {
@@ -90,7 +92,7 @@ export default async function WeekPage({ params, searchParams }: Props) {
         {buyer && !welcome && (
           <p className="mt-3 text-sm">
             <Link href="/course/bonuses" className="text-accent hover:underline">
-              Your bonuses: the Handbook, the Prompt Pack, and the PRD and Eval Kit →
+              Your bonuses: the Handbook, all four kits, and every build without code →
             </Link>
           </p>
         )}
@@ -143,8 +145,20 @@ export default async function WeekPage({ params, searchParams }: Props) {
         <section className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
           <h2 className="text-lg font-semibold text-navy dark:text-white">This week&apos;s build</h2>
           <p className="mt-2 text-sm text-slate dark:text-slate-400">{week.build}</p>
+          {week.number === 1 ? (
+            <NoCodeWeekOne />
+          ) : week.number < 6 ? (
+            <p className="mt-3 text-sm">
+              <Link href={`/course/bonuses/${NO_CODE_SLUG}`} className="font-semibold text-accent hover:underline">
+                Do this build without code, in an AI chat app →
+              </Link>
+            </p>
+          ) : null}
+          {week.number < 6 && (
+            <h3 className="mt-6 font-semibold text-navy dark:text-white">Or with the starter code</h3>
+          )}
           {starters.length > 0 && (
-            <div className="mt-4">
+            <div className="mt-2">
               <p className="text-sm font-semibold text-navy dark:text-white">Files</p>
               <ul className="mt-1 flex flex-wrap gap-2">
                 {starters.map((f) => (

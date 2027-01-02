@@ -155,7 +155,7 @@
     }
    ],
    "tutorial": {
-    "intro": "Before you start, set up the few things you'll need all six weeks. It takes about 20 minutes.",
+    "intro": "Building without code? Skip steps 2 to 4. You can do every build in an AI chat app, and the week 1 page has the text to copy. For the starter code, set up the few things below first. It takes about 20 minutes.",
     "steps": [
      {
       "title": "Pick the language for the videos",

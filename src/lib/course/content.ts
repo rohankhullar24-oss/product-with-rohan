@@ -4,6 +4,7 @@
 // load from the database for buyers (paid.ts).
 
 import week1 from "@/content/course/week-1.json";
+import { coursePriceInr } from "@/lib/kits-catalog";
 import { PAID_OUTLINE } from "./outline";
 
 export type Lang = "en" | "hi";
@@ -81,13 +82,10 @@ export const COURSE = {
   taglineHi:
     "Product managers के लिए self-paced course. LLMs असल में कैसे काम करते हैं, ये समझिए, फिर एक चलता हुआ AI prototype, AI PRD और eval plan बनाइए.",
   languages: ["English", "हिंदी"],
-  priceInr: 2999,
 };
 
-/** What a new buyer pays today. */
-export function currentPriceInr(): number {
-  return COURSE.priceInr;
-}
+/** What a new buyer pays today. The price and its dates are in kits-catalog.ts. */
+export const currentPriceInr = coursePriceInr;
 
 // Razorpay order note that marks a course purchase.
 export const COURSE_PRODUCT = "ai-pm-course";

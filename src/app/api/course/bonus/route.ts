@@ -4,7 +4,7 @@ import { Readable } from "stream";
 import path from "path";
 import { NextRequest, NextResponse } from "next/server";
 import { courseAccess } from "@/lib/course/access";
-import { BONUS_KIT_FILES } from "@/lib/course/bonus";
+import { bonusFile } from "@/lib/course/bonus";
 import { loadKitFile } from "@/lib/kits";
 
 // Buyer-only downloads for the course bonuses.
@@ -27,8 +27,8 @@ export async function GET(request: NextRequest) {
   }
   const file = new URL(request.url).searchParams.get("file") ?? "";
 
-  if (Object.hasOwn(BONUS_KIT_FILES, file)) {
-    const f = BONUS_KIT_FILES[file];
+  const f = bonusFile(file);
+  if (f) {
     const data = await loadKitFile(f).catch(() => null);
     if (!data) return NextResponse.json({ error: "File not found." }, { status: 404 });
     return new NextResponse(new Uint8Array(data), {

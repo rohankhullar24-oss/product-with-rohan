@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import KitCheckout from "@/components/kits/KitCheckout";
 import SampleCase from "@/components/handbook/SampleCase";
-import { fullSetChoice, handbookPriceInr, kitOffer, topmateUrl } from "@/lib/kits-catalog";
+import { coursePriceInr, fullSetChoice, handbookPriceInr, kitOffer, topmateUrl } from "@/lib/kits-catalog";
 import { seemsAbroad } from "@/lib/visitor";
 
 // The price follows the date, so the page is made fresh for each visit.
@@ -114,6 +114,19 @@ export default async function HandbookPage() {
           abroadUrl={topmateUrl("handbook")}
           abroad={await seemsAbroad()}
         />
+        <Link
+          href="/course"
+          className="mt-4 block rounded-xl border border-accent/40 bg-accent-light/40 p-5 transition hover:border-accent dark:bg-slate-900"
+        >
+          <span className="block font-semibold text-navy dark:text-white">
+            Want to learn AI product management too?
+          </span>
+          <span className="mt-1 block text-sm text-slate dark:text-slate-400">
+            My six-week course comes with this Handbook and all four kits, for ₹{coursePriceInr().toLocaleString("en-IN")}.
+            You build one AI feature, with no code, and leave with a case study to show.
+          </span>
+          <span className="mt-2 block text-sm font-semibold text-accent">See the course →</span>
+        </Link>
 
         <section className="mt-8">
           <h2 className="text-lg font-semibold text-navy dark:text-white">Look inside</h2>

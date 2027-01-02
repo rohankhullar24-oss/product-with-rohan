@@ -27,7 +27,7 @@ export async function sendWelcome(email: string, paymentId: string) {
       ``,
       `Weeks open one at a time. You get each new week as soon as it opens, at no extra cost.`,
       ``,
-      `Your bonuses (the Handbook, the AI Prompt Pack and the AI PRD and Eval Kit) are here once you're signed in:`,
+      `The Handbook, all four PM kits and the steps for every build without code are here once you're signed in:`,
       `${SITE_URL}/course/bonuses`,
       ``,
       `Payment ID: ${paymentId}`,

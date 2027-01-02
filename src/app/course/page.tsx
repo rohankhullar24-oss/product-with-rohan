@@ -7,7 +7,7 @@ import {
   isOpen,
   opensLabel,
 } from "@/lib/course/content";
-import { handbookPriceInr, kitOffer } from "@/lib/kits-catalog";
+import { getKit, handbookPriceInr, kitOffer } from "@/lib/kits-catalog";
 import LessonVideo from "@/components/course/LessonVideo";
 import CourseBuy from "@/components/course/CourseBuy";
 import CourseWaitlist from "@/components/course/CourseWaitlist";
@@ -42,6 +42,9 @@ export default async function CourseLanding({ searchParams }: Props) {
   const handbookOffer = kitOffer("handbook");
   const { link } = await searchParams;
   const price = currentPriceInr();
+  const offer = kitOffer("ai-pm-course");
+  // What the Handbook and the four kits cost when bought one by one today.
+  const extrasInr = getKit("pm-career-bundle")?.valueInr ?? 0;
   const openWeeks = WEEKS.filter((w) => isOpen(w)).length;
   const openNow =
     openWeeks < WEEKS.length
@@ -81,58 +84,39 @@ export default async function CourseLanding({ searchParams }: Props) {
           ← Back to home
         </Link>
 
-        <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-accent">
-          30 short video lessons in English and हिंदी · Written tutorials in English · Self-paced
-        </p>
+        <p className="mt-6 text-sm font-semibold text-accent">For product managers. Self-paced, in English and हिंदी</p>
         <h1 className="mt-2 text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
-          Your AI PM portfolio in 6 weeks
+          Build one AI feature you can show in your next interview
         </h1>
-        <p className="mt-2 text-lg font-medium text-navy dark:text-slate-200">{COURSE.name}</p>
-        <p className="mt-3 max-w-2xl text-slate dark:text-slate-400">
-          Build a working AI prototype, write an AI PRD and plan the evals that prove it works. Leave with a
-          portfolio case you can show in any interview.
-        </p>
-        <p className="mt-2 max-w-2xl text-sm text-slate dark:text-slate-500" lang="hi">
-          {COURSE.taglineHi}
+        <p className="mt-3 max-w-2xl text-lg text-slate dark:text-slate-400">
+          Six weeks, one support chatbot. You write its instructions, test it, decide if it&apos;s ready to launch, and
+          turn that into a spec and a one-page case study. No code needed.
         </p>
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <a
+            href="#buy"
+            className="rounded-lg bg-accent px-6 py-3 text-center font-semibold text-white transition hover:opacity-90"
+          >
+            Get everything for {inr(price)}
+          </a>
           <Link
             href="/course/week/1/lesson/1.1"
-            className="rounded-lg bg-accent px-6 py-3 text-center font-semibold text-white transition hover:opacity-90"
+            className="rounded-lg border border-slate-300 px-6 py-3 text-center font-semibold text-navy transition hover:border-accent dark:border-slate-700 dark:text-white"
           >
             Watch the first lesson free
           </Link>
-          <a
-            href="#buy"
-            className="rounded-lg border border-slate-300 px-6 py-3 text-center font-semibold text-navy transition hover:border-accent dark:border-slate-700 dark:text-white"
-          >
-            Get the full course for {inr(price)}
-          </a>
         </div>
         <p className="mt-3 text-sm text-slate dark:text-slate-400">
-          <span className="font-semibold text-navy dark:text-white">Try it free:</span> all five week 1 lessons are
-          open to watch and read, with no sign-up. Pay only if you want the rest.
+          {offer && `${inr(price)} until ${offer.lastDay}. The usual price is ${inr(offer.usualInr)}. `}
+          All of week 1 is free to watch and read, with no sign-up.
         </p>
 
-        <section className="mt-14">
-          <h2 className="text-lg font-semibold text-navy dark:text-white">
-            Watch a lesson: {sample.id} {sample.title}
-          </h2>
-          <p className="mt-1 text-sm text-slate dark:text-slate-400">
-            All 30 lessons have a video like this one, about two to three minutes long, in English and in Hindi. Each
-            also has a written step-by-step tutorial and a quiz.
-          </p>
-          <div className="mt-4">
-            <LessonVideo lesson={sample} />
-          </div>
-        </section>
-
         <section id="example" className="mt-14">
-          <h2 className="text-lg font-semibold text-navy dark:text-white">See a finished one</h2>
+          <h2 className="text-lg font-semibold text-navy dark:text-white">What you&apos;ll have at the end</h2>
           <p className="mt-1 max-w-2xl text-sm text-slate dark:text-slate-400">
-            This is part of a filled-in AI PRD and its test sheet, for a support chatbot at a made-up shoe store. The
-            full example comes with the course. By week 6 you write your own.
+            A spec and a test sheet like these, for a support chatbot at a made-up shoe store. You get this finished
+            example with the course, and write your own by week 6.
           </p>
           <div className="mt-4 grid items-start gap-4 sm:grid-cols-2">
             {examples.map((x) => (
@@ -152,78 +136,71 @@ export default async function CourseLanding({ searchParams }: Props) {
           </div>
         </section>
 
+        <section id="no-code" className="mt-14">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Two ways to do every build</h2>
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="rounded-lg border border-accent/40 bg-accent-light/40 p-4 text-sm text-slate dark:bg-slate-900 dark:text-slate-400">
+              <p className="font-semibold text-navy dark:text-white">In an AI chat app</p>
+              <p className="mt-1">
+                On a laptop or a phone. You copy the text, paste it in and test your bot right there. Nothing to
+                install, and no card.
+              </p>
+              <Link href="/course/week/1#no-code" className="mt-2 inline-block text-accent hover:underline">
+                Try week 1&apos;s build free
+              </Link>
+            </div>
+            <div className="rounded-lg border border-slate-200 p-4 text-sm text-slate dark:border-slate-800 dark:text-slate-400">
+              <p className="font-semibold text-navy dark:text-white">With the starter code</p>
+              <p className="mt-1">
+                If you want to run it yourself. You need a laptop, Python and a Claude API key with a little credit in
+                your own account.
+              </p>
+            </div>
+          </div>
+        </section>
+
         <section className="mt-14">
-          <h2 className="text-lg font-semibold text-navy dark:text-white">What you leave with</h2>
-          <ul className="mt-4 grid gap-3 text-sm text-slate dark:text-slate-400 sm:grid-cols-3">
-            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">A working prototype.</span> A support
-              chatbot you build and improve week by week.
-            </li>
-            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">An AI PRD.</span> Written the way AI
-              features need: failure cases, hand-offs and cost.
-            </li>
-            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">An eval plan.</span> Test cases and a
-              pass bar, so you know it works before launch.
-            </li>
-          </ul>
-          <ul className="mt-3 grid gap-3 text-sm text-slate dark:text-slate-400 sm:grid-cols-3">
-            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">Feedback on your builds.</span> Paste each
-              week&apos;s build and get scored feedback on what to fix next, straight away.
-            </li>
-            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">Copy-ready templates.</span> Prompts, test
-              logs, a safety sheet, a readiness sheet and an AI PRD outline.
-            </li>
-            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">A certificate of completion.</span> With
-              a certificate number, to add to LinkedIn once week 6 opens.
-            </li>
-          </ul>
+          <h2 className="text-lg font-semibold text-navy dark:text-white">
+            Watch a lesson: {sample.id} {sample.title}
+          </h2>
+          <p className="mt-1 text-sm text-slate dark:text-slate-400">
+            All 30 lessons have a video like this one, two to three minutes long, plus a written tutorial and a quiz.
+          </p>
+          <div className="mt-4">
+            <LessonVideo lesson={sample} />
+          </div>
         </section>
 
-        <section id="bonuses" className="mt-14">
-          <h2 className="text-lg font-semibold text-navy dark:text-white">Bonuses with the full course</h2>
+        <section id="included" className="mt-14">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Everything you get</h2>
           <ul className="mt-4 grid gap-3 text-sm text-slate dark:text-slate-400 sm:grid-cols-2">
-            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">The Product Manager Handbook.</span> 278
-              pages in five volumes, including AI product management and company interview guides. Sold on its own
-              for {inr(handbookPriceInr())}
-              {handbookOffer && ` until ${handbookOffer.lastDay}, usually ${inr(handbookOffer.usualInr)}`}.
-            </li>
-            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">The AI Prompt Pack for PMs.</span> 50
-              prompts for discovery, specs, metrics, launches, AI features and interviews.
-            </li>
-            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">The AI PRD and Eval Kit.</span> An AI PRD
-              and eval plan template in Word, a filled-in example and an Excel eval sheet.
-            </li>
-            <li className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
-              <span className="font-semibold text-navy dark:text-white">Instant feedback on every build.</span> Paste
-              each week&apos;s build, capstone included, and get a score for each part and what to fix next, straight
-              away. An automatic checker scores it against the course rubric.
-            </li>
+            {[
+              ["The full course.", `${COURSE.name}. Six weeks, 30 videos in English and Hindi, written tutorials, quizzes, a real-world case and a small tool each week.`],
+              ["Feedback on every build.", "Paste your work and an automatic checker scores it against the course rubric, with what to fix next."],
+              ["A certificate.", "With its own number, once week 6 opens and you finish."],
+              ["The Product Manager Handbook.", `278 pages in five volumes, with interview guides for 14 companies. ${inr(handbookPriceInr())} on its own${handbookOffer ? ` until ${handbookOffer.lastDay}` : ""}.`],
+              ["The AI PM Interview Pack.", "60 practice questions and 4 worked answers for AI PM interviews."],
+              ["The Resume and Portfolio Kit.", "Word templates, 40 before-and-after bullets and a case study template."],
+              ["The AI PRD and Eval Kit.", "A blank spec and test plan in Word, and an Excel sheet that works out your pass rate."],
+              ["The AI Prompt Pack.", "50 prompts for discovery, specs, metrics, launches and interviews."],
+            ].map(([name, text]) => (
+              <li key={name} className="rounded-lg border border-slate-200 p-4 dark:border-slate-800">
+                <span className="font-semibold text-navy dark:text-white">{name}</span> {text}
+              </li>
+            ))}
           </ul>
+          <p className="mt-3 text-sm text-slate dark:text-slate-400">
+            Bought one by one, the Handbook and the four kits cost {inr(extrasInr)}.
+          </p>
         </section>
 
-        <section className="mt-14 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-xl border border-slate-200 p-6 dark:border-slate-800">
-            <h2 className="text-lg font-semibold text-navy dark:text-white">Try before you pay</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate dark:text-slate-400">
-              Watch and read all of week 1 free. Pay only if you want the rest. Because week 1 is free, all sales
-              are final.
-            </p>
-          </div>
-          <div className="rounded-xl border border-slate-200 p-6 dark:border-slate-800">
-            <h2 className="text-lg font-semibold text-navy dark:text-white">Portfolio-ready promise</h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate dark:text-slate-400">
-              Paste your capstone AI PRD and portfolio case after week 6 opens. If the feedback says it isn&apos;t
-              portfolio-ready yet, fix it and send it again. You get 3 reviews for every week.
-            </p>
-          </div>
+        <section id="know" className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Before you pay</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
+            <li>The course is new, so I have no student reviews to show you yet.</li>
+            <li>There are no live classes, and I can&apos;t promise you a job or an interview.</li>
+            <li>There are no refunds. That&apos;s why all of week 1 is free: decide after you&apos;ve tried it.</li>
+          </ul>
         </section>
 
         <section className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
@@ -234,10 +211,6 @@ export default async function CourseLanding({ searchParams }: Props) {
             merchant and retail partners, and I build AI agents and automations myself, from prompts and evals to
             working code. I hold an MBA in International Business from the Delhi School of Economics and the Google AI
             Professional Certificate.
-          </p>
-          <p className="mt-3 text-sm leading-relaxed text-slate dark:text-slate-400">
-            I made this course because most AI courses for PMs stop at theory. Here you build the thing, test it,
-            and write the PRD a real team would ask you for.
           </p>
           <p className="mt-3 text-sm">
             <a href="https://www.linkedin.com/in/rohankhullar/" className="text-accent hover:underline">
@@ -288,31 +261,17 @@ export default async function CourseLanding({ searchParams }: Props) {
         </section>
 
         <section id="buy" className="mt-14 rounded-xl border border-accent/40 bg-accent-light/40 p-6 dark:bg-slate-900">
-          <h2 className="text-lg font-semibold text-navy dark:text-white">Get the full course</h2>
-          <ul className="mt-3 space-y-1 text-sm text-slate dark:text-slate-400">
-            <li>Full course, all six weeks</li>
-            <li>
-              The Product Manager Handbook: {inr(handbookPriceInr())}
-              {handbookOffer && ` until ${handbookOffer.lastDay}, usually ${inr(handbookOffer.usualInr)}`}
-            </li>
-            <li>The AI Prompt Pack for PMs</li>
-            <li>The AI PRD and Eval Kit</li>
-            <li>Instant automatic feedback on every build, capstone included</li>
-            <li className="pt-1 font-semibold text-navy dark:text-white">
-              You pay {inr(price)}, once.
-            </li>
-          </ul>
+          <h2 className="text-lg font-semibold text-navy dark:text-white">Get everything</h2>
+          <p className="mt-2 text-sm text-slate dark:text-slate-400">
+            All six weeks, the Handbook, all four PM kits, feedback on every build and the certificate.
+          </p>
           {link === "expired" && (
             <p className="mt-2 text-sm text-red-600 dark:text-red-400">
               That sign-in link has expired. Use &quot;Already bought?&quot; below to get a new one.
             </p>
           )}
-          <p className="mt-2 mb-4 text-sm text-slate dark:text-slate-400">
-            {openNow} Every lesson has a video, a written tutorial, a worked example and a quiz, and every week has a
-            real-world case, an interactive tool, templates and instant automatic feedback on your build. You get a certificate
-            when you finish.
-          </p>
-          <CourseBuy price={price} courseName={COURSE.name} abroadUrl="https://topmate.io/rohan_khullar/2470201" />
+          <p className="mt-2 mb-4 text-sm text-slate dark:text-slate-400">{openNow}</p>
+          <CourseBuy price={price} offer={offer} courseName={COURSE.name} abroadUrl="https://topmate.io/rohan_khullar/2470201" />
         </section>
 
         <section id="questions" className="mt-14">
@@ -328,10 +287,8 @@ export default async function CourseLanding({ searchParams }: Props) {
             <div>
               <dt className="font-semibold text-navy dark:text-white">Do I need to code?</dt>
               <dd className="mt-1 text-slate dark:text-slate-400">
-                You don&apos;t write an app from scratch. You run starter files and edit the instructions inside them, and
-                the tutorial gives you each step. The builds need a laptop, Python and a Claude API key, which needs a
-                small amount of credit in your own Claude Console account. The videos, tutorials, quizzes and cases need
-                none of that.
+                No. You can do every build in an AI chat app. If you&apos;d like to run the bot yourself, there&apos;s
+                starter code too, which needs a laptop, Python and a Claude API key.
               </dd>
             </div>
             <div>
@@ -352,6 +309,12 @@ export default async function CourseLanding({ searchParams }: Props) {
 
         <section id="waitlist" className="mt-10">
           <h2 className="text-base font-semibold text-navy dark:text-white">Not ready yet?</h2>
+          <p className="mt-1 text-sm">
+            <Link href="/ai-pm-test" className="text-accent hover:underline">
+              Take the free AI PM test first
+            </Link>{" "}
+            <span className="text-slate dark:text-slate-400">Ten decisions, about three minutes, no sign-up.</span>
+          </p>
           <p className="mt-1 text-sm text-slate dark:text-slate-400">
             Leave your email and I&apos;ll send you the links to the five free lessons, then two short emails about the
             builds and the full course. Unsubscribe any time.

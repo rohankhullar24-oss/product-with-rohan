@@ -218,6 +218,7 @@
   .hp-more { grid-template-columns: 1fr 1fr; align-items: start; gap: 64px; padding-top: 88px; }
   .hp-now { display: grid; grid-template-columns: 1fr 1.3fr; gap: 48px; padding: 40px 44px 30px; }
   .hp-now p { margin-top: 0; }
+  .hp-now .hp-facts { grid-template-columns: 1fr 1fr; }
   .hp-test-in { display: grid; grid-template-columns: 1.25fr 1fr; align-items: center; max-width: 1440px; margin-inline: auto; padding-block: 96px; gap: 24px; }
   .hp-test-in > div:last-child { width: auto; margin: 0; padding-right: 40px; }
   .hp-shelf { max-width: none; }

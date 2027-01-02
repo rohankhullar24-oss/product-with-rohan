@@ -1,7 +1,7 @@
 "use client";
 
 import { useScrollAnimation } from "@/lib/use-scroll-animation";
-import { contacts } from "@/components/home/content";
+import { contacts, headings } from "@/components/home/content";
 
 export default function Contact() {
   const { ref, isVisible } = useScrollAnimation();
@@ -18,9 +18,9 @@ export default function Contact() {
         }`}
       >
         <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">
-          Contact
+          {headings.contact.label}
         </h2>
-        <h3 className="mt-2 text-3xl font-bold text-white">Let&apos;s talk</h3>
+        <h3 className="mt-2 text-3xl font-bold text-white">{headings.contact.title}</h3>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
           {contacts.map((contact, i) =>

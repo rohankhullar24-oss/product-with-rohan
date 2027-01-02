@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useScrollAnimation } from "@/lib/use-scroll-animation";
-import { skillGroups } from "@/components/home/content";
+import { headings, skillGroups, skillSearchHint } from "@/components/home/content";
 
 export default function Skills() {
   const { ref, isVisible } = useScrollAnimation();
@@ -39,16 +39,16 @@ export default function Skills() {
         }`}
       >
         <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">
-          Skills
+          {headings.skills.label}
         </h2>
         <h3 className="mt-2 text-3xl font-bold text-navy dark:text-white">
-          What I bring to the table
+          {headings.skills.title}
         </h3>
 
         <div className="mt-8 relative">
           <input
             type="text"
-            placeholder="Search skills (e.g., 'fintech', 'analytics', 'leadership')"
+            placeholder={skillSearchHint}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full max-w-md rounded-lg border border-slate-300 dark:border-slate-600 px-4 py-2 text-slate dark:text-white bg-white dark:bg-slate-800 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"

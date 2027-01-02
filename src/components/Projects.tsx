@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useScrollAnimation } from "@/lib/use-scroll-animation";
 import { projects } from "@/lib/projects";
 import { homeHighlights } from "@/lib/home-highlights";
-import { SHORT_NAMES } from "@/components/home/content";
+import { headings, SHORT_NAMES, workIntro } from "@/components/home/content";
 
 const titleBySlug = new Map(
   projects.map((p) => [p.slug, SHORT_NAMES[p.slug] ?? p.title.split(":")[0]])
@@ -25,15 +25,13 @@ export default function Projects() {
         }`}
       >
         <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">
-          Selected work
+          {headings.projects.label}
         </h2>
         <h3 className="mt-2 text-3xl font-bold text-navy dark:text-white">
-          Impact I&apos;ve delivered
+          {headings.projects.title}
         </h3>
         <p className="mt-4 max-w-2xl text-slate dark:text-slate-400">
-          My automotive work first, then fintech, then the products I build and
-          run myself. Each card groups related projects, and most have their own
-          case study.
+          {workIntro}
         </p>
 
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -87,8 +87,8 @@ export function Count({ from, to, label }: { from: number; to: number; label: st
   return (
     <p className="hp-count">
       <span className="hp-count-n">
-        <span className="hp-before" style={{ "--w": width(from) } as React.CSSProperties}>{from}</span>
-        <span className="hp-after" style={{ "--w": width(to) } as React.CSSProperties}>{to}</span>
+        <span className="hp-before" style={{ "--w": width(from) } as React.CSSProperties}>{from}%</span>
+        <span className="hp-after" style={{ "--w": width(to) } as React.CSSProperties}>{to}%</span>
       </span>
       <span className="hp-count-l">{label}</span>
     </p>

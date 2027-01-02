@@ -19,6 +19,26 @@ export const externalLinks = [
   { href: "https://github.com/rohankhullar24-oss", label: "GitHub" },
 ];
 
+export const hero = {
+  role: "Product Manager · AI & Automation",
+  hello: "Hi, I'm Rohan Khullar.",
+  lead: "I lead platform, growth and automation products at scale, delivering measurable business impact through improved conversion, operational efficiency and AI-led automation.",
+  work: "See my work",
+  contact: "Get in Touch",
+};
+
+export const headings = {
+  projects: { label: "Selected work", title: "Impact I've delivered" },
+  experience: { label: "Experience", title: "Where I've made an impact" },
+  skills: { label: "Skills", title: "What I bring to the table" },
+  contact: { label: "Contact", title: "Let's talk" },
+};
+
+export const workIntro =
+  "My automotive work first, then fintech, then the products I build and run myself. Each card groups related projects, and most have their own case study.";
+
+export const skillSearchHint = "Search skills (e.g., 'fintech', 'analytics', 'leadership')";
+
 export const SHORT_NAMES: Record<string, string> = {
   "individual-onboarding-journey": "Shopkeeper onboarding journey",
   "rekyc-funnel": "Re-KYC funnel",

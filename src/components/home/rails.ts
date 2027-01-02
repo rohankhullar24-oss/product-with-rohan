@@ -66,14 +66,14 @@ export function jump(j: Jump): View {
 
 export const HERO = {
   s: jump({
-    w: 390, h: 900, r: 13, floor: 866, unit: 3, from: 50, to: 73, dir: -1,
-    landing: [92, 528], lipY: 506, slope: 0.22, lip: 42, slide: 50, straightFrom: 334,
+    w: 390, h: 720, r: 13, floor: 686, unit: 3, from: 50, to: 73, dir: -1,
+    landing: [92, 576], lipY: 554, slope: 0.22, lip: 42, slide: 50, straightFrom: 334,
     intro: (x, y) => `M364 -24 V${y - 62} C364 ${y - 20} 354 ${y - 4} ${x} ${y}`,
-    after: "C62 540 30 548 -30 574",
-    pins: [[364, 120], [364, 300], [318, 489], [60, 541]],
+    after: "C62 588 30 596 -30 622",
+    pins: [[364, 120], [364, 330], [318, 537], [60, 589]],
   }),
   l: jump({
-    w: 1200, h: 760, r: 17, floor: 724, unit: 4.6, from: 50, to: 73, dir: -1,
+    w: 1200, h: 700, r: 17, floor: 664, unit: 4.6, from: 50, to: 73, dir: -1,
     landing: [560, 470], lipY: 424, slope: 0.2, lip: 56, slide: 80, straightFrom: 975,
     intro: (x, y) =>
       `M1140 -24 V${y - 190} C1140 ${y - 90} 1116 ${y - 34} 1044 ${y - 15} L${x} ${y} A62 62 0 0 1 ${x - 9} ${y - 124} A62 62 0 0 1 ${x - 3} ${y + 0.6}`,
@@ -135,7 +135,7 @@ const queue = (w: number, h: number, r: number, end: number): View => ({
   rails: { a: `M-60 ${n(h * 0.46)} L${end - 14} ${n(h * 0.46 + end * 0.045)} Q${end} ${n(h * 0.47 + end * 0.045)} ${end} ${n(h * 0.46 + end * 0.045 - r * 1.5)}` },
   pins: [[30, n(h * 0.46 + 2)], [n(end * 0.55), n(h * 0.46 + end * 0.026)], [end, n(h * 0.46 + end * 0.045)]],
 });
-export const TEST = { s: queue(390, 120, 15, 362), l: queue(720, 190, 26, 660) };
+export const QUEUE = { s: queue(390, 120, 15, 362), l: queue(1200, 170, 17, 1110) };
 
 const heap = (w: number, h: number, r: number): View => ({ w, h, r, floor: h, rails: {}, pins: [] });
 export const HEAP = { s: heap(390, 400, 17), l: heap(1200, 430, 24) };

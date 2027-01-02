@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
+import { hero } from "@/components/home/content";
 
 const FunStickers = dynamic(() => import("@/components/FunStickers"), { ssr: false });
 
@@ -24,21 +25,19 @@ export default function Hero() {
       <FunStickers />
       <div className="mx-auto max-w-5xl px-6 py-12 sm:py-24">
         <p className={`text-xs font-semibold uppercase tracking-widest text-accent sm:text-sm ${fade}`}>
-          Product Manager · AI & Automation
+          {hero.role}
         </p>
         <h1
           className={`mt-3 text-3xl font-bold tracking-tight text-navy dark:text-white sm:text-5xl ${fade}`}
           style={{ transitionDelay: mounted ? "100ms" : "0ms" }}
         >
-          Hi, I&apos;m Rohan Khullar.
+          {hero.hello}
         </h1>
         <p
           className={`mt-3 max-w-xl text-base text-slate dark:text-slate-400 sm:text-lg ${fade}`}
           style={{ transitionDelay: mounted ? "200ms" : "0ms" }}
         >
-          I lead platform, growth and automation products at scale,
-          delivering measurable business impact through improved conversion,
-          operational efficiency and AI-led automation.
+          {hero.lead}
         </p>
 
         <div
@@ -49,13 +48,13 @@ export default function Hero() {
             href="#projects"
             className="rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-accent dark:bg-slate-700 dark:hover:bg-accent"
           >
-            See my work
+            {hero.work}
           </a>
           <a
             href="#contact"
             className="rounded-full border border-navy px-5 py-2.5 text-sm font-semibold text-navy transition-colors hover:border-accent hover:text-accent dark:border-slate-500 dark:text-white dark:hover:border-accent"
           >
-            Get in Touch
+            {hero.contact}
           </a>
         </div>
       </div>

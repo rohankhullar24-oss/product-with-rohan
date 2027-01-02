@@ -1,7 +1,7 @@
 "use client";
 
 import { useScrollAnimation } from "@/lib/use-scroll-animation";
-import { roles } from "@/components/home/content";
+import { headings, roles } from "@/components/home/content";
 
 export default function Experience() {
   const { ref, isVisible } = useScrollAnimation();
@@ -18,10 +18,10 @@ export default function Experience() {
         }`}
       >
         <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">
-          Experience
+          {headings.experience.label}
         </h2>
         <h3 className="mt-2 text-3xl font-bold text-navy dark:text-white">
-          Where I&apos;ve made an impact
+          {headings.experience.title}
         </h3>
 
         <div className="mt-10 space-y-10">

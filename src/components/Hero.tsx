@@ -5,12 +5,6 @@ import dynamic from "next/dynamic";
 
 const FunStickers = dynamic(() => import("@/components/FunStickers"), { ssr: false });
 
-const IMPACT = [
-  { value: "600K+", label: "partners served" },
-  { value: "₹7 Cr", label: "monthly GMV" },
-  { value: "50% → 73%", label: "conversion" },
-];
-
 export default function Hero() {
   const [mounted, setMounted] = useState(false);
 
@@ -64,18 +58,6 @@ export default function Hero() {
             Get in Touch
           </a>
         </div>
-
-        <dl
-          className={`mt-8 flex flex-wrap gap-x-8 gap-y-3 ${fade}`}
-          style={{ transitionDelay: mounted ? "400ms" : "0ms" }}
-        >
-          {IMPACT.map((item) => (
-            <div key={item.label}>
-              <dt className="text-lg font-bold text-navy dark:text-white">{item.value}</dt>
-              <dd className="text-xs text-slate dark:text-slate-400">{item.label}</dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

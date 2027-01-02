@@ -246,6 +246,9 @@
   .hp-logo { font-size: 1.2rem; padding-block: 8px; }
   .hp-logo span { display: inline; }
 }
+@media (min-width: 1000px) {
+  .hp-hero-count .hp-count-l { max-width: calc(var(--u) * 340 - 180px); }
+}
 @media (min-width: 1160px) {
   .hp-head { gap: 16px; }
   .hp-menu { display: none; }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SupportBox from "@/components/SupportBox";
 
 const APK_URL = "https://productwithrohan.online/downloads/SmsSorter.apk";
 
@@ -219,6 +220,8 @@ export default function SmsSwitchGuide() {
             <B>Update</B> button in the app.
           </p>
         </Section>
+
+        <SupportBox />
 
         <p className="mt-12 leading-relaxed text-slate dark:text-slate-400">
           Replacing an app people rely on comes down to choosing what to build first. There&apos;s a full volume on

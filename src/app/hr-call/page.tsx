@@ -129,6 +129,14 @@ export default function HrCallPage() {
             See the Handbook
           </Link>
         </section>
+
+        <p className="mt-6 text-sm text-slate dark:text-slate-400">
+          Asking for a raise where you work now?{" "}
+          <Link href="/appraisal" className="text-accent hover:underline">
+            Get the free appraisal talk sheet
+          </Link>
+          .
+        </p>
       </div>
     </main>
   );

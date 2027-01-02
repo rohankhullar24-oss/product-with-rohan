@@ -11,14 +11,15 @@ function signInLink(email: string): string {
   return `${SITE_URL}/api/course/login?t=${encodeURIComponent(signToken("link", email, LINK_TTL_MS))}`;
 }
 
-export async function sendWelcome(email: string, paymentId: string) {
+/** paymentId is null for a free copy. */
+export async function sendWelcome(email: string, paymentId: string | null) {
   const { error } = await getResend().emails.send({
     from: FROM,
     to: email,
     replyTo: HANDBOOK_FROM_EMAIL,
     subject: `You're in: ${COURSE.name}`,
     text: [
-      `Thanks for buying ${COURSE.name}.`,
+      paymentId ? `Thanks for buying ${COURSE.name}.` : `Here's your free copy of ${COURSE.name}.`,
       ``,
       `Open the course on any device with this link (it works for 24 hours):`,
       signInLink(email),
@@ -30,7 +31,7 @@ export async function sendWelcome(email: string, paymentId: string) {
       `The Handbook, all four PM kits and the steps for every build without code are here once you're signed in:`,
       `${SITE_URL}/course/bonuses`,
       ``,
-      `Payment ID: ${paymentId}`,
+      ...(paymentId ? [`Payment ID: ${paymentId}`] : []),
       `Questions? Just reply to this email.`,
       ``,
       `Rohan`,

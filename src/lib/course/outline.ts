@@ -210,7 +210,7 @@ export const PAID_OUTLINE: WeekOutlineData[] = [
     "title": "Capstone: the AI PRD and your portfolio case",
     "titleHi": "Capstone: AI PRD और आपका portfolio case",
     "outcome": "Write a complete AI PRD, plan a safe rollout, and turn your course work into a one-page case you can use in interviews.",
-    "build": "A 10-section AI PRD for the Stride & Co. assistant, a rollout plan, and a one-page portfolio case with your real numbers.",
+    "build": "A 10-section AI PRD for the Stride & Co. assistant, a rollout plan, and a one-page portfolio case with the scores from your own tests.",
     "tool": "prd-builder",
     "lessons": [
       {

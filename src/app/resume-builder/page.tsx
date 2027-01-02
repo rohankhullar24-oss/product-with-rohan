@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import type { TailoredResume } from "@/lib/resume/tailor";
 import type { LineToCheck } from "@/lib/resume/guard";
+import RateTool from "@/components/reviews/RateTool";
 
 const ROLE_OPTIONS = [
   "Associate Product Manager",
@@ -256,6 +257,7 @@ export default function ResumeBuilderPage() {
         </form>
 
         {result && <ResumeResult result={result} />}
+        {result && <RateTool tool="resume-builder" />}
       </div>
     </main>
   );

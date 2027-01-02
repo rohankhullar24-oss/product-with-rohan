@@ -20,7 +20,7 @@ export default function PrivacyPolicyPage() {
           Privacy Policy
         </h1>
         <p className="mt-2 text-sm text-slate-400 dark:text-slate-500">
-          Effective July 8, 2026
+          Effective January 3, 2027
         </p>
 
         <div className="mt-10 space-y-8 text-sm leading-relaxed text-slate dark:text-slate-400">
@@ -55,9 +55,30 @@ export default function PrivacyPolicyPage() {
                 industry — used only to generate your tailored resume.
               </li>
               <li>
-                <b className="text-navy dark:text-white">Handbook payments:</b> Razorpay processes
-                your payment directly. I never see or store your card, UPI, or bank details — I
-                only receive confirmation that a payment succeeded.
+                <b className="text-navy dark:text-white">Purchases:</b> Razorpay processes your
+                payment directly. I never see or store your card, UPI or bank details. I keep the
+                email you buy with and what you bought, to send you the files and, once, about a
+                week later, to ask how it was.
+              </li>
+              <li>
+                <b className="text-navy dark:text-white">Course emails:</b> if you ask for the free
+                lessons or the emails after the AI PM test, I use your email to send those three
+                emails. After the test, the first one is based on your score by topic. Every email
+                has an unsubscribe link.
+              </li>
+              <li>
+                <b className="text-navy dark:text-white">Free copies:</b> your email, used to send
+                your copy and, once, to ask for a review. I also keep a scrambled code made from your
+                internet address, only so that one person can&apos;t take every copy.
+              </li>
+              <li>
+                <b className="text-navy dark:text-white">Reviews:</b> your rating and words, and
+                your name and what you do if you add them. They show on this site only if you tick
+                the box. Email me to take yours down.
+              </li>
+              <li>
+                <b className="text-navy dark:text-white">One-tap ratings:</b> which tool it was and
+                what you tapped. Nothing about you.
               </li>
               <li>
                 <b className="text-navy dark:text-white">Site usage:</b> anonymous page-view
@@ -78,10 +99,10 @@ export default function PrivacyPolicyPage() {
             <ul className="mt-2 list-disc space-y-2 pl-5">
               <li>
                 <b className="text-navy dark:text-white">Supabase</b> — stores Product Shots
-                account/session data.
+                account/session data, purchase records, course email sign-ups and reviews.
               </li>
               <li>
-                <b className="text-navy dark:text-white">Razorpay</b> — processes handbook
+                <b className="text-navy dark:text-white">Razorpay</b> — processes
                 payments. Subject to Razorpay&apos;s own privacy policy.
               </li>
               <li>
@@ -95,8 +116,8 @@ export default function PrivacyPolicyPage() {
                 cookieless analytics.
               </li>
               <li>
-                <b className="text-navy dark:text-white">Resend</b> — delivers login-code emails
-                and mailing-list emails.
+                <b className="text-navy dark:text-white">Resend</b> — delivers login codes,
+                purchase emails, course emails and mailing-list emails.
               </li>
               <li>
                 <b className="text-navy dark:text-white">Composio</b> — runs the scheduled

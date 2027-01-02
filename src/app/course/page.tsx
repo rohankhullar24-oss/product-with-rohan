@@ -10,6 +10,8 @@ import {
 import { getKit, handbookPriceInr, kitOffer } from "@/lib/kits-catalog";
 import LessonVideo from "@/components/course/LessonVideo";
 import CourseBuy from "@/components/course/CourseBuy";
+import Reviews from "@/components/reviews/Reviews";
+import { COURSE_SLUG, shownReviews } from "@/lib/reviews";
 import CourseWaitlist from "@/components/course/CourseWaitlist";
 
 const sample = FREE_WEEK.lessons.find((l) => l.video)!;
@@ -39,6 +41,7 @@ const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 type Props = { searchParams: Promise<{ link?: string }> };
 
 export default async function CourseLanding({ searchParams }: Props) {
+  const reviews = await shownReviews(COURSE_SLUG);
   const handbookOffer = kitOffer("handbook");
   const { link } = await searchParams;
   const price = currentPriceInr();
@@ -108,7 +111,7 @@ export default async function CourseLanding({ searchParams }: Props) {
           </Link>
         </div>
         <p className="mt-3 text-sm text-slate dark:text-slate-400">
-          {offer && `${inr(price)} until ${offer.lastDay}. The usual price is ${inr(offer.usualInr)}. `}
+          {offer && `${inr(price)} until ${offer.lastDay}. Then ${inr(offer.usualInr)}. `}
           All of week 1 is free to watch and read, with no sign-up.
         </p>
 
@@ -116,7 +119,8 @@ export default async function CourseLanding({ searchParams }: Props) {
           <h2 className="text-lg font-semibold text-navy dark:text-white">What you&apos;ll have at the end</h2>
           <p className="mt-1 max-w-2xl text-sm text-slate dark:text-slate-400">
             A spec and a test sheet like these, for a support chatbot at a made-up shoe store. You get this finished
-            example with the course, and write your own by week 6.
+            example with the course, and write your own by week 6, for the
+            shoe store or a product you choose.
           </p>
           <div className="mt-4 grid items-start gap-4 sm:grid-cols-2">
             {examples.map((x) => (
@@ -133,6 +137,22 @@ export default async function CourseLanding({ searchParams }: Props) {
                 <span className="mt-2 block text-xs font-medium text-navy dark:text-white">{x.label}</span>
               </a>
             ))}
+          </div>
+          <div className="mt-6 rounded-lg border border-slate-200 p-4 dark:border-slate-700">
+            <p className="font-semibold text-navy dark:text-white">And a one-page case study, like this one</p>
+            <p className="mt-1 text-sm text-slate dark:text-slate-400">
+              A bot for a made-up library got 30 of 30 test questions right, and still sent people away six times. The
+              page shows the test, what the score hid, the fix and the launch decision. The tests in it were really
+              run.
+            </p>
+            <a
+              href="/course/example-case.webp"
+              target="_blank"
+              rel="noopener"
+              className="mt-2 inline-block text-sm font-medium text-accent hover:underline"
+            >
+              Read the case study
+            </a>
           </div>
         </section>
 
@@ -197,7 +217,7 @@ export default async function CourseLanding({ searchParams }: Props) {
         <section id="know" className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
           <h2 className="text-lg font-semibold text-navy dark:text-white">Before you pay</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
-            <li>The course is new, so I have no student reviews to show you yet.</li>
+            {!reviews.count && <li>The course is new, so I have no student reviews to show you yet.</li>}
             <li>There are no live classes, and I can&apos;t promise you a job or an interview.</li>
             <li>There are no refunds. That&apos;s why all of week 1 is free: decide after you&apos;ve tried it.</li>
           </ul>
@@ -218,6 +238,8 @@ export default async function CourseLanding({ searchParams }: Props) {
             </a>
           </p>
         </section>
+
+        <Reviews product={COURSE_SLUG} />
 
         <section id="curriculum" className="mt-14">
           <h2 className="text-lg font-semibold text-navy dark:text-white">Six weeks</h2>

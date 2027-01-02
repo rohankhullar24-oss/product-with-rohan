@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
-import { COURSE_EMAILS, COURSE_SOURCE } from "@/lib/email/course-series";
+import { COURSE_EMAILS, COURSE_SOURCE, TEST_SOURCE } from "@/lib/email/course-series";
+import { sendReviewRequests } from "@/lib/reviews";
 import { WELCOME_EMAILS, WELCOME_GAP_DAYS, unsubscribeUrlFor } from "@/lib/email/welcome";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +16,16 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  // The welcome emails go first. Then one question to each buyer, about a week after they paid.
+  const drip = await sendDrip();
+  const asked = await sendReviewRequests().catch((err) => {
+    console.error("[reviews] requests failed:", err);
+    return 0;
+  });
+  return NextResponse.json({ ok: !drip.error, ...drip, asked }, { status: drip.error ? 500 : 200 });
+}
+
+async function sendDrip(): Promise<{ sent: number; due?: number; error?: string }> {
   const db = createAdminClient();
   const now = new Date();
   const { data: due, error } = await db
@@ -24,8 +35,8 @@ export async function GET(request: NextRequest) {
     .lte("next_send_at", now.toISOString())
     .lt("welcome_step", WELCOME_EMAILS.length)
     .limit(200);
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  if (!due?.length) return NextResponse.json({ ok: true, sent: 0 });
+  if (error) return { sent: 0, error: error.message };
+  if (!due?.length) return { sent: 0, due: 0 };
 
   const { data: unsubs } = await db.from("mailing_unsubscribes").select("email");
   const blocked = new Set((unsubs ?? []).map((u) => String(u.email).toLowerCase()));
@@ -53,7 +64,7 @@ export async function GET(request: NextRequest) {
     if (!claimed?.length) continue;
     if (blocked.has(String(row.email).toLowerCase())) continue;
 
-    const isCourse = row.source === COURSE_SOURCE;
+    const isCourse = row.source === COURSE_SOURCE || row.source === TEST_SOURCE;
     if (isCourse && bought.has(String(row.email).toLowerCase())) continue;
 
     const mail = (isCourse ? COURSE_EMAILS : WELCOME_EMAILS)[step];
@@ -66,5 +77,5 @@ export async function GET(request: NextRequest) {
     if (sendError) console.error("[subscribe] drip send failed:", sendError.message);
     else sent++;
   }
-  return NextResponse.json({ ok: true, due: due.length, sent });
+  return { due: due.length, sent };
 }

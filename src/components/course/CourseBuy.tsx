@@ -113,7 +113,7 @@ export default function CourseBuy({ price, offer, courseName, next = "/course/we
       </p>
       {offer && (
         <p className="mt-1 text-sm font-medium text-accent">
-          Until {offer.lastDay}. The usual price is {inr(offer.usualInr)}.
+          Until {offer.lastDay}. Then {inr(offer.usualInr)}.
         </p>
       )}
       <p className="mt-1 text-sm text-slate dark:text-slate-400">
@@ -139,7 +139,7 @@ export default function CourseBuy({ price, offer, courseName, next = "/course/we
         </button>
       </form>
       <p className="mt-2 text-xs text-slate dark:text-slate-500">
-        Your access link goes to this email, so you can open the course on any device.
+        Your access link goes to this email, so you can open the course on any device. I&apos;ll also send one email about a week later, to ask how it was.
       </p>
       {abroadUrl && (
         <p className="mt-3 text-sm text-slate dark:text-slate-400">

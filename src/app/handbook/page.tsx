@@ -1,3 +1,4 @@
+import Reviews from "@/components/reviews/Reviews";
 import FreeLessonCard from "@/components/course/FreeLessonCard";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -231,6 +232,8 @@ export default async function HandbookPage() {
         >
           Get the Handbook for ₹{price}
         </a>
+
+        <Reviews product="handbook" />
 
         <FreeLessonCard />
 

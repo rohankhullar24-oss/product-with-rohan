@@ -177,7 +177,7 @@ export default function KitCheckout(props: Props) {
         </button>
       </form>
       <p className="mt-2 text-xs text-slate dark:text-slate-500">
-        Your download link also goes to this email, so you can get the files again on any device.
+        Your download link also goes to this email, so you can get the files again on any device. I&apos;ll also send one email about a week later, to ask how it was.
       </p>
       {error && <p className="mt-3 text-sm text-red-600 dark:text-red-400">{error}</p>}
       {abroadUrl && !props.abroad && (

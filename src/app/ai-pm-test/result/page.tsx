@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import ShareTest from "@/components/aitest/ShareTest";
+import RateTool from "@/components/reviews/RateTool";
+import TestEmail from "@/components/aitest/TestEmail";
 import { COURSE, currentPriceInr } from "@/lib/course/content";
 import { kitOffer } from "@/lib/kits-catalog";
-import { QUESTIONS, parseAnswers, scoreTest } from "@/lib/ai-pm-test";
+import { QUESTIONS, parseAnswers, scoreTest, shareCode } from "@/lib/ai-pm-test";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -108,8 +110,19 @@ export default async function TestResultPage({ searchParams }: Props) {
           </Link>
         </section>
 
+        <ShareTest total={total} code={shareCode(answers)} />
+
+        <section className="mt-6 rounded-2xl border border-slate-200 p-5 dark:border-slate-700 dark:bg-slate-900">
+          <h2 className="font-semibold text-navy dark:text-white">Want your weakest topic by email?</h2>
+          <p className="mb-3 mt-1 text-sm text-slate dark:text-slate-400">
+            Today you get a short lesson on {weakest.name.toLowerCase()} and the links to five free lessons. Over the
+            next five days, two more emails: one exercise, and what the full course covers and costs. Three in all.
+            Unsubscribe any time.
+          </p>
+          <TestEmail code={shareCode(answers)} />
+        </section>
+
         <div className="mt-6 flex flex-wrap gap-3">
-          <ShareTest total={total} />
           <Link
             href="/ai-pm-test"
             className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-navy transition hover:border-accent dark:border-slate-600 dark:text-white"
@@ -117,6 +130,8 @@ export default async function TestResultPage({ searchParams }: Props) {
             Take it again
           </Link>
         </div>
+
+        <RateTool tool="ai-pm-test" />
 
         <details className="mt-8">
           <summary className="cursor-pointer font-semibold text-navy dark:text-white">See all ten answers</summary>

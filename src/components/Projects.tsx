@@ -31,8 +31,8 @@ export default function Projects() {
           Impact I&apos;ve delivered
         </h3>
         <p className="mt-4 max-w-2xl text-slate dark:text-slate-400">
-          My work in fintech and automotive first, then the products I build and
-          run myself. Each card groups related projects; every one has its own
+          My automotive work first, then fintech, then the products I build and
+          run myself. Each card groups related projects, and most have their own
           case study.
         </p>
 

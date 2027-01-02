@@ -15,6 +15,16 @@ export type HomeHighlight = {
 
 export const homeHighlights: HomeHighlight[] = [
   {
+    id: "monetization",
+    label: "Work · Automotive · Current role",
+    title: "Leads, ads and AI for a car and bike research platform",
+    outcome:
+      "At an automotive marketplace, I own how its research platform earns. Shipped behavioural leads, an upgraded lead form, Ask AI, click-to-call with IVR, a conversion bot and ad slots across the platform. Earlier, on the inspection team, I shipped the PDI report and AI inspection automation.",
+    metrics: ["Behavioural leads", "Ask AI", "Click-to-call + IVR", "AI inspection"],
+    includes: [],
+    cta: { href: "#experience", label: "See the role →" },
+  },
+  {
     id: "onboarding",
     label: "Work · Fintech",
     title: "Merchant onboarding for 600K+ partners",
@@ -53,16 +63,6 @@ export const homeHighlights: HomeHighlight[] = [
       "30+ → 10 days to add a payout",
     ],
     includes: ["ims-device-ordering", "commission-payout-automation"],
-  },
-  {
-    id: "monetization",
-    label: "Work · Automotive · Current role",
-    title: "Leads, ads and AI for a car and bike research platform",
-    outcome:
-      "At an automotive marketplace, I own how its research platform earns. Shipped behavioural leads, an upgraded lead form, Ask AI, click-to-call with IVR, a conversion bot and ad slots across the platform. Earlier, on the inspection team, I shipped the PDI report and AI inspection automation.",
-    metrics: ["Behavioural leads", "Ask AI", "Click-to-call + IVR", "AI inspection"],
-    includes: [],
-    cta: { href: "#experience", label: "See the role →" },
   },
   {
     id: "pwr",

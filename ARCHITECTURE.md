@@ -44,6 +44,13 @@ src/
 │                                     HandbookCheckout, ShotReveal, ChladniPlate, DecisionDice,
 │                                     ProjectGrid — the card grid + tag filter shared by
 │                                     Projects.tsx (homepage) and app/projects/all/page.tsx)
+│   └── home/                        the marble version of the home page (route /marbles, shown at
+│                                     "/" when the cookie home=marbles is set by MarbleSwitch.tsx;
+│                                     rewrite in next.config.ts). Same words, sections and order as
+│                                     the normal page: content.ts holds the words both versions
+│                                     share, so change them there. rails.ts: gap widths are the real
+│                                     drop-off numbers. engine.ts: marble physics on canvas, loaded
+│                                     after the page. Pictures in public/home.
 ├── lib/
 │   ├── projects.ts                  the Project type + full project list, with a `featured`
 │   │                                 flag marking the homepage's 8-item subset

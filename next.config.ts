@@ -24,10 +24,18 @@ const nextConfig: NextConfig = {
     "/api/gift-tags/download": ["./gift-tag-assets/**/*"],
     "/api/resume-builder": ["./src/lib/resume/fonts/*.ttf"],
   },
-  // The game is a plain static page (public/survive-as-a-pm), no React.
-  rewrites: async () => [
-    { source: "/survive-as-a-pm", destination: "/survive-as-a-pm/index.html" },
-  ],
+  rewrites: async () => ({
+    // The Marbles switch on the home page sets this cookie. Without it (first
+    // visits, search engines, shared links) "/" is always the normal page.
+    beforeFiles: [
+      { source: "/", has: [{ type: "cookie", key: "home", value: "marbles" }], destination: "/marbles" },
+    ],
+    // The game is a plain static page (public/survive-as-a-pm), no React.
+    afterFiles: [
+      { source: "/survive-as-a-pm", destination: "/survive-as-a-pm/index.html" },
+    ],
+    fallback: [],
+  }),
   // The travel assistant article was replaced by a fuller version.
   redirects: async () =>
     ["/blogs", "/articles", "/productshot/articles"].map((base) => ({

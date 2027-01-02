@@ -1,39 +1,7 @@
 "use client";
 
 import { useScrollAnimation } from "@/lib/use-scroll-animation";
-
-const contacts = [
-  {
-    label: "Email",
-    value: "rohankhullar24@gmail.com",
-    href: "mailto:rohankhullar24@gmail.com",
-  },
-  {
-    label: "Phone",
-    value: "+91-8982305748",
-    href: "tel:+918982305748",
-  },
-  {
-    label: "LinkedIn",
-    value: "linkedin.com/in/rohankhullar",
-    href: "https://www.linkedin.com/in/rohankhullar/",
-  },
-  {
-    label: "Instagram",
-    value: "@product.with.rohan",
-    href: "https://www.instagram.com/product.with.rohan/",
-  },
-  {
-    label: "GitHub",
-    value: "github.com/rohankhullar24-oss",
-    href: "https://github.com/rohankhullar24-oss",
-  },
-  {
-    label: "Location",
-    value: "Gurugram, India",
-    href: undefined,
-  },
-];
+import { contacts, headings } from "@/components/home/content";
 
 export default function Contact() {
   const { ref, isVisible } = useScrollAnimation();
@@ -50,9 +18,9 @@ export default function Contact() {
         }`}
       >
         <h2 className="text-sm font-semibold uppercase tracking-widest text-accent">
-          Contact
+          {headings.contact.label}
         </h2>
-        <h3 className="mt-2 text-3xl font-bold text-white">Let&apos;s talk</h3>
+        <h3 className="mt-2 text-3xl font-bold text-white">{headings.contact.title}</h3>
 
         <div className="mt-10 flex flex-wrap items-center justify-center gap-6">
           {contacts.map((contact, i) =>

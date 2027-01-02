@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import ShareTest from "@/components/aitest/ShareTest";
+import RateTool from "@/components/reviews/RateTool";
 import TestEmail from "@/components/aitest/TestEmail";
 import { COURSE, currentPriceInr } from "@/lib/course/content";
 import { kitOffer } from "@/lib/kits-catalog";
@@ -129,6 +130,8 @@ export default async function TestResultPage({ searchParams }: Props) {
             Take it again
           </Link>
         </div>
+
+        <RateTool tool="ai-pm-test" />
 
         <details className="mt-8">
           <summary className="cursor-pointer font-semibold text-navy dark:text-white">See all ten answers</summary>

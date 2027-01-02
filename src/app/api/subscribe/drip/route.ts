@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
 import { COURSE_EMAILS, COURSE_SOURCE, TEST_SOURCE } from "@/lib/email/course-series";
+import { sendReviewRequests } from "@/lib/reviews";
 import { WELCOME_EMAILS, WELCOME_GAP_DAYS, unsubscribeUrlFor } from "@/lib/email/welcome";
 
 export const dynamic = "force-dynamic";
@@ -15,6 +16,12 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
+  // One question to each buyer, about a week after they paid.
+  const asked = await sendReviewRequests().catch((err) => {
+    console.error("[reviews] requests failed:", err);
+    return 0;
+  });
+
   const db = createAdminClient();
   const now = new Date();
   const { data: due, error } = await db
@@ -25,7 +32,7 @@ export async function GET(request: NextRequest) {
     .lt("welcome_step", WELCOME_EMAILS.length)
     .limit(200);
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  if (!due?.length) return NextResponse.json({ ok: true, sent: 0 });
+  if (!due?.length) return NextResponse.json({ ok: true, sent: 0, asked });
 
   const { data: unsubs } = await db.from("mailing_unsubscribes").select("email");
   const blocked = new Set((unsubs ?? []).map((u) => String(u.email).toLowerCase()));
@@ -66,5 +73,5 @@ export async function GET(request: NextRequest) {
     if (sendError) console.error("[subscribe] drip send failed:", sendError.message);
     else sent++;
   }
-  return NextResponse.json({ ok: true, due: due.length, sent });
+  return NextResponse.json({ ok: true, due: due.length, sent, asked });
 }

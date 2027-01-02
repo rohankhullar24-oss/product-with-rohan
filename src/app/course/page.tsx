@@ -10,6 +10,8 @@ import {
 import { getKit, handbookPriceInr, kitOffer } from "@/lib/kits-catalog";
 import LessonVideo from "@/components/course/LessonVideo";
 import CourseBuy from "@/components/course/CourseBuy";
+import Reviews from "@/components/reviews/Reviews";
+import { COURSE_SLUG, shownReviews } from "@/lib/reviews";
 import CourseWaitlist from "@/components/course/CourseWaitlist";
 
 const sample = FREE_WEEK.lessons.find((l) => l.video)!;
@@ -39,6 +41,7 @@ const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 type Props = { searchParams: Promise<{ link?: string }> };
 
 export default async function CourseLanding({ searchParams }: Props) {
+  const reviews = await shownReviews(COURSE_SLUG);
   const handbookOffer = kitOffer("handbook");
   const { link } = await searchParams;
   const price = currentPriceInr();
@@ -198,7 +201,7 @@ export default async function CourseLanding({ searchParams }: Props) {
         <section id="know" className="mt-14 rounded-xl border border-slate-200 p-6 dark:border-slate-800">
           <h2 className="text-lg font-semibold text-navy dark:text-white">Before you pay</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate dark:text-slate-400">
-            <li>The course is new, so I have no student reviews to show you yet.</li>
+            {!reviews.count && <li>The course is new, so I have no student reviews to show you yet.</li>}
             <li>There are no live classes, and I can&apos;t promise you a job or an interview.</li>
             <li>There are no refunds. That&apos;s why all of week 1 is free: decide after you&apos;ve tried it.</li>
           </ul>
@@ -219,6 +222,8 @@ export default async function CourseLanding({ searchParams }: Props) {
             </a>
           </p>
         </section>
+
+        <Reviews product={COURSE_SLUG} />
 
         <section id="curriculum" className="mt-14">
           <h2 className="text-lg font-semibold text-navy dark:text-white">Six weeks</h2>

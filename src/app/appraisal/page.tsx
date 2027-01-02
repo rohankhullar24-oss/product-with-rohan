@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import RateTool from "@/components/reviews/RateTool";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/appraisal" },
@@ -136,6 +137,7 @@ export default function AppraisalPage() {
         </section>
 
         <SaveButtons />
+        <RateTool tool="appraisal" />
 
         <section className="mt-12 rounded-2xl bg-[#0f172a] p-6 text-white">
           <h2 className="text-xl font-semibold">Before the talk, write your wins well.</h2>

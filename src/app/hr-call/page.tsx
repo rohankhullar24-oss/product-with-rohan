@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import RateTool from "@/components/reviews/RateTool";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/hr-call" },
@@ -115,6 +116,7 @@ export default function HrCallPage() {
         </ol>
 
         <SaveButtons />
+        <RateTool tool="hr-call" />
 
         <section className="mt-12 rounded-2xl bg-[#0f172a] p-6 text-white">
           <h2 className="text-xl font-semibold">After the HR call, the PM rounds begin.</h2>

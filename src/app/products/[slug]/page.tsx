@@ -7,6 +7,8 @@ import KitCheckout from "@/components/kits/KitCheckout";
 import { fullSetChoice, getKit, kitOffer, kitPage, LISTED_KITS, topmateUrl } from "@/lib/kits-catalog";
 import { seemsAbroad } from "@/lib/visitor";
 import { checkToken, hasKitPurchase } from "@/lib/kits";
+import Reviews from "@/components/reviews/Reviews";
+import { FREE_COPY_PREFIX, reviewPath } from "@/lib/reviews";
 
 type Params = Promise<{ slug: string }>;
 
@@ -67,7 +69,8 @@ export default async function KitPage({
         {paid ? (
           <div className="mt-8 rounded-xl border border-accent/40 bg-accent-light/40 p-6 dark:bg-slate-900">
             <p className="font-semibold text-navy dark:text-white">
-              Payment confirmed. Your files are below, and the link is in your email too.
+              {orderId.startsWith(FREE_COPY_PREFIX) ? "This free copy is yours." : "Payment confirmed."} Your files are below, and the
+              link is in your email too.
             </p>
             <p className="mt-1 text-sm text-slate dark:text-slate-400">
               Bookmark this page to download again. Any updated version shows up here for free.
@@ -84,6 +87,13 @@ export default async function KitPage({
               ))}
             </div>
             <p className="mt-5 text-sm text-slate dark:text-slate-400">
+              Used it already?{" "}
+              <Link href={reviewPath(kit.slug, orderId)} className="text-accent hover:underline">
+                Tell me how it was
+              </Link>
+              , good or bad.
+            </p>
+            <p className="mt-3 text-sm text-slate dark:text-slate-400">
               Want to build AI products, not just spec them? Week 1 of{" "}
               <Link href="/course" className="text-accent hover:underline">
                 From PRD to Prototype: AI for Product Managers
@@ -139,6 +149,8 @@ export default async function KitPage({
             />
           ))}
         </div>
+
+        <Reviews product={kit.slug} />
 
         {other && (
           <p className="mt-10 text-sm text-slate dark:text-slate-400">

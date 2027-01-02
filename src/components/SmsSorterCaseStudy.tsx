@@ -45,6 +45,9 @@ export default function SmsSorterCaseStudy() {
         >
           Download the app →
         </a>
+        <Link href="/projects/sms-sorter/switch" className="mt-3 block text-sm font-semibold text-accent hover:underline">
+          Coming from SMS Organizer? Read the switching guide first →
+        </Link>
 
         <Section title="The problem">
           <p>

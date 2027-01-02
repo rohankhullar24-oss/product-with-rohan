@@ -56,6 +56,29 @@ export function readClaim(token: string | undefined, now = Date.now()): { produc
   }
 }
 
+// Addresses that are thrown away after use. Not complete; the limit per network does the rest.
+const THROWAWAY =
+  /(^|\.)(mailinator\.com|guerrillamail\.(com|net|org|biz|de)|sharklasers\.com|yopmail\.(com|fr|net)|10minutemail\.(com|net)|temp-mail\.(org|io)|tempmail\.(com|dev|plus)|tempmailo\.com|trashmail\.(com|de)|getnada\.com|throwawaymail\.com|maildrop\.cc|dispostable\.com|fakeinbox\.com|mail\.tm|moakt\.(com|cc)|emailondeck\.com|mohmal\.com|mintemail\.com)$/;
+export const isThrowaway = (email: string) => THROWAWAY.test(email.slice(email.lastIndexOf("@") + 1));
+
+/** The same inbox written in other ways (me+1@, m.e@gmail.com) counts as one person. */
+export function personKey(email: string): string {
+  const at = email.lastIndexOf("@");
+  let name = email.slice(0, at).toLowerCase().split("+")[0];
+  let domain = email.slice(at + 1).toLowerCase();
+  if (domain === "googlemail.com") domain = "gmail.com";
+  if (domain === "gmail.com") name = name.replaceAll(".", "");
+  return `${name}@${domain}`;
+}
+
+/** A scrambled form of the network address. It can't be turned back, and it's used only to limit copies. */
+export function networkKey(request: Request): string {
+  let ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
+  // One home or phone holds a whole IPv6 block (the first four groups), so count the block.
+  if (ip.includes(":") && !ip.includes(".")) ip = ip.split("::")[0].split(":").slice(0, 4).join(":");
+  return crypto.createHmac("sha256", key()).update(ip).digest("hex").slice(0, 32);
+}
+
 /** Places left for each product. If the count can't be read, nothing is offered. */
 export async function placesLeft(): Promise<Record<string, number>> {
   const left = Object.fromEntries(FREE_COPY_PRODUCTS.map((p) => [p.slug, 0]));
@@ -94,22 +117,22 @@ export async function sendClaimLink(product: string, email: string) {
   if (error) throw new Error(error.message);
 }
 
-export type ClaimResult = { state: "ok"; url: string } | { state: "gone" | "already" };
+export type ClaimResult = { state: "ok"; url: string } | { state: "gone" | "already" | "network" };
 
-/** Takes the next place and gives access. The database keeps places unique, so two people can't share one. */
-export async function claimCopy(product: string, email: string): Promise<ClaimResult> {
+/** Takes the next place and gives access. The database picks the place, one person at a time, and keeps every limit. */
+export async function claimCopy(product: string, email: string, network: string): Promise<ClaimResult> {
   const db = createAdminClient();
-  const mine = await db.from("free_copies").select("product, place").eq("email", email).maybeSingle();
-  if (mine.error) throw new Error(mine.error.message);
-  let place = mine.data?.product === product ? Number(mine.data.place) : 0;
-  if (mine.data && !place) return { state: "already" };
-
-  for (let n = 1; !place && n <= PLACES; n++) {
-    const { error } = await db.from("free_copies").insert({ product, place: n, email });
-    if (!error) place = n;
-    else if (error.code !== "23505") throw new Error(error.message);
-  }
-  if (!place) return { state: "gone" };
+  const claimed = await db.rpc("claim_free_copy", {
+    p_product: product,
+    p_email: email,
+    p_person: personKey(email),
+    p_network: network,
+  });
+  if (claimed.error) throw new Error(claimed.error.message);
+  const place = Number(claimed.data);
+  if (place === -1) return { state: "already" };
+  if (place === -2) return { state: "network" };
+  if (!(place >= 1 && place <= PLACES)) return { state: "gone" };
 
   const orderId = `${FREE_COPY_PREFIX}${product}-${place}`;
   if (product === COURSE_SLUG) {

@@ -68,7 +68,8 @@ export default function PrivacyPolicyPage() {
               </li>
               <li>
                 <b className="text-navy dark:text-white">Free copies:</b> your email, used to send
-                your copy and, once, to ask for a review.
+                your copy and, once, to ask for a review. I also keep a scrambled code made from your
+                internet address, only so that one person can&apos;t take every copy.
               </li>
               <li>
                 <b className="text-navy dark:text-white">Reviews:</b> your rating and words, and

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { freeCopyProduct, placesLeft, sendClaimLink } from "@/lib/free-copies";
+import { freeCopyProduct, isThrowaway, placesLeft, sendClaimLink } from "@/lib/free-copies";
 import { isRateLimited } from "@/lib/rate-limit";
 
 // Step 1: someone asks for a free copy. Nothing is saved yet; they get a link by email.
@@ -14,6 +14,9 @@ export async function POST(request: NextRequest) {
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
     return NextResponse.json({ error: "Enter a valid email address." }, { status: 400 });
+  }
+  if (isThrowaway(email)) {
+    return NextResponse.json({ error: "Use an email address you keep. Your copy's link goes there." }, { status: 400 });
   }
   if (!(await placesLeft())[body.product]) {
     return NextResponse.json({ error: "All copies of this one are taken. Try another." }, { status: 409 });

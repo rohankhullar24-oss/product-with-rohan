@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { claimCopy, readClaim } from "@/lib/free-copies";
+import { claimCopy, networkKey, readClaim } from "@/lib/free-copies";
 import { isRateLimited } from "@/lib/rate-limit";
 
 // Step 2: the button on the emailed link's page. A button, because some mail
@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
   const claim = readClaim(body.token);
   if (!claim) return NextResponse.json({ error: "This link has run out. Ask for a new one." }, { status: 400 });
   try {
-    return NextResponse.json(await claimCopy(claim.product, claim.email));
+    return NextResponse.json(await claimCopy(claim.product, claim.email, networkKey(request)));
   } catch (err) {
     console.error("[free-copies] claim failed:", err);
     return NextResponse.json({ error: "That didn't work. Please try again in a minute." }, { status: 500 });

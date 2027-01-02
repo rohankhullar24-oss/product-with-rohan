@@ -7,8 +7,8 @@ projects that happen to live in the same tree. There are two build systems:
 ## Web app (`src/`)
 
 Next.js 16 (App Router) + TypeScript + Tailwind v4. `src/app/page.tsx` is the
-home page (hero, work, free test, shop, experience, skills,
-contact, see `SITE_SPEC.md` for the first content spec); everything else under
+single-page portfolio (Hero → About → Experience → Projects → Skills →
+Contact, see `SITE_SPEC.md` for the content spec); everything else under
 `src/app/` is a separate route tree bolted onto the same Next app.
 
 ```
@@ -38,18 +38,19 @@ src/
 │   ├── privacy, terms, refund-policy, unsubscribe, sitemap.ts
 │   ├── feed.xml, llms.txt, og        RSS feed, AI-search site map, default share image (route handlers)
 │   └── globals.css
-├── components/                      shared/page-level React components
-│   │                                 (BottomNav, plus feature-specific ones like
+├── components/                      shared/page-level React components (Navbar, Hero,
+│                                     About, Experience, Projects, Skills, Contact, Footer,
+│                                     BottomNav, plus feature-specific ones like
 │                                     HandbookCheckout, ShotReveal, ChladniPlate, DecisionDice,
-│   │                                 ProjectGrid — the card grid + tag filter shared by
-│                                     app/projects/all/page.tsx)
-│   └── home/                        the home page: HomePage.tsx (all sections), content.ts
-│                                     (roles, skills, contacts), rails.ts (the wire runs; gap
-│                                     widths come from the real drop-off numbers), engine.ts
-│                                     (marble physics on canvas, no library, loaded after the
-│                                     page), Stage.tsx (draws a run) and home.css. Pictures are
-│                                     in public/home. If a product's count changes, its jar
-│                                     picture must be drawn again.
+│                                     ProjectGrid — the card grid + tag filter shared by
+│                                     Projects.tsx (homepage) and app/projects/all/page.tsx)
+│   └── home/                        the marble version of the home page (route /marbles, shown at
+│                                     "/" when the cookie home=marbles is set by MarbleSwitch.tsx;
+│                                     rewrite in next.config.ts). content.ts holds the words both
+│                                     versions share. rails.ts: gap widths are the real drop-off
+│                                     numbers. engine.ts: marble physics on canvas, loaded after the
+│                                     page. Pictures in public/home; if a product's count changes,
+│                                     its jar picture must be drawn again.
 ├── lib/
 │   ├── projects.ts                  the Project type + full project list, with a `featured`
 │   │                                 flag marking the homepage's 8-item subset

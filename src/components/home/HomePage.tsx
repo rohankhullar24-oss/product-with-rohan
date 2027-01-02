@@ -8,18 +8,10 @@ import Motion from "./Motion";
 import "./home.css";
 import Stage, { Count, Switch } from "./Stage";
 import { HEAP, HERO, LEADS, PAYOUTS, REKYC, TEST } from "./rails";
-import { contacts, roles, SHORT_NAMES, skillGroups } from "./content";
+import { anchorLinks, contacts, externalLinks, pageLinks, roles, SHORT_NAMES, skillGroups } from "./content";
+import MarbleSwitch from "@/components/MarbleSwitch";
 
-const MENU: { href: string; label: string }[] = [
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#contact", label: "Contact" },
-  { href: "/blogs", label: "Blogs" },
-  { href: "/productshot", label: "Product Shots" },
-  { href: "/products", label: "Shop" },
-  { href: "https://github.com/rohankhullar24-oss", label: "GitHub" },
-];
+const MENU = [...anchorLinks, ...pageLinks, ...externalLinks];
 
 const nameOf = new Map(projects.map((p) => [p.slug, SHORT_NAMES[p.slug] ?? p.title.split(":")[0]]));
 const highlight = (id: string) => homeHighlights.find((h) => h.id === id) as HomeHighlight;
@@ -38,12 +30,17 @@ function To({ href, children, className }: { href: string; children: React.React
 function Header() {
   return (
     <header className="hp-head">
-      <a href="#top" className="hp-logo">Product with Rohan</a>
+      <a href="#top" className="hp-logo">Product <span>with Rohan</span></a>
       <nav className="hp-nav" aria-label="Main">
         {MENU.map((m) => <To key={m.href} href={m.href}>{m.label}</To>)}
       </nav>
+      <MarbleSwitch on className="hp-look" />
       <details className="hp-menu">
-        <summary>Menu</summary>
+        <summary aria-label="Menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </summary>
         <nav aria-label="Main, phone">
           {MENU.map((m) => <To key={m.href} href={m.href}>{m.label}</To>)}
         </nav>
@@ -121,8 +118,24 @@ function Work() {
     <section id="projects" className="hp-work">
       <div className="hp-wrap hp-intro">
         <h2>My work, drawn to scale</h2>
-        <p>Each gap is as wide as the share of people who were lost. Switch between before and after to see what changed.</p>
       </div>
+
+      <article className="hp-wrap hp-now">
+        <div>
+          <p className="hp-tag">{d.label.replace("Work · ", "").replace(" · ", ", ").toLowerCase().replace(/^a/, "A")}</p>
+          <h3>{d.title}</h3>
+        </div>
+        <div>
+          <p>{d.outcome}</p>
+          <Facts items={d.metrics} />
+          <a href="#experience" className="hp-link">See the role</a>
+        </div>
+      </article>
+
+      <p className="hp-wrap hp-scale">
+        In fintech, each gap is as wide as the share of people who were lost. Switch between before and after to see
+        what changed.
+      </p>
 
       <article className="hp-row hp-scene">
         <div className="hp-row-stage">
@@ -163,13 +176,6 @@ function Work() {
         </div>
       </article>
 
-      <article className="hp-wrap hp-now">
-        <h3>{d.title}</h3>
-        <div>
-          <p>{d.outcome}</p>
-          <a href="#experience" className="hp-link">See the role</a>
-        </div>
-      </article>
       <p className="hp-wrap hp-all">
         <Link href="/projects/all" className="hp-btn hp-btn-line">Browse all {projects.length} projects</Link>
         <Link href="/what-i-built-in-2026" className="hp-link">What I built in 2026</Link>

@@ -1,5 +1,23 @@
-// Words and facts for the home page that aren't kept elsewhere.
+// Words and facts for the home page that aren't kept elsewhere. Both versions
+// of the page (normal and marbles) read them from here.
 // Rule (Dec 2026): no company names anywhere on the site.
+
+export const anchorLinks = [
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#skills", label: "Skills" },
+  { href: "#contact", label: "Contact" },
+];
+
+export const pageLinks = [
+  { href: "/blogs", label: "Blogs" },
+  { href: "/productshot", label: "Product Shots" },
+  { href: "/products", label: "Shop" },
+];
+
+export const externalLinks = [
+  { href: "https://github.com/rohankhullar24-oss", label: "GitHub" },
+];
 
 export const SHORT_NAMES: Record<string, string> = {
   "individual-onboarding-journey": "Shopkeeper onboarding journey",

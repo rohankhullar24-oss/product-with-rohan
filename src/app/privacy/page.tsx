@@ -149,8 +149,9 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-lg font-semibold text-navy dark:text-white">Cookies</h2>
             <p className="mt-2">
               Product Shots uses a strictly necessary session cookie (via Supabase) to keep you
-              signed in — nothing else. There are no advertising or marketing cookies on this
-              site, and Vercel Analytics does not use cookies at all.
+              signed in. If you turn on the Marbles switch on the home page, one small cookie
+              remembers that choice on your device; turning it off removes it. There are no
+              advertising or marketing cookies on this site, and Vercel Analytics does not use cookies at all.
             </p>
           </section>
 

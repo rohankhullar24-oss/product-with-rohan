@@ -66,6 +66,14 @@ export default function RefundPolicyPage() {
           </section>
 
           <section>
+            <h2 className="text-lg font-semibold text-navy dark:text-white">Optional support for SMS Sorter</h2>
+            <p className="mt-2">
+              SMS Sorter is free. A support payment is optional, doesn&apos;t buy anything and isn&apos;t a charity
+              donation. If you were charged more than once by mistake, the exception below covers you.
+            </p>
+          </section>
+
+          <section>
             <h2 className="text-lg font-semibold text-navy dark:text-white">Fixed pricing</h2>
             <p className="mt-2">
               The handbook is sold at a fixed price, clearly shown before checkout. Refund

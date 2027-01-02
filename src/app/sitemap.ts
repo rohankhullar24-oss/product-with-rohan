@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (p.href?.startsWith("/") && !p.href.includes("dashboard") && !noindexPaths.some((n) => p.href!.startsWith(n))) projectPaths.add(p.href.split("#")[0]);
     projectPaths.add(`/projects/${p.slug}`);
   }
+  projectPaths.add("/projects/sms-sorter/switch");
   projectPaths.add("/projects/decision-dice/wheel");
   projectPaths.add("/projects/studio/ocr/hindi-image-to-text");
   projectPaths.add("/passport-photo/oci-us-visa");
@@ -120,6 +121,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/hr-call`,
+      changeFrequency: "yearly",
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/appraisal`,
       changeFrequency: "yearly",
       priority: 0.7,
     },

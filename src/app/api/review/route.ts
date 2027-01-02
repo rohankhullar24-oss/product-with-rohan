@@ -34,6 +34,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Add the email you bought it with, so I can check it." }, { status: 400 });
   }
 
+  const db = createAdminClient();
+  // Someone with a free copy may write without their own link. Label that review too.
+  let freeCopy = verified && o.startsWith(FREE_COPY_PREFIX);
+  if (!verified) {
+    const { data } = await db.from("free_copies").select("email").eq("product", product).eq("email", email).maybeSingle();
+    freeCopy = Boolean(data);
+  }
+
   const row = {
     product,
     rating,
@@ -41,12 +49,12 @@ export async function POST(request: NextRequest) {
     name: name || null,
     role: role || null,
     show_ok: showOk,
-    free_copy: verified && o.startsWith(FREE_COPY_PREFIX),
+    free_copy: freeCopy,
     order_id: orderId,
     email: verified ? null : email,
     status: "new",
   };
-  const table = createAdminClient().from("product_reviews");
+  const table = db.from("product_reviews");
   const { error } = verified ? await table.upsert(row, { onConflict: "product,order_id" }) : await table.insert(row);
   if (error) {
     console.error("[reviews] save failed:", error.message);
@@ -64,7 +72,7 @@ export async function POST(request: NextRequest) {
         message,
         ``,
         `${name || "No name given"}${role ? `, ${role}` : ""}`,
-        verified ? (row.free_copy ? "Got a free copy." : "Bought it on the site.") : `Wrote without a buyer's link, from ${email}. Check before it's shown.`,
+        verified ? (row.free_copy ? "Got a free copy." : "Bought it on the site.") : `Wrote without their own link, from ${email}.${freeCopy ? " Got a free copy." : ""} Check before it's shown.`,
         showOk ? "Said it's OK to show." : "Did NOT agree to show it. Keep it private.",
       ].join("\n"),
     })

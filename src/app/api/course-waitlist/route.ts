@@ -83,7 +83,8 @@ async function startCourseSeries(email: string, test?: string) {
   if (error && error.code !== "23505") throw new Error(error.message);
   if (error) {
     const { data: row } = await db.from("email_subscribers").select("source").eq("email", email).maybeSingle();
-    if (row?.source === COURSE_SOURCE || row?.source === TEST_SOURCE) return;
+    // Someone from the free lessons still gets their test email, but the series doesn't start again.
+    if (row?.source === TEST_SOURCE || (row?.source === COURSE_SOURCE && !test)) return;
   }
 
   const first = test ? testFirstEmail(test) : COURSE_EMAILS[0];

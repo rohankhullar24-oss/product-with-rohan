@@ -18,12 +18,12 @@ create table if not exists public.product_reviews (
 );
 alter table public.product_reviews enable row level security;
 
--- One row per order that was asked for a review, so nobody is asked twice.
+-- One row per person who was asked for a review, so nobody is asked twice.
 create table if not exists public.review_requests (
+  email text primary key,
   product text not null,
   order_id text not null,
-  sent_at timestamptz not null default now(),
-  primary key (product, order_id)
+  sent_at timestamptz not null default now()
 );
 alter table public.review_requests enable row level security;
 

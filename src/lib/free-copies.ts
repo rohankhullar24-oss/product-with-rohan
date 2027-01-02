@@ -30,21 +30,25 @@ function secret(): string {
   if (!s) throw new Error("COURSE_ACCESS_SECRET / RAZORPAY_KEY_SECRET is not set.");
   return s;
 }
-const mac = (body: string) => crypto.createHmac("sha256", secret()).update(`free-copy:${body}`).digest("base64url");
+// Encrypted, so the address in the link shows nothing about the person.
+const key = () => crypto.createHash("sha256").update(`free-copy:${secret()}`).digest();
 
 export function claimToken(product: string, email: string, now = Date.now()): string {
-  const body = Buffer.from(JSON.stringify({ p: product, e: email, x: now + LINK_TTL_MS })).toString("base64url");
-  return `${body}.${mac(body)}`;
+  const iv = crypto.randomBytes(12);
+  const cipher = crypto.createCipheriv("aes-256-gcm", key(), iv);
+  const text = JSON.stringify({ p: product, e: email, x: now + LINK_TTL_MS });
+  const body = Buffer.concat([cipher.update(text, "utf8"), cipher.final()]);
+  return Buffer.concat([iv, cipher.getAuthTag(), body]).toString("base64url");
 }
 
 export function readClaim(token: string | undefined, now = Date.now()): { product: string; email: string } | null {
-  const [body, sig] = (token ?? "").split(".");
-  if (!body || !sig) return null;
-  const a = Buffer.from(mac(body));
-  const b = Buffer.from(sig);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
   try {
-    const c = JSON.parse(Buffer.from(body, "base64url").toString()) as { p?: string; e?: string; x?: number };
+    const raw = Buffer.from(token ?? "", "base64url");
+    if (raw.length < 30) return null;
+    const decipher = crypto.createDecipheriv("aes-256-gcm", key(), raw.subarray(0, 12));
+    decipher.setAuthTag(raw.subarray(12, 28));
+    const text = Buffer.concat([decipher.update(raw.subarray(28)), decipher.final()]).toString("utf8");
+    const c = JSON.parse(text) as { p?: string; e?: string; x?: number };
     if (!c.p || !c.e || !c.x || now > c.x || !freeCopyProduct(c.p)) return null;
     return { product: c.p, email: c.e };
   } catch {
@@ -109,15 +113,15 @@ export async function claimCopy(product: string, email: string): Promise<ClaimRe
 
   const orderId = `${FREE_COPY_PREFIX}${product}-${place}`;
   if (product === COURSE_SLUG) {
-    const { data, error } = await db
+    const { error } = await db
       .from("course_purchases")
       .upsert(
         { email, order_id: orderId, payment_id: "free-copy", amount_paise: 0 },
         { onConflict: "order_id", ignoreDuplicates: true },
-      )
-      .select("id");
+      );
     if (error) throw new Error(error.message);
-    if (data?.length) await sendWelcome(email, null);
+    // Sent every time, so a second press helps when the first email failed.
+    await sendWelcome(email, null);
     return { state: "ok", url: "/course#buy" };
   }
 

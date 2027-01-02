@@ -94,7 +94,7 @@ const DAY = 24 * 3600_000;
 // Buyers before this date weren't told about this email, so they never get it.
 const ASK_BUYERS_SINCE = process.env.REVIEW_ASK_SINCE ?? "2027-01-03T00:00:00+05:30";
 
-/** Run by the daily cron: asks each buyer once, 7 to 21 days after they paid. */
+/** Run by the daily cron: asks each person once, 7 to 21 days after they paid or claimed. */
 export async function sendReviewRequests(now = Date.now()): Promise<number> {
   const db = createAdminClient();
   const from = new Date(Math.max(now - 21 * DAY, Date.parse(ASK_BUYERS_SINCE))).toISOString();
@@ -111,17 +111,21 @@ export async function sendReviewRequests(now = Date.now()): Promise<number> {
   ].filter((r) => productName(r.product));
   if (!due.length) return 0;
 
-  const { data: unsubs } = await db.from("mailing_unsubscribes").select("email");
+  const { data: unsubs, error: unsubError } = await db.from("mailing_unsubscribes").select("email");
+  if (unsubError) throw new Error(unsubError.message);
   const blocked = new Set((unsubs ?? []).map((u) => String(u.email).toLowerCase()));
 
   let sent = 0;
   for (const r of due) {
     if (blocked.has(r.email.toLowerCase())) continue;
-    // Claim it first: a second run finds the row and sends nothing.
+    // One email for each person, whatever they bought. Claim it first, so a second run sends nothing.
     const { data: claimed, error } = await db
       .from("review_requests")
-      .upsert({ product: r.product, order_id: r.order_id }, { onConflict: "product,order_id", ignoreDuplicates: true })
-      .select("order_id");
+      .upsert(
+        { email: r.email.toLowerCase(), product: r.product, order_id: r.order_id },
+        { onConflict: "email", ignoreDuplicates: true },
+      )
+      .select("email");
     if (error) throw new Error(error.message);
     if (!claimed?.length) continue;
     const mail = reviewRequestEmail(r.product, r.order_id, r.email);

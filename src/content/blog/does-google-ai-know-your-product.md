@@ -60,7 +60,7 @@ A page has to be in Google's index before an AI answer can show it. No clever wo
 What I changed on January 3:
 
 1. **Linked the missing pages from pages Google already reads.** My test was linked from two places. Google had never read one, and had an old copy of the other. Now every article links to it.
-2. **Asked Google to read them.** In Search Console, check the page's address, then choose Request indexing.
+2. **Tried to ask Google to read them.** In Search Console, check the page's address, then choose Request indexing. On January 3 mine came back with an error, so for now the links have to do the work.
 3. **Wrote something only I could write.** You're reading it. Google's guide says that first-hand, original work matters more in the long run than any other tip in it.
 
 And what I left alone, because the same guide says Google Search doesn't need it: special files for AI, special code, and pages rewritten to sound good to a machine.

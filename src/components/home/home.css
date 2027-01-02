@@ -74,9 +74,9 @@
 /* Painted numbers. Each one is as wide as its value. */
 .hp-count { display: grid; justify-items: start; }
 .hp-count-n { display: grid; font-weight: 800; font-size: var(--n, 9rem); line-height: 0.78; letter-spacing: -0.045em; font-variant-numeric: lining-nums; }
-.hp-count-n span { grid-area: 1 / 1; font-stretch: var(--w); transition: opacity 0.45s, font-stretch 0.9s cubic-bezier(0.6, 0, 0.2, 1); }
-.hp-scene:has(input[value="before"]:checked) .hp-after { opacity: 0; font-stretch: 75%; }
-.hp-scene:has(input[value="after"]:checked) .hp-before { opacity: 0; font-stretch: 125%; }
+.hp-count-n span { grid-area: 1 / 1; font-stretch: var(--w); transition: opacity 0.2s 0.16s, font-stretch 0.9s cubic-bezier(0.6, 0, 0.2, 1); }
+.hp-scene:has(input[value="before"]:checked) .hp-after { opacity: 0; font-stretch: 75%; transition-delay: 0s; }
+.hp-scene:has(input[value="after"]:checked) .hp-before { opacity: 0; font-stretch: 125%; transition-delay: 0s; }
 .hp-count-l { font-weight: 620; font-size: 1.05rem; line-height: 1.15; margin-top: 12px; }
 
 /* 1. Morning */

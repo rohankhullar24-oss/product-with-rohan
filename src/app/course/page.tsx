@@ -312,7 +312,7 @@ export default async function CourseLanding({ searchParams }: Props) {
             real-world case, an interactive tool, templates and instant automatic feedback on your build. You get a certificate
             when you finish.
           </p>
-          <CourseBuy price={price} courseName={COURSE.name} abroadUrl="https://topmate.io/rohan_khullar/2470201" />
+          <CourseBuy price={price} offer={kitOffer("ai-pm-course")} courseName={COURSE.name} abroadUrl="https://topmate.io/rohan_khullar/2470201" />
         </section>
 
         <section id="questions" className="mt-14">

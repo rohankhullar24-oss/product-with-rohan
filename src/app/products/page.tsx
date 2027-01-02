@@ -16,11 +16,13 @@ export const metadata: Metadata = {
 type Item = { href: string; name: string; price: string; was?: string; blurb: string; tag: string };
 
 export default function ShopPage() {
+  const courseOffer = kitOffer("ai-pm-course");
   const items: Item[] = [
     {
       href: "/course",
       name: COURSE.name,
       price: `₹${currentPriceInr().toLocaleString("en-IN")}`,
+      was: courseOffer ? `₹${courseOffer.usualInr.toLocaleString("en-IN")}` : undefined,
       blurb: "Six self-paced weeks. Build a working AI prototype, an AI PRD and an eval plan. Week 1 is free.",
       tag: "Course",
     },

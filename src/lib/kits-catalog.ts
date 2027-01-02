@@ -43,6 +43,7 @@ const JANUARY = { lastDay: "January 31", endsAt: "2027-01-31T23:59:59+05:30" };
 const PRICES: Record<string, Offer> = {
   handbook: { usualInr: 499, offerInr: 199, ...JANUARY },
   "pm-career-bundle": { usualInr: 999, offerInr: 499, ...JANUARY },
+  "ai-pm-course": { usualInr: 2999, offerInr: 1499, ...JANUARY },
 };
 
 function offerNow(slug: string): Offer | null {
@@ -62,6 +63,9 @@ export function kitOffer(slug: string): OfferNote | null {
 }
 
 export const handbookPriceInr = () => datedPrice("handbook");
+export const coursePriceInr = () => datedPrice("ai-pm-course");
+/** The least a paid course order can have cost, before or after an offer ends. */
+export const courseLowestInr = () => PRICES["ai-pm-course"].offerInr;
 
 /** The least a paid order for this product can have cost, before or after an offer ends. */
 export function lowestPriceInr(kit: Kit): number {

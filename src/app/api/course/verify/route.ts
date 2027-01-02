@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { accessCookie } from "@/lib/course/access";
-import { COURSE, COURSE_PRODUCT } from "@/lib/course/content";
+import { COURSE_PRODUCT } from "@/lib/course/content";
 import { grantAccess } from "@/lib/course/grant";
+import { courseLowestInr } from "@/lib/kits-catalog";
 import { isRateLimited } from "@/lib/rate-limit";
 import { getRazorpay, verifyRazorpaySignature } from "@/lib/razorpay";
 import { HANDBOOK_FROM_EMAIL } from "@/lib/resend";
@@ -20,7 +21,7 @@ async function isPaid(orderId: string, paymentId: string): Promise<{ ok: boolean
     if (
       captured &&
       payment.order_id === orderId &&
-      Number(payment.amount) >= COURSE.priceInr * 100
+      Number(payment.amount) >= courseLowestInr() * 100
     ) {
       return { ok: true, email, amount: Number(payment.amount) };
     }

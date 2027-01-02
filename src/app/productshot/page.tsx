@@ -50,6 +50,12 @@ export default async function ProductShotHome() {
         From the robot reels? Take the free AI test →
       </Link>
       <Link
+        href="/earn-it"
+        className="mt-3 rounded-full border border-accent px-5 py-2 text-sm font-semibold text-accent hover:bg-accent/5"
+      >
+        From the AI and the jar? See what it has earned →
+      </Link>
+      <Link
         href="/hr-call"
         className="mt-3 rounded-full border border-accent px-5 py-2 text-sm font-semibold text-accent hover:bg-accent/5"
       >

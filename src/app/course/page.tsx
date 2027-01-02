@@ -138,6 +138,22 @@ export default async function CourseLanding({ searchParams }: Props) {
               </a>
             ))}
           </div>
+          <div className="mt-6 rounded-lg border border-slate-200 p-4 dark:border-slate-700">
+            <p className="font-semibold text-navy dark:text-white">And a one-page case study, like this one</p>
+            <p className="mt-1 text-sm text-slate dark:text-slate-400">
+              A bot for a made-up library got 30 of 30 test questions right, and still sent people away six times. The
+              page shows the test, what the score hid, the fix and the launch decision. The tests in it were really
+              run.
+            </p>
+            <a
+              href="/course/example-case.webp"
+              target="_blank"
+              rel="noopener"
+              className="mt-2 inline-block text-sm font-medium text-accent hover:underline"
+            >
+              Read the case study
+            </a>
+          </div>
         </section>
 
         <section id="no-code" className="mt-14">

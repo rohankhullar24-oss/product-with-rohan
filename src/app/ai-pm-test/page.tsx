@@ -33,7 +33,7 @@ export default function AiPmTestPage() {
         </p>
         <TestRunner />
         <p className="mt-6 text-sm text-slate dark:text-slate-400">
-          Written by Rohan Khullar, a product manager. The examples are made up. I don&apos;t save your answers.
+          Written by Rohan Khullar, a product manager. The examples are made up, and I don&apos;t ask for your name or email to see your score.
         </p>
       </div>
     </main>

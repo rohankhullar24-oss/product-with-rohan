@@ -72,6 +72,7 @@ export const homeHighlights: HomeHighlight[] = [
       "This site, a weekly practice app, a handbook and a course that I built and run myself, with payments and delivery that work without me.",
     metrics: ["Paid products live", "Built end to end with AI"],
     includes: ["product-shots", "pm-handbook", "free-ai-course"],
+    cta: { href: "/ai-pm-test", label: "Take the free AI product manager test →" },
   },
   {
     id: "apps",

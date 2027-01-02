@@ -16,6 +16,13 @@ export default function FreeLessonCard() {
       >
         Watch the first lesson →
       </Link>
+      <p className="mt-3 text-sm text-slate dark:text-slate-400">
+        Not sure where you stand?{" "}
+        <Link href="/ai-pm-test" className="text-accent hover:underline">
+          Take the free AI product manager test
+        </Link>
+        . Ten decisions, about three minutes.
+      </p>
     </div>
   );
 }

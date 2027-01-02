@@ -100,7 +100,7 @@ export default function Projects() {
               {h.cta && (
                 <a
                   href={h.cta.href}
-                  className="mt-auto pt-5 text-sm font-semibold text-accent hover:underline"
+                  className={`${h.includes.length > 0 ? "pt-3" : "mt-auto pt-5"} text-sm font-semibold text-accent hover:underline`}
                 >
                   {h.cta.label}
                 </a>

@@ -208,21 +208,21 @@ export default function RiddleMaker() {
               </li>
             ))}
           </ol>
-          <a
-            href={`https://wa.me/?text=${encodeURIComponent(`I hid a name in this riddle. Can you find it? ${made}`)}`}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-5 flex min-h-12 w-full items-center justify-center rounded-xl bg-[#128C4B] px-6 text-lg font-bold text-white"
+          {/* Buttons, not links: a link's address holds the name, and visitor counters read addresses. */}
+          <button
+            type="button"
+            onClick={() => window.open(`https://wa.me/?text=${encodeURIComponent(`I hid a name in this riddle. Can you find it? ${made}`)}`, "_blank", "noopener,noreferrer")}
+            className="mt-5 min-h-12 w-full rounded-xl bg-[#128C4B] px-6 text-lg font-bold text-white"
           >
             Send on WhatsApp
-          </a>
+          </button>
           <div className="mt-2 grid grid-cols-2 gap-2">
             <button type="button" onClick={copy} className="min-h-12 rounded-xl border-2 border-[#1F2340] font-semibold">
               {copied ? "Copied" : "Copy the link"}
             </button>
-            <a href={made} className="flex min-h-12 items-center justify-center rounded-xl border-2 border-[#1F2340] font-semibold">
+            <button type="button" onClick={() => window.location.assign(made)} className="min-h-12 rounded-xl border-2 border-[#1F2340] font-semibold">
               Try it first
-            </a>
+            </button>
           </div>
         </section>
       )}

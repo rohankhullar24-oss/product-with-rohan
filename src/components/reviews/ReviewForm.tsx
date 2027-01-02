@@ -120,7 +120,7 @@ export default function ReviewForm(props: Props) {
 
       {!verified && (
         <label className="block">
-          <span className="mb-2 block font-semibold text-navy dark:text-white">The email you bought it with</span>
+          <span className="mb-2 block font-semibold text-navy dark:text-white">The email you used to get it</span>
           <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} />
           <span className="mt-1 block text-sm text-slate dark:text-slate-400">
             Only to check the purchase. It&apos;s never shown.

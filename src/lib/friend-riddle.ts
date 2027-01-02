@@ -111,7 +111,7 @@ export function hiddenName(r: Pick<Riddle, "n" | "o" | "f">, paid: boolean): str
 
 /** The longer version. Fixed stories that work for any name. */
 export function storyFor({ n, o, f }: Pick<Riddle, "n" | "o" | "f">): Story {
-  const last = hiddenName({ n, o, f }, true) === n ? "one last riddle" : "one last riddle: who set all this up?";
+  const last = hiddenName({ n, o, f }, true) === n ? "one last riddle." : "one last riddle: who set all this up?";
   const L = n.length;
   // The story's people never share the friend's name.
   const [TARA, KABIR, OMAR] = ["Tara", "Kabir", "Omar"].map((x) => (x === n ? "Nila" : x));

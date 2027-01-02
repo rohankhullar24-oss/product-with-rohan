@@ -108,7 +108,7 @@ export default async function CourseLanding({ searchParams }: Props) {
           </Link>
         </div>
         <p className="mt-3 text-sm text-slate dark:text-slate-400">
-          {offer && `${inr(price)} until ${offer.lastDay}. The usual price is ${inr(offer.usualInr)}. `}
+          {offer && `${inr(price)} until ${offer.lastDay}. Then ${inr(offer.usualInr)}. `}
           All of week 1 is free to watch and read, with no sign-up.
         </p>
 
@@ -116,7 +116,8 @@ export default async function CourseLanding({ searchParams }: Props) {
           <h2 className="text-lg font-semibold text-navy dark:text-white">What you&apos;ll have at the end</h2>
           <p className="mt-1 max-w-2xl text-sm text-slate dark:text-slate-400">
             A spec and a test sheet like these, for a support chatbot at a made-up shoe store. You get this finished
-            example with the course, and write your own by week 6.
+            example with the course, and write your own by week 6, for the
+            shoe store or a product you choose.
           </p>
           <div className="mt-4 grid items-start gap-4 sm:grid-cols-2">
             {examples.map((x) => (

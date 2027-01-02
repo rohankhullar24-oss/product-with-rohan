@@ -109,13 +109,13 @@ export const QUESTIONS: TestQuestion[] = [
     topic: 1,
     q: "You change three lines of a prompt at once. The score goes from 6 to 8 out of 10. What do you know now?",
     options: [
-      "Something helped, but not which line",
+      "Something may have helped, but not which line",
       "All three lines helped",
       "The prompt is ready to launch",
       "The test was too easy",
     ],
     answer: 0,
-    why: "One line may have done all the work, and another may have made things worse. Change one thing, run it again, and write down the reason. It feels slower, but you'll keep only what works.",
+    why: "One line may have done all the work, and another may have made things worse. The same prompt can also score a little differently on a second run. Change one thing, run it again, and write down the reason. It feels slower, but you'll keep only what works.",
   },
   {
     topic: 2,
@@ -143,10 +143,10 @@ export const QUESTIONS: TestQuestion[] = [
   },
   {
     topic: 4,
-    q: "Each AI answer costs you ₹2. Half of them solve the customer's problem. What does one solved problem cost?",
+    q: "Each AI answer costs you ₹2. Half of them solve the customer's problem. What does the AI cost for each solved problem?",
     options: ["₹1", "₹2", "₹4", "You can't tell from this"],
     answer: 2,
-    why: "You pay for two answers to get one that works. That's the number for your business case. It also shows that better answers can cut the cost without a cheaper model.",
+    why: "You pay for two answers to get one that works. For the business case, add what it costs when a person handles the other half. It also shows that better answers can cut the cost without a cheaper model.",
   },
 ];
 
@@ -164,4 +164,15 @@ export function scoreTest(answers: number[]) {
     right: QUESTIONS.filter((q, i) => q.topic === ti && right[i]).length,
   }));
   return { total: right.filter(Boolean).length, right, topics };
+}
+
+/** Points per topic as five digits, like "22102". It says nothing about the person. */
+export function shareCode(answers: number[]): string {
+  return scoreTest(answers).topics.map((t) => t.right).join("");
+}
+
+export function parseShareCode(code: string | undefined): { total: number; points: number[] } | null {
+  if (!code || !/^[0-2]{5}$/.test(code)) return null;
+  const points = [...code].map(Number);
+  return { total: points.reduce((a, b) => a + b, 0), points };
 }

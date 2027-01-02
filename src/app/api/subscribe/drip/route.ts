@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { getResend, HANDBOOK_FROM_EMAIL } from "@/lib/resend";
-import { COURSE_EMAILS, COURSE_SOURCE } from "@/lib/email/course-series";
+import { COURSE_EMAILS, COURSE_SOURCE, TEST_SOURCE } from "@/lib/email/course-series";
 import { WELCOME_EMAILS, WELCOME_GAP_DAYS, unsubscribeUrlFor } from "@/lib/email/welcome";
 
 export const dynamic = "force-dynamic";
@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
     if (!claimed?.length) continue;
     if (blocked.has(String(row.email).toLowerCase())) continue;
 
-    const isCourse = row.source === COURSE_SOURCE;
+    const isCourse = row.source === COURSE_SOURCE || row.source === TEST_SOURCE;
     if (isCourse && bought.has(String(row.email).toLowerCase())) continue;
 
     const mail = (isCourse ? COURSE_EMAILS : WELCOME_EMAILS)[step];

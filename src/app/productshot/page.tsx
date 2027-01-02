@@ -44,8 +44,14 @@ export default async function ProductShotHome() {
       </p>
 
       <Link
+        href="/ai-pm-test"
+        className="mt-6 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white hover:opacity-90"
+      >
+        From the robot reels? Take the free AI test →
+      </Link>
+      <Link
         href="/hr-call"
-        className="mt-6 rounded-full border border-accent px-5 py-2 text-sm font-semibold text-accent hover:bg-accent/5"
+        className="mt-3 rounded-full border border-accent px-5 py-2 text-sm font-semibold text-accent hover:bg-accent/5"
       >
         From the HR call reel? Get the free script sheet →
       </Link>

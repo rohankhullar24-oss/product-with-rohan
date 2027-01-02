@@ -113,7 +113,7 @@ export default function CourseBuy({ price, offer, courseName, next = "/course/we
       </p>
       {offer && (
         <p className="mt-1 text-sm font-medium text-accent">
-          Until {offer.lastDay}. The usual price is {inr(offer.usualInr)}.
+          Until {offer.lastDay}. Then {inr(offer.usualInr)}.
         </p>
       )}
       <p className="mt-1 text-sm text-slate dark:text-slate-400">

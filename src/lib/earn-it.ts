@@ -64,7 +64,7 @@ const FIRST_DAYS: Entry[] = [
 ];
 
 export const POLL = {
-  key: "jan-6",
+  key: "first",
   question: "What should I try next?",
   options: [
     "A riddle with your friend's name hidden in it",

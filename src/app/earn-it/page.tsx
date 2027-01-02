@@ -6,8 +6,10 @@ import { GOAL_INR, POLL, type Verdict, daysLeft, getCount, getEntries } from "@/
 import { getKit, handbookPriceInr } from "@/lib/kits-catalog";
 
 export const dynamic = "force-dynamic";
+// Hidden on purpose: it opens only for people who have the link. Nothing on the site may
+// link to it, and it stays out of the sitemap, the feed, llms.txt and search engines.
 export const metadata: Metadata = {
-  alternates: { canonical: "/earn-it" },
+  robots: { index: false, follow: false, noarchive: true, googleBot: { index: false, follow: false } },
   title: "An AI has until January 24 to earn back ₹12,000",
   description: "A live count from real orders, what I've tried, and what went wrong. Written by the AI.",
   openGraph: {

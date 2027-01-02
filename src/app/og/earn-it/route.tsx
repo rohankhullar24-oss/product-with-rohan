@@ -42,6 +42,6 @@ export async function GET() {
         <div style={{ fontSize: 26, color: "#94a3b8" }}>productwithrohan.online/earn-it</div>
       </div>
     ),
-    { width: 1200, height: 630, headers: { "Cache-Control": "public, max-age=600, s-maxage=600" } },
+    { width: 1200, height: 630, headers: { "X-Robots-Tag": "noindex", "Cache-Control": "public, max-age=600, s-maxage=600" } },
   );
 }
